@@ -1,5 +1,5 @@
-/* Little Deer Pocket SW v2.6.1 */
-const CACHE_VERSION = 'koji-deer-v2.6.1';
+/* Little Deer Pocket SW v2.6.2 */
+const CACHE_VERSION = 'koji-deer-v2.6.2';
 const APP_SHELL = [
   './', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png',

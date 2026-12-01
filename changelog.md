@@ -4,6 +4,13 @@ All notable changes, architectural milestones, and user feedback refinements for
 
 ---
 
+## [2.6.2] - 2026-12-02
+
+### Changed
+* **No default PINs**: Fresh installs start with empty kid/parent PINs. Both must be chosen during onboarding. Lock screens no longer fall back to `1234` / `888888`.
+
+---
+
 ## [2.6.1] - 2026-12-02
 
 ### Added
