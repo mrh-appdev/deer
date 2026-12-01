@@ -1,6 +1,6 @@
 {
-  "version": "DeerButler-Junior-4.4.0",
-  "build": "20261201_v4_4",
-  "notes": "v4.4: Momo (White Peach) & Hinoki Wood palette; floating nav order Add/Dashboard/Wallets/Settings (kids settings, not Parent Gate); tablet nav larger; wealth card avatar left + bigger pills; Need vs Want + Recent grouped; TAP ME top-right; Matcha Green grove retained; Parent Gate still PIN-gated.",
+  "version": "DeerButler-Junior-4.5.0",
+  "build": "20261201_v4_5",
+  "notes": "v4.5: Parent Gate always requires 6-digit PIN (force setup if missing); flat SVG menu icons; HK$ 000,000.00 formatting; font 14/16/18; tips only on dashboard; kid PIN required for edit/delete; Parent Gate edit+delete tx, change PIN modal (no remove), reset kid PIN modal, reset data modal, backup/restore moved to Parent Gate; EN/ZH language toggle.",
   "releaseDate": "2026-12-01"
 }

@@ -77,9 +77,10 @@
       letter-spacing: 0.01em;
     }
     /* 3-level readable font sizes (base 13-14px standard) */
-    html[data-font-size="small"] { font-size: 13px; }
-    html[data-font-size="standard"] { font-size: 14px; }
-    html[data-font-size="large"] { font-size: 16px; }
+    /* 3-level font scale for ages 8–12 */
+    html[data-font-size="small"] { font-size: 14px; }
+    html[data-font-size="standard"] { font-size: 16px; }
+    html[data-font-size="large"] { font-size: 18px; }
 
     /* Mobile: generous bottom padding so floating pill never overlaps content */
     .safe-bottom {
@@ -234,7 +235,7 @@
       <div class="min-w-0">
         <div class="flex items-center gap-1.5 flex-wrap">
           <h1 class="text-base font-black text-deer-orange leading-tight truncate">DeerButler Jr.</h1>
-          <span class="text-[10px] font-extrabold px-1.5 py-0.5 bg-deer-soft text-deer-muted rounded-full border border-deer-border flex-shrink-0">v4.4 Momo</span>
+          <span class="text-[10px] font-extrabold px-1.5 py-0.5 bg-deer-soft text-deer-muted rounded-full border border-deer-border flex-shrink-0">v4.5 Gate</span>
         </div>
         <p class="text-[11px] font-bold text-deer-muted truncate">Kind helper for little gentlefolk · <span id="header-user-badge">小主人</span></p>
       </div>
@@ -519,9 +520,16 @@
         <div class="space-y-2">
           <label class="block text-xs font-bold text-deer-muted">介面字體大小</label>
           <div class="grid grid-cols-3 gap-2" id="font-size-settings-group">
-            <button data-size="small" class="btn-setting-font py-2 rounded-xl text-xs font-bold border border-deer-border bg-white text-deer-text">小 (13px)</button>
-            <button data-size="standard" class="btn-setting-font py-2 rounded-xl text-xs font-black border-2 border-deer-orange bg-deer-soft text-deer-orange shadow-xs">標準 (14px)</button>
-            <button data-size="large" class="btn-setting-font py-2 rounded-xl text-sm font-bold border border-deer-border bg-white text-deer-text">大 (16px)</button>
+            <button data-size="small" class="btn-setting-font py-2 rounded-xl text-xs font-bold border border-deer-border bg-white text-deer-text">小 (14px)</button>
+            <button data-size="standard" class="btn-setting-font py-2 rounded-xl text-xs font-black border-2 border-deer-orange bg-deer-soft text-deer-orange shadow-xs">標準 (16px)</button>
+            <button data-size="large" class="btn-setting-font py-2 rounded-xl text-sm font-bold border border-deer-border bg-white text-deer-text">大 (18px)</button>
+          </div>
+          <div class="pt-2">
+            <p class="text-[11px] font-bold text-deer-muted mb-1.5">🌐 Language / 語言</p>
+            <div class="grid grid-cols-2 gap-2" id="lang-settings-group">
+              <button data-lang="zh" class="btn-setting-lang py-2 rounded-xl text-xs font-black border-2 border-deer-orange bg-deer-soft text-deer-orange">繁體中文</button>
+              <button data-lang="en" class="btn-setting-lang py-2 rounded-xl text-xs font-bold border border-deer-border bg-white text-deer-text">English</button>
+            </div>
           </div>
         </div>
         <div class="space-y-2 pt-2 border-t border-deer-border/60">
@@ -547,35 +555,15 @@
         </button>
       </div>
 
-      <!-- 4. Backup & Project -->
-      <div class="bg-white p-4 sm:p-5 rounded-3xl border border-deer-border shadow-card space-y-3">
-        <div>
-          <h2 class="text-sm font-black text-deer-orange flex items-center gap-1.5">
-            <span>💾</span> <span>4. 資料備份、還原與專案下載</span>
-          </h2>
-          <p class="text-xs text-deer-muted mt-1 leading-relaxed">
-            下載備份可隨時還原金庫；還原需家長 6 位 PIN 驗證。
-          </p>
-        </div>
-        <div class="grid grid-cols-2 gap-2 pt-1">
-          <button id="btn-export-json-direct" class="py-2.5 rounded-xl border border-deer-border text-xs font-black text-deer-orange bg-deer-soft hover:bg-deer-soft2 transition flex items-center justify-center gap-1">
-            📥 下載備份
-          </button>
-          <label class="block">
-            <span class="w-full py-2.5 rounded-xl border border-amber-200 text-xs font-bold text-amber-900 bg-amber-50 hover:bg-amber-100 flex items-center justify-center cursor-pointer transition">
-              📤 還原備份 (需 PIN)
-            </span>
-            <input type="file" id="file-restore-settings" accept=".json" class="hidden">
-          </label>
-        </div>
-        <div class="pt-2 border-t border-deer-border/60">
-          <button id="btn-download-project-zip" class="w-full py-2.5 rounded-xl bg-deer-green hover:bg-emerald-700 text-white text-xs font-black shadow flex items-center justify-center gap-1.5 transition">
-            <span>📦</span> <span>一鍵下載完整專案離線包</span>
-          </button>
-        </div>
+      <!-- 4. Backup moved to Parent Gate -->
+      <div class="bg-white p-4 sm:p-5 rounded-3xl border border-deer-border shadow-card space-y-2">
+        <h2 class="text-sm font-black text-deer-text flex items-center gap-1.5">
+          <span>💾</span> <span>4. 資料備份與還原</span>
+        </h2>
+        <p class="text-xs text-deer-muted leading-relaxed">備份、還原與重設資料已移至 <strong>Parent Gate</strong>（需家長 6 位 PIN）。請家長從右上角 Parent Gate 進入操作。</p>
       </div>
 
-      <!-- 5. Manual -->
+<!-- 5. Manual -->
       <div class="bg-white p-4 sm:p-5 rounded-3xl border border-deer-border shadow-card space-y-2.5">
         <h2 class="text-sm font-black text-deer-orange flex items-center gap-1.5">
           <span>📖</span> <span>5. 使用手冊與教學</span>
@@ -587,28 +575,28 @@
       </div>
 
       <div class="text-center text-xs text-deer-muted py-2 font-bold">
-        🦌 鹿管家 Junior · 小鹿果園與趣味理財 (v4.4.0 · Momo Hinoki)
+        🦌 鹿管家 Junior · 小鹿果園與趣味理財 (v4.5.0 · Parent Gate Fix)
       </div>
     </section>
   </main>
 
-  <!-- Floating Nav: Add · Dashboard · Wallets · Settings (flat line-style icons) -->
+  <!-- Floating Nav: Add · Dashboard · Wallets · Settings (flat SVG icons) -->
   <nav class="nav-wrap fixed bottom-0 inset-x-0 z-30 flex justify-center pointer-events-none" style="padding-bottom: max(1rem, env(safe-area-inset-bottom, 16px));">
     <div class="nav-island pointer-events-auto flex items-center gap-0.5 px-1.5 py-1.5 rounded-full mx-3 max-w-md w-full">
       <button id="btn-add-quick" class="nav-btn flex-1 py-2 px-1 rounded-full flex flex-col items-center gap-0.5 text-[10px] font-bold text-deer-muted" aria-label="記一筆">
-        <span class="text-base leading-none font-black" aria-hidden="true">＋</span>
+        <svg class="nav-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
         <span class="nav-label">記一筆</span>
       </button>
       <button data-tab="home" class="nav-btn active flex-1 py-2 px-1 rounded-full flex flex-col items-center gap-0.5 text-[10px] font-bold text-deer-muted">
-        <span class="text-base leading-none" aria-hidden="true">▦</span>
+        <svg class="nav-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
         <span class="nav-label">果園</span>
       </button>
       <button data-tab="wallets" class="nav-btn flex-1 py-2 px-1 rounded-full flex flex-col items-center gap-0.5 text-[10px] font-bold text-deer-muted">
-        <span class="text-base leading-none" aria-hidden="true">▭</span>
+        <svg class="nav-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M2 10h20"/><circle cx="16" cy="14" r="1.5" fill="currentColor"/></svg>
         <span class="nav-label">錢包</span>
       </button>
       <button data-tab="settings" class="nav-btn flex-1 py-2 px-1 rounded-full flex flex-col items-center gap-0.5 text-[10px] font-bold text-deer-muted">
-        <span class="text-base leading-none" aria-hidden="true">⚙</span>
+        <svg class="nav-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
         <span class="nav-label">設定</span>
       </button>
     </div>
@@ -940,6 +928,17 @@
             ↺ 清除所有資料重設金庫 (Factory Reset)
           </button>
         </div>
+        <div class="p-4 rounded-2xl bg-white border border-deer-border shadow-xs space-y-2.5">
+          <span class="text-xs font-black text-deer-text block">💾 Data Backup & Restore</span>
+          <p class="text-[11px] text-deer-muted">下載備份或還原金庫資料（僅家長可用）。</p>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="btn-export-json-parent" class="py-2.5 rounded-xl border border-deer-border text-xs font-black text-deer-orange bg-deer-soft hover:bg-deer-soft2 transition">📥 下載備份</button>
+            <label class="py-2.5 rounded-xl border border-deer-border text-xs font-black text-deer-text bg-white hover:bg-deer-soft transition flex items-center justify-center cursor-pointer">
+              📤 還原備份
+              <input type="file" id="btn-import-json-parent" accept="application/json,.json" class="hidden">
+            </label>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -1139,6 +1138,69 @@
   </div>
 
   <!-- Onboarding Modal -->
+
+  <!-- Change Parent PIN Modal -->
+  <div id="modal-change-parent-pin" class="hidden fixed inset-0 bg-stone-900/60 backdrop-blur-md z-50 flex items-center justify-center p-4 opacity-0 transition-opacity">
+    <div class="bg-white rounded-3xl w-full max-w-sm p-5 shadow-2xl border border-deer-border space-y-4">
+      <div class="text-center">
+        <div class="text-3xl mb-1">🔑</div>
+        <h3 class="text-base font-black text-deer-text">Change Parent PIN</h3>
+        <p class="text-[11px] text-deer-muted mt-1">設定或更改 6 位家長 PIN（無法移除）</p>
+      </div>
+      <div class="space-y-2 text-xs">
+        <label class="block font-bold text-deer-muted">新 6 位 PIN</label>
+        <input type="password" maxlength="6" pattern="[0-9]*" inputmode="numeric" id="inp-new-parent-pin"
+          class="w-full px-4 py-3 rounded-xl border-2 border-deer-border text-center text-lg tracking-[0.4em] font-black focus:border-deer-orange outline-none" placeholder="••••••">
+        <label class="block font-bold text-deer-muted">再次確認</label>
+        <input type="password" maxlength="6" pattern="[0-9]*" inputmode="numeric" id="inp-new-parent-pin2"
+          class="w-full px-4 py-3 rounded-xl border-2 border-deer-border text-center text-lg tracking-[0.4em] font-black focus:border-deer-orange outline-none" placeholder="••••••">
+      </div>
+      <div class="flex gap-2">
+        <button id="btn-cancel-change-parent-pin" class="flex-1 py-2.5 rounded-xl border border-deer-border text-xs font-bold text-deer-muted">Back</button>
+        <button id="btn-save-change-parent-pin" class="flex-1 py-2.5 rounded-xl bg-deer-orange text-white text-xs font-black shadow">確認儲存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Kid PIN Modal -->
+  <div id="modal-reset-kid-pin" class="hidden fixed inset-0 bg-stone-900/60 backdrop-blur-md z-50 flex items-center justify-center p-4 opacity-0 transition-opacity">
+    <div class="bg-white rounded-3xl w-full max-w-sm p-5 shadow-2xl border border-deer-border space-y-4">
+      <div class="text-center">
+        <div class="text-3xl mb-1">🛡️</div>
+        <h3 class="text-base font-black text-deer-text">Reset Kid PIN</h3>
+        <p class="text-[11px] text-deer-muted mt-1">設定新的 4 位孩子 PIN，或留空解除鎖定</p>
+      </div>
+      <div class="space-y-2 text-xs">
+        <label class="block font-bold text-deer-muted">新 4 位 Kid PIN（留空 = 解除）</label>
+        <input type="password" maxlength="4" pattern="[0-9]*" inputmode="numeric" id="inp-reset-kid-pin"
+          class="w-full px-4 py-3 rounded-xl border-2 border-deer-border text-center text-lg tracking-[0.4em] font-black focus:border-deer-orange outline-none" placeholder="••••">
+      </div>
+      <div class="flex gap-2">
+        <button id="btn-cancel-reset-kid-pin" class="flex-1 py-2.5 rounded-xl border border-deer-border text-xs font-bold text-deer-muted">Back</button>
+        <button id="btn-save-reset-kid-pin" class="flex-1 py-2.5 rounded-xl bg-deer-orange text-white text-xs font-black shadow">確認</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Data Modal -->
+  <div id="modal-reset-data" class="hidden fixed inset-0 bg-stone-900/60 backdrop-blur-md z-50 flex items-center justify-center p-4 opacity-0 transition-opacity">
+    <div class="bg-white rounded-3xl w-full max-w-sm p-5 shadow-2xl border border-deer-border space-y-4">
+      <div class="text-center">
+        <div class="text-3xl mb-1">⚠️</div>
+        <h3 class="text-base font-black text-rose-600">Reset All Data</h3>
+        <p class="text-[11px] text-deer-muted mt-1 leading-relaxed">將清除所有錢包、果樹、交易紀錄並恢復出廠設定。此操作無法復原。</p>
+      </div>
+      <div class="space-y-2 text-xs">
+        <label class="block font-bold text-deer-muted">請輸入 <span class="font-black text-rose-600">RESET</span> 確認</label>
+        <input type="text" id="inp-reset-confirm" class="w-full px-4 py-3 rounded-xl border-2 border-rose-200 text-center font-black focus:border-rose-400 outline-none" placeholder="RESET">
+      </div>
+      <div class="flex gap-2">
+        <button id="btn-cancel-reset-data" class="flex-1 py-2.5 rounded-xl border border-deer-border text-xs font-bold text-deer-muted">Back</button>
+        <button id="btn-confirm-reset-data" class="flex-1 py-2.5 rounded-xl bg-rose-500 text-white text-xs font-black shadow">確認重設</button>
+      </div>
+    </div>
+  </div>
+
   <div id="modal-onboarding" class="hidden fixed inset-0 bg-stone-900/60 backdrop-blur-md z-50 flex items-center justify-center p-4 opacity-0 transition-opacity">
     <div class="bg-white rounded-3xl w-full max-w-md max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-deer-border">
       <div class="p-6 bg-gradient-to-br from-deer-soft to-orange-50 border-b border-deer-border text-center relative">
@@ -1331,9 +1393,9 @@
 
   <!-- JavaScript -->
   <script>
-    const STORAGE_KEY = 'deerbutler_junior_v4_4';
-    const BUILD_VERSION = '20261201_v4_4';
-    const APP_VERSION = 'v4.4.0';
+    const STORAGE_KEY = 'deerbutler_junior_v4_5';
+    const BUILD_VERSION = '20261201_v4_5';
+    const APP_VERSION = 'v4.5.0';
 
     const DEFAULT_WALLETS = [
       { id: 'w_cash', name: '現金零用', icon: '💵', type: 'CASH', balance: 120.0 },
@@ -1382,6 +1444,7 @@
     let app = {
       user: { name: 'Alex', avatar: '👦🏻', avatarBg: '#fde2e4', grade: '小學三年級 · 快樂學理財' },
       fontSize: 'standard',
+      lang: 'zh',
       parentPinHash: '',
       kidPinHash: '',
       kidUnlockedThisSession: true,
@@ -1491,9 +1554,45 @@
       setTimeout(() => m.classList.add('hidden'), 200);
     }
 
-    function verifyParent6Pin(callback, title = '家長助手驗證', desc = '請輸入 6 位數家長 PIN 碼') {
+
+    let pendingAfterParentPinSetup = null;
+    function openChangeParentPinModal(afterCb) {
+      pendingAfterParentPinSetup = afterCb || null;
+      const a = document.getElementById('inp-new-parent-pin');
+      const b = document.getElementById('inp-new-parent-pin2');
+      if (a) a.value = '';
+      if (b) b.value = '';
+      pushModal('modal-change-parent-pin');
+      setTimeout(() => { if (a) a.focus(); }, 150);
+    }
+    function openResetKidPinModal() {
+      const i = document.getElementById('inp-reset-kid-pin');
+      if (i) i.value = '';
+      pushModal('modal-reset-kid-pin');
+    }
+    function openResetDataModal() {
+      const i = document.getElementById('inp-reset-confirm');
+      if (i) i.value = '';
+      pushModal('modal-reset-data');
+    }
+
+    /** Format amounts as HK$ 000,000.00 */
+    function formatHK(amount, opts = {}) {
+      const n = Number(amount) || 0;
+      const abs = Math.abs(n);
+      const formatted = abs.toLocaleString('en-HK', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const sign = opts.sign ? (n > 0 ? '+' : n < 0 ? '-' : '') : (n < 0 ? '-' : '');
+      if (opts.hidden) return '••••';
+      return `${sign}HK$ ${formatted}`;
+    }
+
+    function verifyParent6Pin(callback, title = 'Parent Gate', desc = '請輸入 6 位數家長 PIN 碼') {
+      // Always require PIN: if none set, force setup first
       if (!app.parentPinHash) {
-        callback();
+        showToast('請先設定 6 位數家長 PIN 才能進入 Parent Gate');
+        openChangeParentPinModal(() => {
+          if (app.parentPinHash) verifyParent6Pin(callback, title, desc);
+        });
         return;
       }
       pendingParentCallback = callback;
@@ -1521,7 +1620,38 @@
       return { pct, badge: '🌱 萌芽期', badgeCls: 'bg-amber-100 text-amber-800 border-amber-200', visual: '🌱', desc: '種子發芽中' };
     }
 
-    function applyFontSize(size) {
+    
+    function applyLang(lang) {
+      app.lang = lang === 'en' ? 'en' : 'zh';
+      document.documentElement.lang = app.lang === 'en' ? 'en' : 'zh-HK';
+      document.querySelectorAll('#lang-settings-group .btn-setting-lang').forEach(btn => {
+        const active = btn.dataset.lang === app.lang;
+        btn.className = active
+          ? 'btn-setting-lang py-2 rounded-xl text-xs font-black border-2 border-deer-orange bg-deer-soft text-deer-orange'
+          : 'btn-setting-lang py-2 rounded-xl text-xs font-bold border border-deer-border bg-white text-deer-text';
+      });
+      // Nav labels
+      const labels = {
+        zh: { add: '記一筆', home: '果園', wallets: '錢包', settings: '設定' },
+        en: { add: 'Add', home: 'Grove', wallets: 'Wallets', settings: 'Settings' }
+      };
+      const L = labels[app.lang] || labels.zh;
+      const map = [
+        ['#btn-add-quick .nav-label', L.add],
+        ['.nav-btn[data-tab="home"] .nav-label', L.home],
+        ['.nav-btn[data-tab="wallets"] .nav-label', L.wallets],
+        ['.nav-btn[data-tab="settings"] .nav-label', L.settings],
+      ];
+      map.forEach(([sel, txt]) => {
+        const el = document.querySelector(sel);
+        if (el) el.textContent = txt;
+      });
+      const pg = document.querySelector('#btn-header-settings span:last-child');
+      if (pg) pg.textContent = app.lang === 'en' ? 'Parent Gate' : 'Parent Gate';
+      saveToStorage();
+    }
+
+function applyFontSize(size) {
       app.fontSize = size;
       document.documentElement.setAttribute('data-font-size', size);
       document.querySelectorAll('#font-size-settings-group .btn-setting-font').forEach(btn => {
@@ -1616,7 +1746,7 @@
         const b = Number(w.balance) || 0;
         walletsTotal += b;
         const balEl = document.getElementById(`bal-${w.id}`);
-        if (balEl) balEl.textContent = app.balanceHidden ? '••••' : `HK$ ${b.toFixed(1)}`;
+        if (balEl) balEl.textContent = formatHK(b, { hidden: app.balanceHidden });
       });
 
       let treesTotal = 0;
@@ -1624,11 +1754,11 @@
 
       const grandTotal = walletsTotal + treesTotal;
       const gBal = document.getElementById('grand-total-balance');
-      if (gBal) gBal.textContent = app.balanceHidden ? '••••' : grandTotal.toFixed(1);
+      if (gBal) gBal.textContent = app.balanceHidden ? '••••' : formatHK(grandTotal).replace('HK$ ','');
       const sWall = document.getElementById('sub-wallets-total');
-      if (sWall) sWall.textContent = app.balanceHidden ? '••••' : `HK$ ${walletsTotal.toFixed(0)}`;
+      if (sWall) sWall.textContent = formatHK(walletsTotal, { hidden: app.balanceHidden });
       const sTree = document.getElementById('sub-trees-total');
-      if (sTree) sTree.textContent = app.balanceHidden ? '••••' : `HK$ ${treesTotal.toFixed(0)}`;
+      if (sTree) sTree.textContent = formatHK(treesTotal, { hidden: app.balanceHidden });
 
       const curMonth = localDateStr().slice(0, 7);
       const mTx = app.transactions.filter(t => t.date.startsWith(curMonth));
@@ -1646,9 +1776,9 @@
       });
 
       const mIncEl = document.getElementById('month-income');
-      if (mIncEl) mIncEl.textContent = app.balanceHidden ? '••••' : `+HK$ ${mInc.toFixed(1)}`;
+      if (mIncEl) mIncEl.textContent = formatHK(mInc, { sign: true, hidden: app.balanceHidden });
       const mExpEl = document.getElementById('month-expense');
-      if (mExpEl) mExpEl.textContent = app.balanceHidden ? '••••' : `-HK$ ${mExp.toFixed(1)}`;
+      if (mExpEl) mExpEl.textContent = formatHK(-Math.abs(mExp), { sign: true, hidden: app.balanceHidden });
 
       const grid = document.getElementById('tree-pools-grid');
       if (grid) {
@@ -1686,9 +1816,9 @@
       const nwCount = document.getElementById('nw-total-count');
       if (nwCount) nwCount.textContent = `${expCount} 筆支出`;
       const nVal = document.getElementById('lbl-needs-val');
-      if (nVal) nVal.textContent = `$${nSum.toFixed(0)}`;
+      if (nVal) nVal.textContent = formatHK(nSum);
       const wVal = document.getElementById('lbl-wants-val');
-      if (wVal) wVal.textContent = `$${wSum.toFixed(0)}`;
+      if (wVal) wVal.textContent = formatHK(wSum);
 
       const totalNW = nSum + wSum;
       const nPct = totalNW > 0 ? Math.round((nSum / totalNW) * 100) : 50;
@@ -1836,7 +1966,7 @@
       app.wallets.forEach(w => {
         const b = Number(w.balance) || 0;
         const balEl = document.getElementById(`bal-${w.id}`);
-        if (balEl) balEl.textContent = app.balanceHidden ? '••••' : `HK$ ${b.toFixed(1)}`;
+        if (balEl) balEl.textContent = formatHK(b, { hidden: app.balanceHidden });
       });
     }
 
@@ -2096,6 +2226,9 @@
           document.getElementById('pane-home').classList.toggle('hidden', tab !== 'home');
           document.getElementById('pane-wallets').classList.toggle('hidden', tab !== 'wallets');
           document.getElementById('pane-settings').classList.toggle('hidden', tab !== 'settings');
+          // Tips only on dashboard
+          const tips = document.getElementById('deer-speech-card');
+          if (tips) tips.parentElement.classList.toggle('hidden', tab !== 'home');
           if (tab === 'wallets') renderWalletsPage();
           if (tab === 'settings') renderSettings();
           window.scrollTo({ top: 0, behavior: 'instant' });
@@ -2408,27 +2541,32 @@
       document.getElementById('btn-close-tx-detail').onclick = popModal;
       document.getElementById('btn-txd-delete').onclick = () => {
         if (!activeInspectedTx) return;
-        const confirmDelete = () => {
-          if (!confirm('確定要刪除這筆交易紀錄嗎？金額將會自動平復。')) return;
-          revertTransactionBalance(activeInspectedTx);
-          app.transactions = app.transactions.filter(t => t.id !== activeInspectedTx.id);
-          saveToStorage();
-          popModal();
-          showToast('已刪除該筆交易紀錄！🗑️');
-        };
-        if (app.kidPinHash && !app.kidUnlockedThisSession) {
-          const pin = prompt('小金庫已上鎖，請輸入 4 位數小主人 PIN 碼確認刪除：');
+        // Kids must confirm with 4-digit PIN when PIN is set
+        if (app.kidPinHash) {
+          const pin = prompt('請輸入 4 位小主人 PIN 碼以確認刪除：');
           if (hashPin(pin || '') !== app.kidPinHash) {
             showToast('❌ 小主人 PIN 碼不正確！');
             return;
           }
         }
-        confirmDelete();
+        if (!confirm('確定要刪除這筆交易紀錄嗎？金額將會自動平復。')) return;
+        revertTransactionBalance(activeInspectedTx);
+        app.transactions = app.transactions.filter(t => t.id !== activeInspectedTx.id);
+        saveToStorage();
+        popModal();
+        showToast('已刪除該筆交易紀錄！🗑️');
       };
 
-      // Proper Edit support
+      // Proper Edit support – also require kid PIN
       document.getElementById('btn-txd-edit').onclick = () => {
         if (!activeInspectedTx) return;
+        if (app.kidPinHash) {
+          const pin = prompt('請輸入 4 位小主人 PIN 碼以確認修改：');
+          if (hashPin(pin || '') !== app.kidPinHash) {
+            showToast('❌ 小主人 PIN 碼不正確！');
+            return;
+          }
+        }
         popModal();
         setupTxModal(activeInspectedTx.type, null, null, activeInspectedTx);
         pushModal('modal-tx');
@@ -2463,6 +2601,12 @@
           showToast('已切換字體大小！✨');
         };
       });
+      document.querySelectorAll('#lang-settings-group .btn-setting-lang').forEach(btn => {
+        btn.onclick = () => {
+          applyLang(btn.dataset.lang);
+          showToast(app.lang === 'en' ? 'Language: English' : '語言：繁體中文');
+        };
+      });
       document.getElementById('btn-lang-en-placeholder').onclick = () => {
         showToast('🇬🇧 English version will be available soon! 敬請期待！');
       };
@@ -2472,15 +2616,37 @@
       document.getElementById('btn-close-manual').onclick = popModal;
       document.getElementById('btn-ack-manual').onclick = popModal;
 
-      // Backup
-      document.getElementById('btn-export-json-direct').onclick = () => {
+      // Backup helpers
+      function doExportBackup() {
         const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(app, null, 2));
         const dl = document.createElement('a');
         dl.setAttribute('href', dataStr);
         dl.setAttribute('download', `deerbutler_junior_${app.user.name || 'backup'}_${localDateStr().slice(0,10)}.json`);
         dl.click();
         showToast('已成功下載金庫備份檔案！📥');
-      };
+      }
+      function doImportBackup(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const data = JSON.parse(ev.target.result);
+            if (data.wallets && data.transactions) {
+              app = { ...app, ...data, kidUnlockedThisSession: true };
+              saveToStorage();
+              showToast('成功還原小金庫與果樹紀錄！🎉');
+              setTimeout(() => location.reload(), 600);
+            } else showToast('檔案格式不支援！');
+          } catch (err) { showToast('檔案格式不支援！'); }
+        };
+        reader.readAsText(file);
+      }
+      const expDirect = document.getElementById('btn-export-json-direct');
+      if (expDirect) expDirect.onclick = doExportBackup;
+      const expParent = document.getElementById('btn-export-json-parent');
+      if (expParent) expParent.onclick = doExportBackup;
+      const impParent = document.getElementById('btn-import-json-parent');
+      if (impParent) impParent.onchange = (e) => doImportBackup(e.target.files[0]);
 
       // Project ZIP (client-side)
       document.getElementById('btn-download-project-zip').onclick = async () => {
@@ -2641,29 +2807,56 @@
         showToast('🔒 Parent Gate locked · 已返回孩子環境');
       };
 
-      document.getElementById('btn-console-change-pin').onclick = () => {
-        const p1 = prompt('請輸入新的 6 位數純數字家長 PIN：');
-        if (!p1 || !/^\d{6}$/.test(p1.trim())) {
-          showToast('⚠️ 家長 PIN 必須為 6 位純數字！');
-          return;
-        }
-        const p2 = prompt('請再次輸入相同的 6 位數家長 PIN 確認：');
-        if (p1.trim() !== p2?.trim()) {
-          showToast('兩次輸入不符！');
-          return;
-        }
-        app.parentPinHash = hashPin(p1.trim());
+      document.getElementById('btn-console-change-pin').onclick = () => openChangeParentPinModal();
+      const removeBtn = document.getElementById('btn-console-remove-pin');
+      if (removeBtn) removeBtn.classList.add('hidden'); // removal not allowed
+      document.getElementById('btn-console-reset-kid-pin').onclick = () => openResetKidPinModal();
+
+      // Change Parent PIN modal
+      document.getElementById('btn-cancel-change-parent-pin').onclick = () => { popModal(); pendingAfterParentPinSetup = null; };
+      document.getElementById('btn-save-change-parent-pin').onclick = () => {
+        const p1 = (document.getElementById('inp-new-parent-pin').value || '').trim();
+        const p2 = (document.getElementById('inp-new-parent-pin2').value || '').trim();
+        if (!/^\d{6}$/.test(p1)) { showToast('⚠️ Parent PIN must be 6 digits'); return; }
+        if (p1 !== p2) { showToast('兩次輸入不符 / PINs do not match'); return; }
+        app.parentPinHash = hashPin(p1);
         saveToStorage();
+        popModal();
         showToast('已更新 6 位數家長 PIN！🛡️');
+        const cb = pendingAfterParentPinSetup; pendingAfterParentPinSetup = null;
+        if (typeof cb === 'function') cb();
       };
-      document.getElementById('btn-console-remove-pin').onclick = () => {
-        if (confirm('家長確認：確定要移除 6 位數家長 PIN 碼嗎？')) {
-          app.parentPinHash = '';
+
+      // Reset Kid PIN modal
+      document.getElementById('btn-cancel-reset-kid-pin').onclick = () => popModal();
+      document.getElementById('btn-save-reset-kid-pin').onclick = () => {
+        const clean = (document.getElementById('inp-reset-kid-pin').value || '').trim();
+        if (!clean) {
+          app.kidPinHash = '';
+          app.kidUnlockedThisSession = true;
           saveToStorage();
-          showToast('已移除家長 PIN 保護！');
+          popModal();
+          showToast('家長已解除孩子 PIN 鎖定！');
+          return;
         }
+        if (!/^\d{4}$/.test(clean)) { showToast('⚠️ 請輸入 4 位純數字'); return; }
+        app.kidPinHash = hashPin(clean);
+        app.kidUnlockedThisSession = true;
+        saveToStorage();
+        popModal();
+        showToast('家長已成功重設孩子 4 位 PIN！🛡️');
       };
-      document.getElementById('btn-console-reset-kid-pin').onclick = handleParentResetKidPin;
+
+      // Reset data modal
+      const resetDataBtn = document.getElementById('btn-reset-data');
+      if (resetDataBtn) resetDataBtn.onclick = () => openResetDataModal();
+      document.getElementById('btn-cancel-reset-data').onclick = () => popModal();
+      document.getElementById('btn-confirm-reset-data').onclick = () => {
+        const word = (document.getElementById('inp-reset-confirm').value || '').trim();
+        if (word !== 'RESET') { showToast('請輸入 RESET 確認'); return; }
+        localStorage.removeItem(STORAGE_KEY);
+        location.reload();
+      };
 
       document.getElementById('btn-check-update').onclick = async () => {
         showToast(`目前為 DeerButler-Junior-${APP_VERSION} (${BUILD_VERSION}) 穩定版！✨`);
@@ -2716,16 +2909,23 @@
         const color = isInc ? 'text-deer-green' : isTrn ? 'text-deer-yellow' : 'text-deer-rose';
 
         row.innerHTML = `
-          <div class="truncate flex-1">
+          <div class="truncate flex-1 min-w-0">
             <div class="font-black text-deer-text truncate">${tx.note || '零用交易'}</div>
             <div class="text-[10px] text-deer-muted mt-0.5">${tx.date}</div>
           </div>
-          <div class="font-black ${color} flex-shrink-0">${sign}HK$ ${Number(tx.amount).toFixed(1)}</div>
+          <div class="font-black ${color} flex-shrink-0 text-right">${sign}${formatHK(tx.amount).replace('HK$ ','HK$ ')}</div>
+          <button class="px-2.5 py-1 text-[11px] rounded-lg bg-deer-soft text-deer-orange font-bold border border-deer-border hover:bg-deer-soft2 flex-shrink-0" data-edit-tx="${tx.id}">Edit</button>
           <button class="px-2.5 py-1 text-[11px] rounded-lg bg-rose-50 text-rose-600 font-bold border border-rose-200 hover:bg-rose-100 flex-shrink-0" data-del-tx="${tx.id}">Delete</button>
         `;
+        row.querySelector('[data-edit-tx]').onclick = () => {
+          popModal(); // close parent mgr
+          // reopen parent console stays under; open edit form
+          if (tx.type === 'TRANSFER') { setupTxModal("TRANSFER", null, null, tx); pushModal("modal-tx"); }
+          else { setupTxModal(tx.type, null, null, tx); pushModal("modal-tx"); }
+        };
         row.querySelector('[data-del-tx]').onclick = () => {
           if (confirm(`家長確認：確定刪除「${tx.note || '此筆紀錄'}」嗎？金額將會自動平復。`)) {
-            revertTransactionBalance(tx); // FIXED: now handles TRANSFER correctly
+            revertTransactionBalance(tx);
             app.transactions = app.transactions.filter(t => t.id !== tx.id);
             saveToStorage();
             renderParentTxList();
@@ -2955,6 +3155,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       loadFromStorage();
       applyFontSize(app.fontSize);
+      applyLang(app.lang || 'zh');
       setupEvents();
       setupConsoleEvents();
       setupStepWizardEvents();
