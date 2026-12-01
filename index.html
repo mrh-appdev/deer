@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-HK" class="h-full bg-[#FAF5EB]" data-font-size="standard">
+<html lang="zh-HK" class="h-full bg-[#FAF8F5]" data-font-size="standard">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <meta name="theme-color" content="#D7B690">
+  <meta name="theme-color" content="#5BA89A">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="鹿管家 Junior">
@@ -27,30 +27,30 @@
         extend: {
           colors: {
             deer: {
-              // Konpeito Sugar Candy – Soft Lilac, Matcha Milk Mint, Vanilla Cream, Honey Oak
-              orange: '#D7B690',          // Honey Oak (primary action)
-              orangeDark: '#C4A07A',      // Deeper honey oak
-              orangeLight: '#E8D5C0',     // Light oak
-              soft: '#D5C6E0',            // Soft Lilac
-              soft2: '#C3DDD1',           // Matcha Milk Mint
-              cream: '#FAF5EB',           // Warm Vanilla Cream
-              bg: '#FAF5EB',
+              // Soft Coastal Candy – clear, readable, kid-friendly
+              orange: '#5BA89A',          // Teal mint primary (buttons)
+              orangeDark: '#4A9084',      // Deeper teal
+              orangeLight: '#7BC4B6',
+              soft: '#D4EDE6',            // Soft mint fill
+              soft2: '#E8F5F1',
+              cream: '#FAF8F5',           // Warm vanilla cream bg
+              bg: '#FAF8F5',
               card: '#FFFFFF',
-              border: '#E0D4C4',          // Soft cream border
-              text: '#4A3F35',            // Warm charcoal brown
-              muted: '#8A7B6C',           // Soft muted oak
-              green: '#8AB661',           // Matcha (Forest Habit Grove retained)
-              greenSoft: '#C3DDD1',       // Matcha Milk Mint
-              rose: '#D4A0B0',
-              roseSoft: '#F5E8EE',
-              yellow: '#E8C46A',
-              yellowSoft: '#FBF6E6',
-              blue: '#A8B8C8',
-              blueSoft: '#E8EEF4',
-              purple: '#D5C6E0',          // Soft Lilac
-              purpleSoft: '#F0EAF5',
-              brown: '#D7B690',           // Honey Oak
-              wood: '#D7B690'
+              border: '#E0E5E3',          // Neutral soft border
+              text: '#1F2937',            // Charcoal (NOT brown)
+              muted: '#6B7280',           // Cool gray muted
+              green: '#8AB661',           // Matcha grove
+              greenSoft: '#E3F0D9',
+              rose: '#E07A7A',
+              roseSoft: '#FCEAEA',
+              yellow: '#E8B86D',
+              yellowSoft: '#FBF3E0',
+              blue: '#6B9BB8',
+              blueSoft: '#E8F0F5',
+              purple: '#5BA89A',          // Redirect purple token to teal
+              purpleSoft: '#D4EDE6',
+              brown: '#5BA89A',
+              wood: '#A8B5B0'
             }
           },
           fontFamily: {
@@ -99,13 +99,13 @@
       transition: all 0.2s cubic-bezier(0.34, 1.4, 0.64, 1);
     }
     .nav-btn.active {
-      background-color: #D7B690;
+      background-color: #5BA89A;
       color: #ffffff;
     }
     .nav-btn:active { transform: scale(0.93); }
     .nav-center-btn {
       transition: all 0.2s cubic-bezier(0.34, 1.4, 0.64, 1);
-      background: #D7B690;
+      background: #5BA89A;
     }
     .nav-center-btn:active { transform: scale(0.92); }
 
@@ -165,16 +165,28 @@
       background-image: radial-gradient(circle at 100% 0%, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 60%),
                         linear-gradient(135deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0) 100%);
     }
+
+    /* Modals inherit app font scale */
+    [id^="modal-"] { font-size: 1rem; }
+    [id^="modal-"] h3, [id^="modal-"] h4 { font-size: 1.05rem; }
+    [id^="modal-"] .text-xs { font-size: 0.85rem; }
+    [id^="modal-"] .text-\[11px\], [id^="modal-"] .text-\[10px\] { font-size: 0.8rem; }
+    /* Number inputs slightly larger */
+    input[type="number"], input[inputmode="decimal"], #tx-amount, #adj-amount, #tree-goal-input {
+      font-size: 1.25rem !important;
+      padding-top: 0.75rem !important;
+      padding-bottom: 0.75rem !important;
+    }
   </style>
 </head>
 <body class="h-full bg-deer-bg text-deer-text selection:bg-deer-orange selection:text-white flex flex-col antialiased">
 
   <!-- Kid 4-digit PIN Lock Screen -->
-  <div id="kid-lock-screen" class="hidden fixed inset-0 bg-gradient-to-b from-[#FAF5EB] to-[#D5C6E0] z-40 flex items-center justify-center p-5">
+  <div id="kid-lock-screen" class="hidden fixed inset-0 bg-gradient-to-b from-[#FAF8F5] to-[#D4EDE6] z-40 flex items-center justify-center p-5">
     <div class="bg-white rounded-3xl w-full max-w-xs p-6 shadow-2xl border border-deer-border text-center space-y-4">
       <div class="w-16 h-16 rounded-2xl bg-deer-soft border border-deer-border flex items-center justify-center mx-auto shadow-xs overflow-hidden p-1">
         <svg viewBox="0 0 512 512" class="w-full h-full deer-bounce">
-          <rect width="512" height="512" rx="115" fill="#D7B690"/>
+          <rect width="512" height="512" rx="115" fill="#5BA89A"/>
           <circle cx="256" cy="265" r="185" fill="#ffffff"/>
           <path d="M125 125 L175 145 L155 170 M175 145 L185 85" stroke="#7e5233" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
           <path d="M387 125 L337 145 L357 170 M337 145 L327 85" stroke="#7e5233" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
@@ -190,7 +202,7 @@
         </svg>
       </div>
       <div>
-        <h2 class="text-base font-black text-deer-orange" id="lock-kid-greeting">小鹿金庫上鎖咗！</h2>
+        <h2 class="text-base font-black text-deer-text" id="lock-kid-greeting">小鹿金庫上鎖咗！</h2>
         <p class="text-xs text-deer-muted mt-1">請輸入你的 4 位小主人 PIN 碼</p>
       </div>
       <input type="password" maxlength="4" pattern="[0-9]*" inputmode="numeric" id="inp-kid-unlock-pin"
@@ -217,7 +229,7 @@
     <div class="flex items-center gap-2.5 min-w-0">
       <div class="w-10 h-10 rounded-2xl bg-deer-orange border border-deer-border flex items-center justify-center shadow-xs overflow-hidden cursor-pointer p-0.5 flex-shrink-0" id="header-deer-btn">
         <svg viewBox="0 0 512 512" class="w-full h-full deer-bounce">
-          <rect width="512" height="512" rx="115" fill="#D7B690"/>
+          <rect width="512" height="512" rx="115" fill="#5BA89A"/>
           <circle cx="256" cy="265" r="185" fill="#ffffff"/>
           <path d="M125 125 L175 145 L155 170 M175 145 L185 85" stroke="#7e5233" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
           <path d="M387 125 L337 145 L357 170 M337 145 L327 85" stroke="#7e5233" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
@@ -234,8 +246,8 @@
       </div>
       <div class="min-w-0">
         <div class="flex items-center gap-1.5 flex-wrap">
-          <h1 class="text-base font-black text-deer-orange leading-tight truncate">DeerButler Jr.</h1>
-          <span class="text-[10px] font-extrabold px-1.5 py-0.5 bg-deer-soft text-deer-muted rounded-full border border-deer-border flex-shrink-0">v4.6 Konpeito</span>
+          <h1 class="text-base font-black text-deer-text leading-tight truncate">DeerButler Jr.</h1>
+          <span class="text-[10px] font-extrabold px-1.5 py-0.5 bg-deer-soft text-deer-muted rounded-full border border-deer-border flex-shrink-0">v4.7 Coastal</span>
         </div>
         <p class="text-[11px] font-bold text-deer-muted truncate">Kind helper for little gentlefolk · <span id="header-user-badge">小主人</span></p>
       </div>
@@ -253,7 +265,7 @@
     <div id="deer-speech-card" class="bg-white/95 border border-deer-border rounded-3xl p-3.5 shadow-card flex items-center gap-3 relative cursor-pointer interactive-card hover:border-deer-orange/50 transition">
       <div class="w-14 h-14 rounded-2xl bg-deer-soft border border-deer-border flex-shrink-0 flex flex-col items-center justify-center p-0.5 shadow-xs overflow-hidden">
         <svg viewBox="0 0 512 512" class="w-full h-full deer-bounce">
-          <rect width="512" height="512" rx="115" fill="#D7B690"/>
+          <rect width="512" height="512" rx="115" fill="#5BA89A"/>
           <circle cx="256" cy="265" r="185" fill="#ffffff"/>
           <path d="M125 125 L175 145 L155 170 M175 145 L185 85" stroke="#7e5233" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
           <path d="M387 125 L337 145 L357 170 M337 145 L327 85" stroke="#7e5233" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
@@ -287,7 +299,7 @@
     <!-- TAB 1: Home -->
     <section id="pane-home" class="space-y-4">
       <!-- Wealth Summary – Momo / Hinoki, avatar left of title, bigger pills -->
-      <div class="bg-gradient-to-br from-[#D5C6E0] via-[#FAF5EB] to-[#C3DDD1] text-deer-text p-5 sm:p-6 rounded-3xl shadow-card border border-deer-border relative overflow-hidden">
+      <div class="bg-gradient-to-br from-[#D4EDE6] via-[#FAF8F5] to-[#D4EDE6] text-deer-text p-5 sm:p-6 rounded-3xl shadow-card border border-deer-border relative overflow-hidden">
         <div class="absolute -right-3 -bottom-4 text-8xl opacity-10 select-none pointer-events-none">👛</div>
         <div class="flex items-start justify-between gap-3">
           <div class="flex items-start gap-3 min-w-0">
@@ -336,9 +348,10 @@
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2.5 min-w-0">
             <div class="w-10 h-10 rounded-2xl bg-[#8AB661] flex items-center justify-center text-lg flex-shrink-0 shadow-xs">🌱</div>
-            <div class="min-w-0">
+            <div class="min-w-0 flex-1">
               <h3 class="text-sm font-black text-[#8AB661]">Forest Habit Grove · 小鹿果園</h3>
               <p class="text-[11px] text-deer-muted truncate">Water your savings every day to grow mighty trees!</p>
+              <p class="text-xs font-black text-deer-text mt-0.5">Total reserves: <span id="grove-total-saved" class="text-[#8AB661]">HK$ 0.00</span></p>
             </div>
           </div>
           <button id="btn-save-into-tree" class="px-3.5 py-1.5 bg-[#8AB661] hover:bg-[#6F9A4E] text-white text-xs font-black rounded-full shadow-xs flex items-center gap-1 transition flex-shrink-0">
@@ -417,16 +430,16 @@
       <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5" id="wallets-cards-container">
         <!-- Cash – Matcha Milk Mint -->
         <div class="rounded-3xl p-5 relative overflow-hidden interactive-card cursor-pointer bg-white border border-deer-border shadow-card flex flex-col justify-between min-h-[168px]" data-wallet="w_cash">
-          <div class="absolute top-0 left-0 w-1.5 h-full rounded-l-3xl" style="background:#C3DDD1;"></div>
+          <div class="absolute top-0 left-0 w-1.5 h-full rounded-l-3xl" style="background:#D4EDE6;"></div>
           <div class="flex items-center justify-between pl-2">
             <div class="flex items-center gap-2.5">
-              <div class="w-11 h-11 rounded-2xl flex items-center justify-center text-xl shadow-xs" style="background:#C3DDD1;">💵</div>
+              <div class="w-11 h-11 rounded-2xl flex items-center justify-center text-xl shadow-xs" style="background:#D4EDE6;">💵</div>
               <div>
                 <div class="text-xs font-black text-deer-text" data-i18n="wallet_cash">Cash Pocket</div>
                 <div class="text-[10px] text-deer-muted font-bold">CASH</div>
               </div>
             </div>
-            <span class="text-[10px] font-black px-2 py-0.5 rounded-full" style="background:#C3DDD1;color:#3d5c4a;">Everyday</span>
+            <span class="text-[10px] font-black px-2 py-0.5 rounded-full" style="background:#D4EDE6;color:#3d5c4a;">Everyday</span>
           </div>
           <div class="pl-2 mt-3">
             <div class="text-[11px] text-deer-muted font-semibold" data-i18n="wallet_cash_desc">Coins & notes in hand</div>
@@ -440,16 +453,16 @@
 
         <!-- Bank – Soft Lilac -->
         <div class="rounded-3xl p-5 relative overflow-hidden interactive-card cursor-pointer bg-white border border-deer-border shadow-card flex flex-col justify-between min-h-[168px]" data-wallet="w_bank">
-          <div class="absolute top-0 left-0 w-1.5 h-full rounded-l-3xl" style="background:#D5C6E0;"></div>
+          <div class="absolute top-0 left-0 w-1.5 h-full rounded-l-3xl" style="background:#D4EDE6;"></div>
           <div class="flex items-center justify-between pl-2">
             <div class="flex items-center gap-2.5">
-              <div class="w-11 h-11 rounded-2xl flex items-center justify-center text-xl shadow-xs" style="background:#D5C6E0;">🏦</div>
+              <div class="w-11 h-11 rounded-2xl flex items-center justify-center text-xl shadow-xs" style="background:#D4EDE6;">🏦</div>
               <div>
                 <div class="text-xs font-black text-deer-text" data-i18n="wallet_bank">Bank Account</div>
                 <div class="text-[10px] text-deer-muted font-bold">BANK</div>
               </div>
             </div>
-            <span class="text-[10px] font-black px-2 py-0.5 rounded-full" style="background:#D5C6E0;color:#5a4a6a;">Savings</span>
+            <span class="text-[10px] font-black px-2 py-0.5 rounded-full" style="background:#D4EDE6;color:#5a4a6a;">Savings</span>
           </div>
           <div class="pl-2 mt-3">
             <div class="text-[11px] text-deer-muted font-semibold" data-i18n="wallet_bank_desc">Children's savings account</div>
@@ -463,7 +476,7 @@
 
         <!-- Octopus – Honey Oak -->
         <div class="rounded-3xl p-5 relative overflow-hidden interactive-card cursor-pointer bg-white border border-deer-border shadow-card flex flex-col justify-between min-h-[168px]" data-wallet="w_octopus">
-          <div class="absolute top-0 left-0 w-1.5 h-full rounded-l-3xl" style="background:#D7B690;"></div>
+          <div class="absolute top-0 left-0 w-1.5 h-full rounded-l-3xl" style="background:#5BA89A;"></div>
           <div class="flex items-center justify-between pl-2">
             <div class="flex items-center gap-2.5">
               <div class="w-11 h-11 rounded-2xl flex items-center justify-center text-xl shadow-xs" style="background:#F0E4D4;">♾️</div>
@@ -491,7 +504,7 @@
       <!-- 1. Kid Profile -->
       <div class="bg-white p-4 sm:p-5 rounded-3xl border border-deer-border shadow-card space-y-3">
         <div class="flex items-center justify-between">
-          <h2 class="text-sm font-black text-deer-orange flex items-center gap-1.5">
+          <h2 class="text-sm font-black text-deer-text flex items-center gap-1.5">
             <span>👤</span> <span>1. 小主人檔案與 4 位 PIN</span>
           </h2>
           <button id="btn-edit-user" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-deer-soft text-deer-orange border border-deer-border hover:bg-deer-soft2 transition">
@@ -523,7 +536,7 @@
 
       <!-- 2. Font & Language -->
       <div class="bg-white p-4 sm:p-5 rounded-3xl border border-deer-border shadow-card space-y-3.5">
-        <h2 class="text-sm font-black text-deer-orange flex items-center gap-1.5">
+        <h2 class="text-sm font-black text-deer-text flex items-center gap-1.5">
           <span>🌐</span> <span>2. 語言設定與字體大小</span>
         </h2>
         <div class="space-y-2">
@@ -534,18 +547,11 @@
             <button data-size="large" class="btn-setting-font py-2 rounded-xl text-sm font-bold border border-deer-border bg-white text-deer-text">大 (18px)</button>
           </div>
           <div class="pt-2">
-            <p class="text-[11px] font-bold text-deer-muted mb-1.5">🌐 Language / 語言</p>
+            <p class="text-[11px] font-bold text-deer-muted mb-1.5" data-i18n="settings_lang">🌐 Language</p>
             <div class="grid grid-cols-2 gap-2" id="lang-settings-group">
               <button data-lang="zh" class="btn-setting-lang py-2 rounded-xl text-xs font-black border-2 border-deer-orange bg-deer-soft text-deer-orange">繁體中文</button>
-              <button data-lang="en" class="btn-setting-lang py-2 rounded-xl text-xs font-bold border border-deer-border bg-white text-deer-text">English</button>
+              <button data-lang="en" class="btn-setting-lang py-2 rounded-xl text-xs font-bold border border-deer-border bg-white text-deer-text">English (UK)</button>
             </div>
-          </div>
-        </div>
-        <div class="space-y-2 pt-2 border-t border-deer-border/60">
-          <label class="block text-xs font-bold text-deer-muted">系統語言</label>
-          <div class="grid grid-cols-2 gap-2">
-            <button class="py-2 rounded-xl text-xs font-black border-2 border-deer-orange bg-deer-soft text-deer-orange">🇭🇰 繁體中文</button>
-            <button id="btn-lang-en-placeholder" class="py-2 rounded-xl text-xs font-bold border border-deer-border bg-stone-50 text-deer-muted">🇬🇧 English (Coming Soon)</button>
           </div>
         </div>
       </div>
@@ -574,7 +580,7 @@
 
 <!-- 5. Manual -->
       <div class="bg-white p-4 sm:p-5 rounded-3xl border border-deer-border shadow-card space-y-2.5">
-        <h2 class="text-sm font-black text-deer-orange flex items-center gap-1.5">
+        <h2 class="text-sm font-black text-deer-text flex items-center gap-1.5">
           <span>📖</span> <span>5. 使用手冊與教學</span>
         </h2>
         <button id="btn-open-manual" class="w-full py-2.5 px-3 rounded-xl border border-deer-border text-xs font-bold text-deer-text bg-white hover:bg-deer-soft transition flex items-center justify-between">
@@ -584,7 +590,7 @@
       </div>
 
       <div class="text-center text-xs text-deer-muted py-2 font-bold">
-        🦌 鹿管家 Junior · 小鹿果園與趣味理財 (v4.6.0 · Konpeito)
+        🦌 鹿管家 Junior · 小鹿果園與趣味理財 (v4.7.0 · Coastal)
       </div>
     </section>
   </main>
@@ -616,11 +622,11 @@
   <!-- Full Records Modal -->
   <div id="modal-records-popup" class="hidden fixed inset-0 bg-stone-900/60 backdrop-blur-md z-50 flex items-center justify-center p-3 sm:p-4 opacity-0 transition-opacity">
     <div class="bg-white rounded-3xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-deer-border">
-      <div class="px-5 py-4 border-b border-deer-border bg-deer-soft flex items-center justify-between">
+      <div class="px-5 py-4 border-b border-deer-border bg-[#E8F5F1] border-b border-deer-border flex items-center justify-between">
         <div class="flex items-center gap-2">
           <span class="text-2xl">📜</span>
           <div>
-            <h3 class="text-sm font-black text-deer-orange">完整歷史交易明細</h3>
+            <h3 class="text-sm font-black text-deer-text">完整歷史交易明細</h3>
             <p class="text-[10px] text-deer-muted">檢視、篩選、修改或刪除所有紀錄</p>
           </div>
         </div>
@@ -651,7 +657,7 @@
   <div id="modal-tx" class="hidden fixed inset-0 bg-stone-900/50 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 opacity-0 transition-opacity">
     <div class="bg-white rounded-t-3xl sm:rounded-3xl w-full max-w-md max-h-[92vh] flex flex-col overflow-hidden shadow-2xl border border-deer-border">
       <div class="px-5 py-3.5 border-b border-deer-border flex items-center justify-between bg-deer-soft">
-        <h3 class="text-sm font-black text-deer-orange flex items-center gap-1.5">
+        <h3 class="text-sm font-black text-deer-text flex items-center gap-1.5">
           <span>✏️</span> <span id="tx-modal-title">小鹿記帳：記錄一筆零用錢</span>
         </h3>
         <button id="btn-close-tx" class="w-8 h-8 rounded-full bg-white text-deer-muted flex items-center justify-center text-lg font-bold shadow-xs">&times;</button>
@@ -737,7 +743,7 @@
   <!-- Tree Details Modal -->
   <div id="modal-tree-details" class="hidden fixed inset-0 bg-stone-900/60 backdrop-blur-md z-50 flex items-center justify-center p-4 opacity-0 transition-opacity">
     <div class="bg-white rounded-3xl w-full max-w-sm overflow-hidden shadow-2xl border border-deer-border">
-      <div class="p-6 bg-gradient-to-br from-emerald-600 via-emerald-700 to-teal-800 text-white relative text-center">
+      <div id="tree-popup-banner" class="p-6 bg-gradient-to-br from-emerald-500 via-teal-600 to-teal-700 text-white relative text-center transition-colors">
         <button id="btn-close-tree-details" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/20 text-white flex items-center justify-center text-lg font-bold hover:bg-white/30">&times;</button>
         <div class="w-16 h-16 rounded-3xl bg-white/20 backdrop-blur-sm border-2 border-white/40 flex items-center justify-center mx-auto text-4xl shadow-md tree-pulse">
           <span id="tree-popup-avatar">🍓</span>
@@ -819,22 +825,24 @@
   <!-- Wallet Details Modal -->
   <div id="modal-wallet-details" class="hidden fixed inset-0 bg-stone-900/60 backdrop-blur-md z-50 flex items-center justify-center p-3 sm:p-4 opacity-0 transition-opacity">
     <div class="bg-white rounded-3xl w-full max-w-md max-h-[88vh] flex flex-col overflow-hidden shadow-2xl border border-deer-border">
-      <div class="p-5 text-white flex items-center justify-between" id="wallet-modal-header" style="background: linear-gradient(135deg, #2d774d 0%, #1d5b36 100%);">
+      <div class="p-5 text-deer-text flex items-center justify-between border-b border-deer-border bg-[#E8F5F1]" id="wallet-modal-header">
         <div class="flex items-center gap-3">
-          <span class="text-3xl" id="wallet-modal-icon">💵</span>
+          <div class="w-12 h-12 rounded-2xl bg-white border border-deer-border flex items-center justify-center text-2xl shadow-xs">
+            <span id="wallet-modal-icon">💵</span>
+          </div>
           <div>
-            <h3 class="text-base font-black" id="wallet-modal-name">現金零用錢包</h3>
-            <div class="text-xl font-black mt-0.5" id="wallet-modal-bal">HK$ 120.0</div>
+            <h3 class="text-base font-black text-deer-text" id="wallet-modal-name">Cash Pocket</h3>
+            <div class="text-xl font-black mt-0.5 text-deer-orange" id="wallet-modal-bal">HK$ 120.00</div>
           </div>
         </div>
-        <button id="btn-close-wallet-modal" class="w-8 h-8 rounded-full bg-white/20 text-white flex items-center justify-center text-lg font-bold hover:bg-white/30">&times;</button>
+        <button id="btn-close-wallet-modal" class="w-8 h-8 rounded-full bg-white border border-deer-border text-deer-muted flex items-center justify-center text-lg font-bold hover:bg-deer-soft">&times;</button>
       </div>
-      <div class="p-4 bg-deer-bg border-b border-deer-border grid grid-cols-2 gap-2">
-        <button id="btn-wallet-action-exp" class="py-2.5 rounded-2xl bg-white border border-deer-border text-xs font-black text-deer-rose shadow-xs hover:bg-rose-50 flex items-center justify-center gap-1">
-          <span>🍂</span> <span>記一筆花費</span>
+      <div class="p-4 bg-white border-b border-deer-border grid grid-cols-2 gap-2">
+        <button id="btn-wallet-action-exp" class="py-2.5 rounded-2xl bg-rose-50 border border-rose-200 text-sm font-black text-rose-600 shadow-xs hover:bg-rose-100 flex items-center justify-center gap-1.5">
+          <span>−</span> <span>Spend</span>
         </button>
-        <button id="btn-wallet-action-inc" class="py-2.5 rounded-2xl bg-white border border-deer-border text-xs font-black text-deer-green shadow-xs hover:bg-emerald-50 flex items-center justify-center gap-1">
-          <span>🌾</span> <span>存入零用錢</span>
+        <button id="btn-wallet-action-inc" class="py-2.5 rounded-2xl bg-deer-soft border border-deer-border text-sm font-black text-deer-orange shadow-xs hover:bg-deer-soft2 flex items-center justify-center gap-1.5">
+          <span>＋</span> <span>Add money</span>
         </button>
       </div>
       <div class="p-4 overflow-y-auto space-y-3 flex-1 text-xs">
@@ -850,11 +858,11 @@
   <!-- Transaction Detail Modal -->
   <div id="modal-tx-detail" class="hidden fixed inset-0 bg-stone-900/60 backdrop-blur-md z-50 flex items-center justify-center p-4 opacity-0 transition-opacity">
     <div class="bg-white rounded-3xl w-full max-w-sm overflow-hidden shadow-2xl border border-deer-border">
-      <div class="px-5 py-3.5 border-b border-deer-border flex items-center justify-between bg-deer-soft">
-        <h3 class="text-sm font-black text-deer-orange flex items-center gap-1.5">
-          <span>📝</span> <span>交易明細詳情</span>
+      <div class="px-5 py-3.5 border-b border-deer-border flex items-center justify-between bg-[#E8F5F1]">
+        <h3 class="text-base font-black text-deer-text flex items-center gap-1.5">
+          <span>📝</span> <span>Transaction details</span>
         </h3>
-        <button id="btn-close-tx-detail" class="w-8 h-8 rounded-full bg-white text-deer-muted flex items-center justify-center text-lg font-bold shadow-xs">&times;</button>
+        <button id="btn-close-tx-detail" class="w-8 h-8 rounded-full bg-white border border-deer-border text-deer-muted flex items-center justify-center text-lg font-bold shadow-xs hover:bg-white">&times;</button>
       </div>
       <div class="p-5 space-y-3.5 text-xs">
         <div class="text-center py-2">
@@ -921,6 +929,16 @@
           </div>
         </div>
         <div class="p-4 rounded-2xl bg-white border border-deer-border shadow-xs space-y-2.5">
+          <span class="text-xs font-black text-deer-text block">💾 Data Backup & Restore</span>
+          <p class="text-[11px] text-deer-muted">下載備份或還原金庫資料（僅家長可用）。</p>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="btn-export-json-parent" class="py-2.5 rounded-xl border border-deer-border text-xs font-black text-deer-orange bg-deer-soft hover:bg-deer-soft2 transition">📥 下載備份</button>
+            <label class="py-2.5 rounded-xl border border-deer-border text-xs font-black text-deer-text bg-white hover:bg-deer-soft transition flex items-center justify-center cursor-pointer">
+              📤 還原備份
+              <input type="file" id="btn-import-json-parent" accept="application/json,.json" class="hidden">
+            </label>
+          </div>
+        <div class="p-4 rounded-2xl bg-white border border-deer-border shadow-xs space-y-2.5">
           <span class="text-xs font-black text-deer-text block">🛠️ 系統工具</span>
           <button id="btn-console-reset-kid-pin" class="w-full py-2.5 px-3 rounded-xl border border-amber-200 bg-amber-50/70 hover:bg-amber-100 text-xs font-bold text-amber-900 transition flex items-center justify-between">
             <span>🩺 協助孩子重設 4 位數 PIN</span>
@@ -937,16 +955,6 @@
             ↺ 清除所有資料重設金庫 (Factory Reset)
           </button>
         </div>
-        <div class="p-4 rounded-2xl bg-white border border-deer-border shadow-xs space-y-2.5">
-          <span class="text-xs font-black text-deer-text block">💾 Data Backup & Restore</span>
-          <p class="text-[11px] text-deer-muted">下載備份或還原金庫資料（僅家長可用）。</p>
-          <div class="grid grid-cols-2 gap-2">
-            <button type="button" id="btn-export-json-parent" class="py-2.5 rounded-xl border border-deer-border text-xs font-black text-deer-orange bg-deer-soft hover:bg-deer-soft2 transition">📥 下載備份</button>
-            <label class="py-2.5 rounded-xl border border-deer-border text-xs font-black text-deer-text bg-white hover:bg-deer-soft transition flex items-center justify-center cursor-pointer">
-              📤 還原備份
-              <input type="file" id="btn-import-json-parent" accept="application/json,.json" class="hidden">
-            </label>
-          </div>
         </div>
       </div>
     </div>
@@ -956,7 +964,7 @@
   <div id="modal-parent-tx-mgr" class="hidden fixed inset-0 bg-stone-900/60 backdrop-blur-md z-50 flex items-center justify-center p-3 sm:p-4 opacity-0 transition-opacity">
     <div class="bg-white rounded-3xl w-full max-w-lg max-h-[88vh] flex flex-col overflow-hidden shadow-2xl border border-deer-border">
       <div class="px-5 py-3.5 border-b border-deer-border flex items-center justify-between bg-deer-soft">
-        <h3 class="text-sm font-black text-deer-orange flex items-center gap-1.5">
+        <h3 class="text-sm font-black text-deer-text flex items-center gap-1.5">
           <span>📝</span> <span>家長審核：管理所有交易紀錄</span>
         </h3>
         <button id="btn-close-parent-tx-mgr" class="w-8 h-8 rounded-full bg-white text-deer-muted flex items-center justify-center text-lg font-bold shadow-xs">&times;</button>
@@ -979,7 +987,7 @@
     <div class="bg-white rounded-3xl w-full max-w-sm overflow-hidden shadow-2xl border-2 border-amber-300 text-center p-6 space-y-4">
       <div class="w-20 h-20 rounded-full bg-amber-100/80 border-2 border-amber-300 flex items-center justify-center mx-auto text-4xl deer-bounce">🥺</div>
       <div>
-        <h3 class="text-base font-black text-deer-orange">小鹿深情呼喚：請再諗一諗！</h3>
+        <h3 class="text-base font-black text-deer-text">小鹿深情呼喚：請再諗一諗！</h3>
         <p class="text-xs text-deer-muted mt-1.5 leading-relaxed">
           你確定要由 <strong class="text-deer-text" id="reconsider-from-tree-name">果樹</strong> 提款嗎？<br>
           果樹好不容易長出枝葉與花朵，提款會令成長進度倒退㗎！如果唔係特別緊急，不如留返佢繼續儲？🌱
@@ -1041,7 +1049,7 @@
   <div id="modal-user" class="hidden fixed inset-0 bg-stone-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 opacity-0 transition-opacity">
     <div class="bg-white rounded-3xl w-full max-w-sm overflow-hidden shadow-2xl border border-deer-border">
       <div class="px-5 py-3.5 border-b border-deer-border flex items-center justify-between bg-deer-soft">
-        <h3 class="text-sm font-black text-deer-orange flex items-center gap-1.5">
+        <h3 class="text-sm font-black text-deer-text flex items-center gap-1.5">
           <span>🎨</span> <span>小主人個人化造型</span>
         </h3>
         <button id="btn-close-user" class="w-8 h-8 rounded-full bg-white text-deer-muted flex items-center justify-center text-lg font-bold shadow-xs">&times;</button>
@@ -1095,7 +1103,7 @@
   <div id="modal-adjust-wallet" class="hidden fixed inset-0 bg-stone-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4 opacity-0 transition-opacity">
     <div class="bg-white rounded-3xl w-full max-w-sm overflow-hidden shadow-2xl border border-deer-border">
       <div class="px-5 py-3.5 border-b border-deer-border flex items-center justify-between bg-deer-soft">
-        <h3 class="text-sm font-black text-deer-orange" id="adjust-wallet-title">校準錢包餘額</h3>
+        <h3 class="text-sm font-black text-deer-text" id="adjust-wallet-title">校準錢包餘額</h3>
         <button id="btn-close-adjust" class="w-8 h-8 rounded-full bg-white text-deer-muted flex items-center justify-center text-lg font-bold shadow-xs">&times;</button>
       </div>
       <div class="p-5 space-y-3.5 text-xs">
@@ -1113,7 +1121,7 @@
   <div id="modal-manual" class="hidden fixed inset-0 bg-stone-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4 opacity-0 transition-opacity">
     <div class="bg-white rounded-3xl w-full max-w-md max-h-[85vh] flex flex-col overflow-hidden shadow-2xl border border-deer-border">
       <div class="px-5 py-3.5 border-b border-deer-border flex items-center justify-between bg-deer-soft">
-        <h3 class="text-sm font-black text-deer-orange flex items-center gap-1.5">
+        <h3 class="text-sm font-black text-deer-text flex items-center gap-1.5">
           <span>📖</span> <span>小鹿理財與果樹使用手冊</span>
         </h3>
         <button id="btn-close-manual" class="w-8 h-8 rounded-full bg-white text-deer-muted flex items-center justify-center text-lg font-bold shadow-xs">&times;</button>
@@ -1210,6 +1218,27 @@
     </div>
   </div>
 
+
+  <!-- App Confirm Dialog (replaces OS confirm/prompt) -->
+  <div id="modal-app-confirm" class="hidden fixed inset-0 bg-stone-900/50 backdrop-blur-md z-[60] flex items-center justify-center p-4 opacity-0 transition-opacity">
+    <div class="bg-white rounded-3xl w-full max-w-sm overflow-hidden shadow-2xl border border-deer-border">
+      <div class="px-5 py-4 bg-[#E8F5F1] border-b border-deer-border flex items-center gap-2">
+        <span class="text-xl" id="app-confirm-icon">⚠️</span>
+        <h3 class="text-base font-black text-deer-text" id="app-confirm-title">Please confirm</h3>
+      </div>
+      <div class="p-5 space-y-4">
+        <p class="text-sm text-deer-muted leading-relaxed" id="app-confirm-msg">Are you sure?</p>
+        <div id="app-confirm-input-wrap" class="hidden">
+          <input type="text" id="app-confirm-input" class="w-full px-4 py-3 rounded-xl border-2 border-deer-border text-center font-bold focus:border-deer-orange outline-none" placeholder="">
+        </div>
+        <div class="flex gap-2">
+          <button id="btn-app-confirm-cancel" class="flex-1 py-2.5 rounded-xl border border-deer-border text-sm font-bold text-deer-muted bg-white">Back</button>
+          <button id="btn-app-confirm-ok" class="flex-1 py-2.5 rounded-xl bg-deer-orange text-white text-sm font-black shadow">Confirm</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div id="modal-onboarding" class="hidden fixed inset-0 bg-stone-900/60 backdrop-blur-md z-50 flex items-center justify-center p-4 opacity-0 transition-opacity">
     <div class="bg-white rounded-3xl w-full max-w-md max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-deer-border">
       <div class="p-6 bg-gradient-to-br from-deer-soft to-orange-50 border-b border-deer-border text-center relative">
@@ -1245,10 +1274,10 @@
   <!-- Step Wizard Modal -->
   <div id="modal-step-wizard" class="hidden fixed inset-0 bg-stone-900/60 backdrop-blur-md z-50 flex items-center justify-center p-3 sm:p-4 opacity-0 transition-opacity">
     <div class="bg-white rounded-3xl w-full max-w-md max-h-[92vh] flex flex-col overflow-hidden shadow-2xl border border-deer-border">
-      <div class="px-5 py-4 border-b border-deer-border bg-deer-soft flex items-center justify-between">
+      <div class="px-5 py-4 border-b border-deer-border bg-[#E8F5F1] border-b border-deer-border flex items-center justify-between">
         <div class="flex items-center gap-2">
           <span class="text-xl">🧙‍♂️</span>
-          <h3 class="text-sm font-black text-deer-orange" id="wiz-step-title">步驟 1/3：家長 6 位 PIN 設定</h3>
+          <h3 class="text-sm font-black text-deer-text" id="wiz-step-title">步驟 1/3：家長 6 位 PIN 設定</h3>
         </div>
         <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-white text-deer-orange border border-deer-border" id="wiz-step-pill">1 / 3</span>
       </div>
@@ -1402,9 +1431,9 @@
 
   <!-- JavaScript -->
   <script>
-    const STORAGE_KEY = 'deerbutler_junior_v4_6';
-    const BUILD_VERSION = '20261201_v4_6';
-    const APP_VERSION = 'v4.6.0';
+    const STORAGE_KEY = 'deerbutler_junior_v4_7';
+    const BUILD_VERSION = '20261201_v4_7';
+    const APP_VERSION = 'v4.7.0';
 
     const DEFAULT_WALLETS = [
       { id: 'w_cash', name: '現金零用', icon: '💵', type: 'CASH', balance: 120.0 },
@@ -1544,6 +1573,49 @@
       document.getElementById('toast-msg').innerHTML = msg;
       el.classList.remove('opacity-0', '-translate-y-4');
       setTimeout(() => el.classList.add('opacity-0', '-translate-y-4'), 2800);
+    }
+
+
+    let _confirmResolve = null;
+    function appConfirm({ title = 'Please confirm', message = 'Are you sure?', icon = '⚠️', okText = 'Confirm', danger = false, input = null } = {}) {
+      return new Promise((resolve) => {
+        _confirmResolve = resolve;
+        document.getElementById('app-confirm-title').textContent = title;
+        document.getElementById('app-confirm-msg').textContent = message;
+        document.getElementById('app-confirm-icon').textContent = icon;
+        const ok = document.getElementById('btn-app-confirm-ok');
+        ok.textContent = okText;
+        ok.className = danger
+          ? 'flex-1 py-2.5 rounded-xl bg-rose-500 text-white text-sm font-black shadow'
+          : 'flex-1 py-2.5 rounded-xl bg-deer-orange text-white text-sm font-black shadow';
+        const wrap = document.getElementById('app-confirm-input-wrap');
+        const inp = document.getElementById('app-confirm-input');
+        if (input) {
+          wrap.classList.remove('hidden');
+          inp.value = '';
+          inp.placeholder = input.placeholder || '';
+        } else {
+          wrap.classList.add('hidden');
+        }
+        pushModal('modal-app-confirm');
+      });
+    }
+    function _bindAppConfirm() {
+      const finish = (val) => {
+        popModal();
+        const r = _confirmResolve;
+        _confirmResolve = null;
+        if (r) r(val);
+      };
+      document.getElementById('btn-app-confirm-cancel').onclick = () => finish(false);
+      document.getElementById('btn-app-confirm-ok').onclick = () => {
+        const wrap = document.getElementById('app-confirm-input-wrap');
+        if (!wrap.classList.contains('hidden')) {
+          finish(document.getElementById('app-confirm-input').value);
+        } else {
+          finish(true);
+        }
+      };
     }
 
     function pushModal(modalId) {
@@ -1811,6 +1883,8 @@
       if (sWall) sWall.textContent = formatHK(walletsTotal, { hidden: app.balanceHidden });
       const sTree = document.getElementById('sub-trees-total');
       if (sTree) sTree.textContent = formatHK(treesTotal, { hidden: app.balanceHidden });
+      const groveTot = document.getElementById('grove-total-saved');
+      if (groveTot) groveTot.textContent = formatHK(treesTotal, { hidden: app.balanceHidden });
 
       const curMonth = localDateStr().slice(0, 7);
       const mTx = app.transactions.filter(t => t.date.startsWith(curMonth));
@@ -1977,6 +2051,14 @@
       document.getElementById('tree-popup-avatar').textContent = tr.icon || '🍓';
       document.getElementById('tree-popup-title').textContent = tr.name;
       document.getElementById('tree-popup-sub').textContent = tr.goalTitle || '儲蓄目標';
+      // Banner colour by completion %
+      const banner = document.getElementById('tree-popup-banner');
+      if (banner) {
+        if (stage.pct >= 100) banner.style.background = 'linear-gradient(135deg,#8AB661,#5BA89A)';
+        else if (stage.pct >= 60) banner.style.background = 'linear-gradient(135deg,#5BA89A,#4A9084)';
+        else if (stage.pct >= 25) banner.style.background = 'linear-gradient(135deg,#E8B86D,#5BA89A)';
+        else banner.style.background = 'linear-gradient(135deg,#9CA3AF,#6B7280)';
+      }
       const badgeEl = document.getElementById('tree-popup-stage-badge');
       badgeEl.textContent = stage.badge;
       badgeEl.className = `mt-2 inline-block px-2.5 py-0.5 rounded-full text-[10px] font-black border ${stage.badgeCls}`;
@@ -2028,10 +2110,10 @@
       if (!w) return;
       document.getElementById('wallet-modal-icon').textContent = w.icon;
       document.getElementById('wallet-modal-name').textContent = w.name;
-      document.getElementById('wallet-modal-bal').textContent = `HK$ ${Number(w.balance).toFixed(1)}`;
-      const hBg = walletId === 'w_cash' ? 'linear-gradient(135deg, #2d774d 0%, #1d5b36 100%)'
-                : walletId === 'w_bank' ? 'linear-gradient(135deg, #2b619e 0%, #1b4575 100%)'
-                : 'linear-gradient(135deg, #f07b1d 0%, #d85700 100%)';
+      document.getElementById('wallet-modal-bal').textContent = formatHK(w.balance);
+      const hBg = walletId === 'w_cash' ? '#E3F0D9'
+                : walletId === 'w_bank' ? '#E8F5F1'
+                : '#FBF3E0';
       document.getElementById('wallet-modal-header').style.background = hBg;
 
       const wHistory = app.transactions.filter(t => {
@@ -2591,31 +2673,42 @@
 
       // Tx Detail actions
       document.getElementById('btn-close-tx-detail').onclick = popModal;
-      document.getElementById('btn-txd-delete').onclick = () => {
+      document.getElementById('btn-txd-delete').onclick = async () => {
         if (!activeInspectedTx) return;
-        // Kids must confirm with 4-digit PIN when PIN is set
         if (app.kidPinHash) {
-          const pin = prompt('請輸入 4 位小主人 PIN 碼以確認刪除：');
-          if (hashPin(pin || '') !== app.kidPinHash) {
-            showToast('❌ 小主人 PIN 碼不正確！');
+          const pin = await appConfirm({
+            title: app.lang === 'en' ? 'Kid PIN required' : '需要小主人 PIN',
+            message: app.lang === 'en' ? 'Enter your 4-digit PIN to delete this record.' : '請輸入 4 位小主人 PIN 碼以確認刪除。',
+            icon: '🔐', okText: app.lang === 'en' ? 'Continue' : '繼續', input: { placeholder: '••••' }
+          });
+          if (pin === false || hashPin(String(pin || '')) !== app.kidPinHash) {
+            if (pin !== false) showToast(app.lang === 'en' ? 'Incorrect PIN' : '❌ 小主人 PIN 碼不正確！');
             return;
           }
         }
-        if (!confirm('確定要刪除這筆交易紀錄嗎？金額將會自動平復。')) return;
+        const ok = await appConfirm({
+          title: app.lang === 'en' ? 'Delete transaction?' : '刪除交易？',
+          message: app.lang === 'en' ? 'This will restore the balance change. This cannot be undone.' : '確定要刪除這筆交易紀錄嗎？金額將會自動平復。',
+          icon: '🗑️', okText: app.lang === 'en' ? 'Delete' : '刪除', danger: true
+        });
+        if (!ok) return;
         revertTransactionBalance(activeInspectedTx);
         app.transactions = app.transactions.filter(t => t.id !== activeInspectedTx.id);
         saveToStorage();
         popModal();
-        showToast('已刪除該筆交易紀錄！🗑️');
+        showToast(app.lang === 'en' ? 'Transaction deleted' : '已刪除該筆交易紀錄！🗑️');
       };
 
-      // Proper Edit support – also require kid PIN
-      document.getElementById('btn-txd-edit').onclick = () => {
+      document.getElementById('btn-txd-edit').onclick = async () => {
         if (!activeInspectedTx) return;
         if (app.kidPinHash) {
-          const pin = prompt('請輸入 4 位小主人 PIN 碼以確認修改：');
-          if (hashPin(pin || '') !== app.kidPinHash) {
-            showToast('❌ 小主人 PIN 碼不正確！');
+          const pin = await appConfirm({
+            title: app.lang === 'en' ? 'Kid PIN required' : '需要小主人 PIN',
+            message: app.lang === 'en' ? 'Enter your 4-digit PIN to edit this record.' : '請輸入 4 位小主人 PIN 碼以確認修改。',
+            icon: '🔐', okText: app.lang === 'en' ? 'Continue' : '繼續', input: { placeholder: '••••' }
+          });
+          if (pin === false || hashPin(String(pin || '')) !== app.kidPinHash) {
+            if (pin !== false) showToast(app.lang === 'en' ? 'Incorrect PIN' : '❌ 小主人 PIN 碼不正確！');
             return;
           }
         }
@@ -2985,14 +3078,18 @@
           if (tx.type === 'TRANSFER') { setupTxModal("TRANSFER", null, null, tx); pushModal("modal-tx"); }
           else { setupTxModal(tx.type, null, null, tx); pushModal("modal-tx"); }
         };
-        row.querySelector('[data-del-tx]').onclick = () => {
-          if (confirm(`家長確認：確定刪除「${tx.note || '此筆紀錄'}」嗎？金額將會自動平復。`)) {
-            revertTransactionBalance(tx);
-            app.transactions = app.transactions.filter(t => t.id !== tx.id);
-            saveToStorage();
-            renderParentTxList();
-            showToast('已刪除紀錄！');
-          }
+        row.querySelector('[data-del-tx]').onclick = async () => {
+          const ok = await appConfirm({
+            title: app.lang === 'en' ? 'Delete record?' : '刪除紀錄？',
+            message: (app.lang === 'en' ? 'Delete "' : '確定刪除「') + (tx.note || (app.lang==='en'?'this record':'此筆紀錄')) + (app.lang==='en' ? '"? Balance will be restored.' : '」嗎？金額將會自動平復。'),
+            icon: '🗑️', okText: app.lang === 'en' ? 'Delete' : '刪除', danger: true
+          });
+          if (!ok) return;
+          revertTransactionBalance(tx);
+          app.transactions = app.transactions.filter(t => t.id !== tx.id);
+          saveToStorage();
+          renderParentTxList();
+          showToast(app.lang === 'en' ? 'Deleted' : '已刪除紀錄！');
         };
         container.appendChild(row);
       });

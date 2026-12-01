@@ -1,6 +1,6 @@
 {
-  "version": "DeerButler-Junior-4.6.0",
-  "build": "20261201_v4_6",
-  "notes": "v4.6: Fixed Parent Gate PIN (null-safe handlers + Enter key + delayed callback), modal stack restores previous popup, increased bottom safe padding, wallet cards redesigned (Konpeito soft pastel), UK English i18n expansion, Konpeito Sugar Candy palette (Soft Lilac / Matcha Milk Mint / Warm Vanilla Cream / Honey Oak).",
+  "version": "DeerButler-Junior-4.7.0",
+  "build": "20261201_v4_7",
+  "notes": "v4.7: Soft Coastal Candy palette (teal primary, charcoal text, no purple/brown clash); clear modal headers; appConfirm replaces OS dialogs; merged language settings (EN-UK); Parent Gate regrouped (Backup above System tools); wallet popup redesign; larger number inputs; Forest Grove total reserves; tree banner colour by completion %; modal font scale inherits 14/16/18.",
   "releaseDate": "2026-12-01"
 }
