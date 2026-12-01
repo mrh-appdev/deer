@@ -1,6 +1,6 @@
 {
-  "version": "DeerButler-Junior-4.3.0",
-  "build": "20261201_v4_3",
-  "notes": "v4.3: Toast always top layer (z-70), wealth card user avatar, Forest Habit Grove tree cards, full deer app icon on TAP ME, Parent Control Room style Parent Gate, standardized soft rounded UI.",
+  "version": "DeerButler-Junior-4.4.0",
+  "build": "20261201_v4_4",
+  "notes": "v4.4: Momo (White Peach) & Hinoki Wood palette; floating nav order Add/Dashboard/Wallets/Settings (kids settings, not Parent Gate); tablet nav larger; wealth card avatar left + bigger pills; Need vs Want + Recent grouped; TAP ME top-right; Matcha Green grove retained; Parent Gate still PIN-gated.",
   "releaseDate": "2026-12-01"
 }
