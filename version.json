@@ -1,6 +1,6 @@
 {
   "version": "DeerButler-Junior-4.9.1",
-  "build": "20261201_v4_9_1",
-  "notes": "v4.9.1: Settings & Parent Gate layout refresh (card structure inspired by clean reference); fixed Parent Console HTML nesting; full bilingual PIN set/lock/unlock/verify toasts; parent PIN status i18n; font-size buttons rewired; English coverage for Settings/Parent Gate strings; version labels consistent.",
+  "build": "20261201_v4_9_1b",
+  "notes": "v4.9.1b: Critical fix — setupEvents crashed on missing #btn-lang-en-placeholder and old #lang-settings-group selector, so Settings buttons and all PIN handlers never bound. Language buttons rewired to .btn-setting-lang; dead placeholder handler removed.",
   "releaseDate": "2026-12-01"
 }

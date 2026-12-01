@@ -3017,15 +3017,13 @@
           showToast(app.lang === 'en' ? 'Font size updated ✨' : '已切換字體大小！✨');
         };
       });
-      document.querySelectorAll('#lang-settings-group .btn-setting-lang').forEach(btn => {
+      document.querySelectorAll('.btn-setting-lang').forEach(btn => {
         btn.onclick = () => {
           applyLang(btn.dataset.lang);
+          saveToStorage();
           showToast((I18N[app.lang] || I18N.zh).toast_lang);
         };
       });
-      document.getElementById('btn-lang-en-placeholder').onclick = () => {
-        showToast('🇬🇧 English version will be available soon! 敬請期待！');
-      };
 
       // Manual
       document.getElementById('btn-open-manual').onclick = () => pushModal('modal-manual');
@@ -3039,7 +3037,7 @@
         dl.setAttribute('href', dataStr);
         dl.setAttribute('download', `deerbutler_junior_${app.user.name || 'backup'}_${localDateStr().slice(0,10)}.json`);
         dl.click();
-        showToast('已成功下載金庫備份檔案！📥');
+        showToast(app.lang === 'en' ? 'Backup downloaded 📥' : '已成功下載金庫備份檔案！📥');
       }
       function doImportBackup(file) {
         if (!file) return;
