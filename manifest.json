@@ -1,31 +1,32 @@
 {
   "name": "鹿管家 Junior · 小鹿果園儲蓄理財",
   "short_name": "鹿管家 Junior",
-  "description": "專為小學至初中孩子設計的 4 大儲蓄果樹（短中長期與自訂）、趣味精緻三大錢包與理財學習 PWA",
+  "description": "專為 8-12 歲孩子設計的 4 大儲蓄果樹、趣味三大錢包與理財學習 PWA",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "theme_color": "#f97d1c",
   "background_color": "#fffbf7",
+  "lang": "zh-HK",
   "icons": [
+    {
+      "src": "./icons/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
     {
       "src": "./icons/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": "any maskable"
     },
     {
       "src": "./icons/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "./icons/icon-512-maskable.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
+      "purpose": "any maskable"
     }
   ]
 }
