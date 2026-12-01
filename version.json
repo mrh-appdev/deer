@@ -1,6 +1,0 @@
-{
-  "version": "DeerButler-Junior-4.9.3",
-  "build": "20261201_v4_9_3",
-  "notes": "v4.9.3: Fix stuck PIN modal on delete (modal hide race); number pad for PIN inputs; faster Parent Gate after PIN; broader EN/ZH consistency; digit-only confirm input; clean modal stack on delete.",
-  "releaseDate": "2026-12-01"
-}
