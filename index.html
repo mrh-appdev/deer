@@ -4,10 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>Little Deer Pocket 小鹿錢包</title>
-
-  <!-- Inline PWA Web App Manifest -->
-  <link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22Little%20Deer%20Pocket%20%E5%B0%8F%E9%B9%BF%E9%8C%A2%E5%8C%85%22%2C%22short_name%22%3A%22%E5%B0%8F%E9%B9%BF%E9%8C%A2%E5%8C%85%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23FAF5EB%22%2C%22theme_color%22%3A%22%23D5C6E0%22%7D">
-  <meta name="theme-color" content="#FAF5EB">
+  <meta name="description" content="Educational Progressive Web App teaching Hong Kong children aged 7–12 mindful spending, multi-wallet management, and term savings with parental oversight.">
+  <meta name="application-name" content="小鹿錢包">
+  <meta name="theme-color" content="#D5C6E0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#3D3447" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="小鹿錢包">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-48.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -490,7 +501,7 @@
       <div class="p-4 rounded-2xl bg-white border border-honey/30 flex flex-wrap items-center justify-between gap-3">
         <div>
           <p class="app-tiny font-bold text-darkHeader">Little Deer Pocket 小鹿錢包 PWA</p>
-          <p class="app-tiny text-darkHeader/50">Version 2.5.1 • Konpeito Sugar Candy Edition</p>
+          <p class="app-tiny text-darkHeader/50">Version 2.6.0 • Konpeito Sugar Candy Edition</p>
         </div>
         <div class="flex items-center gap-2">
           <button type="button" onclick="app.showModal('modal-app-tour')" class="app-tiny font-bold px-3 py-1.5 rounded-xl bg-cream border border-honey/40 text-darkHeader hover:bg-lilac/30 transition" data-i18n="btn-app-tour">
@@ -638,7 +649,7 @@
 
   <!-- MODAL 2: TRANSFER -->
   <div id="modal-transfer" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 modal-backdrop">
-    <div class="w-full max-w-sm bg-cream rounded-3xl border border-honey/40 shadow-2xl overflow-hidden">
+    <div class="w-full max-w-sm bg-cream rounded-3xl border border-honey/40 shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
       <div class="bg-darkHeader text-white px-5 py-4 flex items-center justify-between">
         <h3 class="app-h3 font-bold text-white flex items-center gap-2">
           <span>🔄</span>
@@ -763,7 +774,7 @@
 
   <!-- MODAL 4: FEED GOAL -->
   <div id="modal-feed-goal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 modal-backdrop">
-    <div class="w-full max-w-sm bg-cream rounded-3xl border border-honey/40 shadow-2xl overflow-hidden">
+    <div class="w-full max-w-sm bg-cream rounded-3xl border border-honey/40 shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
       <div class="bg-darkHeader text-white px-5 py-4 flex items-center justify-between">
         <h3 class="app-h3 font-bold text-white flex items-center gap-2">
           <span>💧</span>
@@ -799,7 +810,7 @@
 
   <!-- MODAL 5: PARENT GATE 6-DIGIT PIN AUTH -->
   <div id="modal-parent-auth" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 modal-backdrop">
-    <div class="w-full max-w-sm bg-cream rounded-3xl border border-honey/40 shadow-2xl overflow-hidden">
+    <div class="w-full max-w-sm bg-cream rounded-3xl border border-honey/40 shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
       <div class="bg-darkHeader text-white px-5 py-4 flex items-center justify-between">
         <h3 class="app-h3 font-bold text-white flex items-center gap-2">
           <i class="ph-bold ph-lock-key text-honey"></i>
@@ -1901,6 +1912,7 @@
         this.selectedOnboardAvatar = '🦌';
         this._promptResolver = null;
         this._promptExpectsInput = false;
+        this._actionLock = false;
 
         this.init();
       }
@@ -1912,10 +1924,9 @@
         this.updateGoalTermPreview();
         this.renderAll();
 
-        // Safe ServiceWorker check
-        if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
-          navigator.serviceWorker.getRegistrations().catch(() => {});
-        }
+        // Progressive Web App — Service Worker registration
+        this.registerServiceWorker();
+        this.handleLaunchHash();
 
         // Prevent pinch and double-tap zoom
         document.addEventListener('gesturestart', (e) => e.preventDefault(), { passive: false });
@@ -1938,7 +1949,51 @@
         }
       }
 
+
+      registerServiceWorker() {
+        if (!('serviceWorker' in navigator)) return;
+        const isSecure =
+          window.location.protocol === 'https:' ||
+          window.location.hostname === 'localhost' ||
+          window.location.hostname === '127.0.0.1';
+        if (!isSecure) return;
+
+        window.addEventListener('load', () => {
+          navigator.serviceWorker
+            .register('./sw.js', { scope: './' })
+            .then((reg) => {
+              if (reg.waiting) reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+              reg.addEventListener('updatefound', () => {
+                const worker = reg.installing;
+                if (!worker) return;
+                worker.addEventListener('statechange', () => {
+                  if (worker.state === 'installed' && navigator.serviceWorker.controller) {
+                    if (typeof this.toast === 'function') {
+                      this.toast(this.state.lang === 'zh-HK'
+                        ? '✨ 有新版本可用，重新開啟即可更新'
+                        : '✨ Update ready — reopen to apply');
+                    }
+                  }
+                });
+              });
+            })
+            .catch((err) => console.warn('[PWA] SW registration failed:', err));
+        });
+      }
+
+      handleLaunchHash() {
+        const hash = (window.location.hash || '').replace('#', '');
+        if (!hash) return;
+        setTimeout(() => {
+          if (!this.state.isOnboarded) return;
+          if (hash === 'add-tx') this.showModal('modal-add-tx');
+          else if (hash === 'forest') this.switchView('forest');
+          try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (_) {}
+        }, 600);
+      }
+
       loadState() {
+
         const fallback = createFreshUserState();
         try {
           const raw = localStorage.getItem(this.STORAGE_KEY);
@@ -2045,8 +2100,18 @@
       /* Term Wallet & Level-Up Math */
       getTermWalletBalance() {
         return (this.state.goals || [])
-          .filter(g => !g.settled)
+          .filter(g => !g.settled && !g.archived && (parseFloat(g.current) || 0) > 0)
           .reduce((sum, g) => sum + (parseFloat(g.current) || 0), 0);
+      }
+
+      walletLabel(wallet) {
+        const isZH = this.state.lang === 'zh-HK';
+        const map = {
+          cash: isZH ? '現金' : 'Cash',
+          transit: isZH ? '八達通' : 'Octopus',
+          bank: isZH ? '銀行' : 'Bank'
+        };
+        return map[wallet] || wallet;
       }
 
       getLevelInfo() {
@@ -2401,7 +2466,9 @@
           : (INCOME_CATEGORIES.find(c => c.id === tx.categoryId) || { icon: '💰', name_zh: '收入', name_en: 'Income' });
 
         const catName = isZH ? cat.name_zh : cat.name_en;
-        const walletLabel = { cash: '💵 現金', transit: '🚌 八達通', bank: '🏦 銀行' }[tx.wallet] || tx.wallet;
+        const walletLabel = isZH
+          ? ({ cash: '💵 現金', transit: '🚌 八達通', bank: '🏦 銀行' }[tx.wallet] || tx.wallet)
+          : ({ cash: '💵 Cash', transit: '🚌 Octopus', bank: '🏦 Bank' }[tx.wallet] || tx.wallet);
         const dateStr = new Date(tx.timestamp).toLocaleDateString(isZH ? 'zh-HK' : 'en-GB', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
 
         let intentionBadge = '';
@@ -2687,14 +2754,19 @@
 
       returnGoalPrincipalToOriginWallets(goal) {
         const amountToReturn = parseFloat(goal.current) || 0;
-        if (amountToReturn <= 0) return;
+        if (amountToReturn <= 0) {
+          goal.current = 0;
+          goal.contributions = [];
+          goal.settled = true;
+          return;
+        }
 
         const contribs = Array.isArray(goal.contributions) && goal.contributions.length > 0
           ? goal.contributions
           : [{ wallet: 'bank', amount: amountToReturn }];
 
         const totalRecorded = contribs.reduce((sum, c) => sum + (parseFloat(c.amount) || 0), 0);
-        const wNames = { cash: '現金', transit: '八達通', bank: '銀行' };
+        const isZH = this.state.lang === 'zh-HK';
 
         if (totalRecorded > 0) {
           let remainingToDistribute = amountToReturn;
@@ -2718,12 +2790,14 @@
         const primaryWallet = ALLOWED_OPERATIONAL_WALLETS.includes(contribs[0]?.wallet) ? contribs[0].wallet : 'bank';
         this.state.transactions.push({
           id: 'tx_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-          type: 'income',
+          type: 'transfer',
           amount: amountToReturn,
           wallet: primaryWallet,
-          categoryId: 'interest',
+          categoryId: 'transfer_in',
           intention: 'need',
-          note: `🔒 定期專戶退回本金（${goal.name}）➔ ${wNames[primaryWallet]}`,
+          note: isZH
+            ? `🔒 定期專戶退回本金（${goal.name}）➔ ${this.walletLabel(primaryWallet)}`
+            : `🔒 Term principal returned (${goal.name}) ➔ ${this.walletLabel(primaryWallet)}`,
           timestamp: Date.now()
         });
 
@@ -2733,8 +2807,11 @@
       }
 
       redeemGoalWithCoins(goalId) {
+        if (this._actionLock) return;
+        this._actionLock = true;
+        setTimeout(() => { this._actionLock = false; }, 500);
         const goal = this.state.goals.find(g => g.id === goalId);
-        if (!goal || goal.settled) return;
+        if (!goal || goal.settled || goal.archived) return;
 
         const now = Date.now();
         const maturity = goal.maturityDate || (goal.createdAt + (goal.durationDays || 30) * 86400000);
@@ -2765,6 +2842,9 @@
       }
 
       redeemPrincipalWithoutCoins(goalId) {
+        if (this._actionLock) return;
+        this._actionLock = true;
+        setTimeout(() => { this._actionLock = false; }, 450);
         const goal = this.state.goals.find(g => g.id === goalId);
         if (!goal || goal.settled || (goal.current || 0) <= 0) return;
 
@@ -2864,10 +2944,19 @@
       archiveGoal(goalId) {
         const goal = this.state.goals.find(g => g.id === goalId);
         if (!goal) return;
+
+        if (!goal.settled && (parseFloat(goal.current) || 0) > 0) {
+          this.returnGoalPrincipalToOriginWallets(goal);
+          this.toast(this.state.lang === 'zh-HK'
+            ? `📦 已封存「${goal.name}」並將本金退回原錢包（未領取金幣）`
+            : `📦 Archived "${goal.name}" and returned principal (no coins)`);
+        } else {
+          this.toast(this.state.lang === 'zh-HK' ? `📦 已封存「${goal.name}」` : `📦 Archived "${goal.name}"`);
+        }
+
         goal.archived = true;
         this.saveState();
-        this.renderForest();
-        this.toast(this.state.lang === 'zh-HK' ? `📦 已封存「${goal.name}」` : `📦 Archived "${goal.name}"`);
+        this.renderAll();
       }
 
       unarchiveGoal(goalId) {
@@ -2904,6 +2993,9 @@
       }
 
       saveGoal() {
+        if (this._actionLock) return;
+        this._actionLock = true;
+        setTimeout(() => { this._actionLock = false; }, 450);
         const nameEl = document.getElementById('goal-input-name');
         const targetEl = document.getElementById('goal-input-target');
         const sel = document.getElementById('goal-input-term-select');
@@ -2957,6 +3049,9 @@
       }
 
       executeFeedGoal() {
+        if (this._actionLock) return;
+        this._actionLock = true;
+        setTimeout(() => { this._actionLock = false; }, 450);
         const idInput = document.getElementById('feed-goal-id');
         const amtInput = document.getElementById('feed-amount');
         const walletSelect = document.getElementById('feed-wallet-select');
@@ -3055,6 +3150,9 @@
       }
 
       saveTransaction() {
+        if (this._actionLock) return;
+        this._actionLock = true;
+        setTimeout(() => { this._actionLock = false; }, 450);
         const amtInput = document.getElementById('tx-input-amount');
         const noteInput = document.getElementById('tx-input-note');
         const amount = amtInput ? parseFloat(amtInput.value) : 0;
@@ -3110,6 +3208,9 @@
       }
 
       executeTransfer() {
+        if (this._actionLock) return;
+        this._actionLock = true;
+        setTimeout(() => { this._actionLock = false; }, 450);
         const fSelect = document.getElementById('transfer-from');
         const tSelect = document.getElementById('transfer-to');
         const aInput = document.getElementById('transfer-amount');
@@ -3553,7 +3654,7 @@
 
           const ciphertext = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, enc.encode(JSON.stringify(snapshot)));
           const backupPayload = {
-            version: '2.5.1',
+            version: '2.6.0',
             salt: Array.from(salt),
             iv: Array.from(iv),
             data: Array.from(new Uint8Array(ciphertext))
@@ -3804,7 +3905,7 @@
       }
 
       checkSystemUpdate() {
-        this.toast('✨ 目前已是最新 Konpeito PWA 版本 (v2.5.1)！');
+        this.toast(this.state.lang === 'zh-HK' ? '✨ 目前已是最新 Konpeito PWA 版本 (v2.6.0)！' : '✨ You are on the latest Konpeito PWA (v2.6.0)!');
       }
     }
 
