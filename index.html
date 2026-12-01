@@ -4,21 +4,27 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>Little Deer Pocket 小鹿錢包</title>
-  <meta name="description" content="Educational Progressive Web App teaching Hong Kong children aged 7–12 mindful spending, multi-wallet management, and term savings with parental oversight.">
+  <meta name="description" content="Educational Progressive Web App for Hong Kong children aged 7–12 — mindful spending, multi-wallet management, and term savings.">
   <meta name="application-name" content="小鹿錢包">
-  <meta name="theme-color" content="#D5C6E0" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#3D3447" media="(prefers-color-scheme: dark)">
-  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#D5C6E0">
+  <meta name="msapplication-TileColor" content="#D5C6E0">
+  <meta name="msapplication-TileImage" content="icons/icon-144.png">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="小鹿錢包">
   <meta name="format-detection" content="telephone=no">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-48.png">
+  <link rel="icon" href="icons/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="16x16" href="icons/icon-16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="icons/icon-48.png">
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
+  <link rel="apple-touch-icon" sizes="152x152" href="icons/icon-152.png">
+  <link rel="apple-touch-icon" sizes="144x144" href="icons/icon-144.png">
+  <link rel="apple-touch-icon" sizes="120x120" href="icons/icon-128.png">
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -501,7 +507,7 @@
       <div class="p-4 rounded-2xl bg-white border border-honey/30 flex flex-wrap items-center justify-between gap-3">
         <div>
           <p class="app-tiny font-bold text-darkHeader">Little Deer Pocket 小鹿錢包 PWA</p>
-          <p class="app-tiny text-darkHeader/50">Version 2.6.0 • Konpeito Sugar Candy Edition</p>
+          <p class="app-tiny text-darkHeader/50">Version 2.6.1 • Konpeito Sugar Candy Edition</p>
         </div>
         <div class="flex items-center gap-2">
           <button type="button" onclick="app.showModal('modal-app-tour')" class="app-tiny font-bold px-3 py-1.5 rounded-xl bg-cream border border-honey/40 text-darkHeader hover:bg-lilac/30 transition" data-i18n="btn-app-tour">
@@ -649,7 +655,7 @@
 
   <!-- MODAL 2: TRANSFER -->
   <div id="modal-transfer" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 modal-backdrop">
-    <div class="w-full max-w-sm bg-cream rounded-3xl border border-honey/40 shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+    <div class="w-full max-w-sm bg-cream rounded-3xl border border-honey/40 shadow-2xl overflow-hidden">
       <div class="bg-darkHeader text-white px-5 py-4 flex items-center justify-between">
         <h3 class="app-h3 font-bold text-white flex items-center gap-2">
           <span>🔄</span>
@@ -774,7 +780,7 @@
 
   <!-- MODAL 4: FEED GOAL -->
   <div id="modal-feed-goal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 modal-backdrop">
-    <div class="w-full max-w-sm bg-cream rounded-3xl border border-honey/40 shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+    <div class="w-full max-w-sm bg-cream rounded-3xl border border-honey/40 shadow-2xl overflow-hidden">
       <div class="bg-darkHeader text-white px-5 py-4 flex items-center justify-between">
         <h3 class="app-h3 font-bold text-white flex items-center gap-2">
           <span>💧</span>
@@ -808,9 +814,50 @@
     </div>
   </div>
 
+
+  <!-- KID LOCK: 4-digit PIN gate (open / idle / sensitive actions) -->
+  <div id="modal-kid-lock" class="fixed inset-0 z-[60] hidden flex items-center justify-center p-4 modal-backdrop">
+    <div class="w-full max-w-sm bg-cream rounded-3xl border border-honey/40 shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+      <div class="bg-darkHeader text-white px-5 py-4 flex items-center justify-between">
+        <h3 class="app-h3 font-bold text-white flex items-center gap-2">
+          <i class="ph-bold ph-lock-key text-candyYellow"></i>
+          <span id="kid-lock-title">小朋友解鎖</span>
+        </h3>
+      </div>
+      <div class="p-6 space-y-4 text-center">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-lilac/50 flex items-center justify-center text-3xl" id="kid-lock-avatar">🦌</div>
+        <p class="app-small text-darkHeader/70 font-semibold" id="kid-lock-hint">請輸入 4 位小朋友 PIN 碼</p>
+        <div class="flex items-center justify-center gap-2.5 py-1">
+          <div class="w-4 h-4 rounded-full border-2 border-darkHeader bg-white transition-all" id="kpin-dot-1"></div>
+          <div class="w-4 h-4 rounded-full border-2 border-darkHeader bg-white transition-all" id="kpin-dot-2"></div>
+          <div class="w-4 h-4 rounded-full border-2 border-darkHeader bg-white transition-all" id="kpin-dot-3"></div>
+          <div class="w-4 h-4 rounded-full border-2 border-darkHeader bg-white transition-all" id="kpin-dot-4"></div>
+        </div>
+        <p id="kpin-progress" class="app-tiny font-black text-deepLilac">已輸入 0 / 4 位數</p>
+        <p id="kpin-error" class="app-tiny text-rose-500 font-bold hidden">PIN 不正確，請再試！</p>
+        <div class="grid grid-cols-3 gap-2 pt-1">
+          <button type="button" onclick="app.handleKidPinKey('1')" class="py-3 rounded-2xl bg-white font-black text-xl text-darkHeader shadow-sm hover:bg-lilac/30 transition">1</button>
+          <button type="button" onclick="app.handleKidPinKey('2')" class="py-3 rounded-2xl bg-white font-black text-xl text-darkHeader shadow-sm hover:bg-lilac/30 transition">2</button>
+          <button type="button" onclick="app.handleKidPinKey('3')" class="py-3 rounded-2xl bg-white font-black text-xl text-darkHeader shadow-sm hover:bg-lilac/30 transition">3</button>
+          <button type="button" onclick="app.handleKidPinKey('4')" class="py-3 rounded-2xl bg-white font-black text-xl text-darkHeader shadow-sm hover:bg-lilac/30 transition">4</button>
+          <button type="button" onclick="app.handleKidPinKey('5')" class="py-3 rounded-2xl bg-white font-black text-xl text-darkHeader shadow-sm hover:bg-lilac/30 transition">5</button>
+          <button type="button" onclick="app.handleKidPinKey('6')" class="py-3 rounded-2xl bg-white font-black text-xl text-darkHeader shadow-sm hover:bg-lilac/30 transition">6</button>
+          <button type="button" onclick="app.handleKidPinKey('7')" class="py-3 rounded-2xl bg-white font-black text-xl text-darkHeader shadow-sm hover:bg-lilac/30 transition">7</button>
+          <button type="button" onclick="app.handleKidPinKey('8')" class="py-3 rounded-2xl bg-white font-black text-xl text-darkHeader shadow-sm hover:bg-lilac/30 transition">8</button>
+          <button type="button" onclick="app.handleKidPinKey('9')" class="py-3 rounded-2xl bg-white font-black text-xl text-darkHeader shadow-sm hover:bg-lilac/30 transition">9</button>
+          <button type="button" onclick="app.clearKidPin()" class="py-3 rounded-2xl bg-cream font-bold text-xs text-darkHeader/60 hover:bg-honey/30 transition">清除</button>
+          <button type="button" onclick="app.handleKidPinKey('0')" class="py-3 rounded-2xl bg-white font-black text-xl text-darkHeader shadow-sm hover:bg-lilac/30 transition">0</button>
+          <button type="button" onclick="app.deleteKidPinDigit()" class="py-3 rounded-2xl bg-cream font-bold text-xs text-darkHeader/60 hover:bg-honey/30 transition">⌫</button>
+        </div>
+        <p class="app-tiny text-darkHeader/40" id="kid-lock-default-hint">預設小朋友 PIN：1234（可於家長專區修改）</p>
+        <button type="button" id="kid-lock-cancel-btn" onclick="app.cancelKidPinConfirm()" class="hidden w-full py-2.5 rounded-2xl bg-white border border-honey/40 font-bold app-small text-darkHeader/70 hover:bg-cream transition">取消 / Cancel</button>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL 5: PARENT GATE 6-DIGIT PIN AUTH -->
   <div id="modal-parent-auth" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 modal-backdrop">
-    <div class="w-full max-w-sm bg-cream rounded-3xl border border-honey/40 shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+    <div class="w-full max-w-sm bg-cream rounded-3xl border border-honey/40 shadow-2xl overflow-hidden">
       <div class="bg-darkHeader text-white px-5 py-4 flex items-center justify-between">
         <h3 class="app-h3 font-bold text-white flex items-center gap-2">
           <i class="ph-bold ph-lock-key text-honey"></i>
@@ -1908,6 +1955,12 @@
         this.filterGoalTerm = 'all';
         this.forestGuideOpen = false;
         this.enteredPin = '';
+        this.enteredKidPin = '';
+        this.isAppUnlocked = false;
+        this.idleMs = 3 * 60 * 1000; // 3 minutes idle lock
+        this._idleTimer = null;
+        this._kidPinResolver = null;
+        this._kidPinMode = 'unlock'; // unlock | confirm
         this.onboardStep = 1;
         this.selectedOnboardAvatar = '🦌';
         this._promptResolver = null;
@@ -1924,9 +1977,9 @@
         this.updateGoalTermPreview();
         this.renderAll();
 
-        // Progressive Web App — Service Worker registration
         this.registerServiceWorker();
         this.handleLaunchHash();
+        this.bindIdleLockListeners();
 
         // Prevent pinch and double-tap zoom
         document.addEventListener('gesturestart', (e) => e.preventDefault(), { passive: false });
@@ -1939,61 +1992,191 @@
           lastTouchEnd = now;
         }, { passive: false });
 
-        // Startup Wizard or Existing User Welcome
+        // Startup: onboard → welcome → kid unlock
         if (!this.state.isOnboarded) {
           this.onboardStep = 1;
           this.renderOnboardStep();
           this.showModal('modal-onboarding');
         } else if (!this.state.skipWelcomeModal) {
           this.showModal('modal-welcome-existing');
+        } else {
+          this.requireKidUnlock();
         }
       }
 
-
       registerServiceWorker() {
         if (!('serviceWorker' in navigator)) return;
-        const isSecure =
-          window.location.protocol === 'https:' ||
-          window.location.hostname === 'localhost' ||
-          window.location.hostname === '127.0.0.1';
-        if (!isSecure) return;
-
+        const secure = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+        if (!secure) return;
         window.addEventListener('load', () => {
-          navigator.serviceWorker
-            .register('./sw.js', { scope: './' })
-            .then((reg) => {
-              if (reg.waiting) reg.waiting.postMessage({ type: 'SKIP_WAITING' });
-              reg.addEventListener('updatefound', () => {
-                const worker = reg.installing;
-                if (!worker) return;
-                worker.addEventListener('statechange', () => {
-                  if (worker.state === 'installed' && navigator.serviceWorker.controller) {
-                    if (typeof this.toast === 'function') {
-                      this.toast(this.state.lang === 'zh-HK'
-                        ? '✨ 有新版本可用，重新開啟即可更新'
-                        : '✨ Update ready — reopen to apply');
-                    }
-                  }
-                });
-              });
-            })
-            .catch((err) => console.warn('[PWA] SW registration failed:', err));
+          navigator.serviceWorker.register('./sw.js', { scope: './' }).catch((e) => console.warn('[PWA]', e));
         });
       }
 
       handleLaunchHash() {
-        const hash = (window.location.hash || '').replace('#', '');
+        const hash = (location.hash || '').replace('#', '');
         if (!hash) return;
         setTimeout(() => {
-          if (!this.state.isOnboarded) return;
+          if (!this.state.isOnboarded || !this.isAppUnlocked) return;
           if (hash === 'add-tx') this.showModal('modal-add-tx');
           else if (hash === 'forest') this.switchView('forest');
-          try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (_) {}
-        }, 600);
+          try { history.replaceState(null, '', location.pathname + location.search); } catch (_) {}
+        }, 800);
       }
 
-      loadState() {
+      /* ===== Kid PIN Lock ===== */
+      bindIdleLockListeners() {
+        const bump = () => this.resetIdleTimer();
+        ['pointerdown', 'keydown', 'touchstart', 'mousemove', 'scroll'].forEach((ev) => {
+          document.addEventListener(ev, bump, { passive: true });
+        });
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden && this.state.isOnboarded && this.isAppUnlocked) {
+            // Optional: lock when tab hidden for long; rely on idle timer primarily
+          }
+        });
+      }
 
+      resetIdleTimer() {
+        if (!this.state.isOnboarded || !this.isAppUnlocked) return;
+        if (this._idleTimer) clearTimeout(this._idleTimer);
+        this._idleTimer = setTimeout(() => this.lockApp('idle'), this.idleMs);
+      }
+
+      lockApp(reason = 'idle') {
+        if (!this.state.isOnboarded) return;
+        this.isAppUnlocked = false;
+        if (this._idleTimer) { clearTimeout(this._idleTimer); this._idleTimer = null; }
+        // Close non-auth modals
+        document.querySelectorAll('.modal-backdrop:not(.hidden)').forEach((el) => {
+          if (el.id !== 'modal-kid-lock' && el.id !== 'modal-parent-auth' && el.id !== 'modal-onboarding') {
+            el.classList.add('hidden');
+          }
+        });
+        this.requireKidUnlock(reason);
+      }
+
+      requireKidUnlock(reason = 'open') {
+        this._kidPinMode = 'unlock';
+        this._kidPinResolver = null;
+        this.enteredKidPin = '';
+        this.updateKidPinDots();
+        const err = document.getElementById('kpin-error');
+        if (err) err.classList.add('hidden');
+        const isZH = this.state.lang === 'zh-HK';
+        const title = document.getElementById('kid-lock-title');
+        const hint = document.getElementById('kid-lock-hint');
+        const av = document.getElementById('kid-lock-avatar');
+        if (av) av.innerText = this.state.kidAvatar || '🦌';
+        if (title) title.innerText = isZH ? '小朋友解鎖' : 'Kid Unlock';
+        if (hint) {
+          if (reason === 'idle') {
+            hint.innerText = isZH ? '閒置過久，請重新輸入 4 位 PIN 解鎖' : 'Idle timeout — enter 4-digit PIN to unlock';
+          } else {
+            hint.innerText = isZH ? '請輸入 4 位小朋友 PIN 碼' : 'Enter your 4-digit kid PIN';
+          }
+        }
+        const cancelBtn = document.getElementById('kid-lock-cancel-btn');
+        if (cancelBtn) cancelBtn.classList.add('hidden');
+        this.showModal('modal-kid-lock');
+      }
+
+      /** Promise-based confirm for sensitive kid actions */
+      requestKidPinConfirm(message) {
+        return new Promise((resolve) => {
+          this._kidPinMode = 'confirm';
+          this._kidPinResolver = resolve;
+          this.enteredKidPin = '';
+          this.updateKidPinDots();
+          const err = document.getElementById('kpin-error');
+          if (err) err.classList.add('hidden');
+          const isZH = this.state.lang === 'zh-HK';
+          const title = document.getElementById('kid-lock-title');
+          const hint = document.getElementById('kid-lock-hint');
+          if (title) title.innerText = isZH ? '確認操作' : 'Confirm Action';
+          if (hint) hint.innerText = message || (isZH ? '請輸入小朋友 PIN 確認' : 'Enter kid PIN to confirm');
+          const cancelBtn = document.getElementById('kid-lock-cancel-btn');
+          if (cancelBtn) cancelBtn.classList.remove('hidden');
+          this.showModal('modal-kid-lock');
+        });
+      }
+
+      handleKidPinKey(digit) {
+        if (this.enteredKidPin.length >= 4) return;
+        this.enteredKidPin += digit;
+        this.updateKidPinDots();
+        if (this.enteredKidPin.length === 4) this.verifyKidPin();
+      }
+
+      clearKidPin() {
+        this.enteredKidPin = '';
+        this.updateKidPinDots();
+        const err = document.getElementById('kpin-error');
+        if (err) err.classList.add('hidden');
+      }
+
+      deleteKidPinDigit() {
+        if (this.enteredKidPin.length > 0) {
+          this.enteredKidPin = this.enteredKidPin.slice(0, -1);
+          this.updateKidPinDots();
+        }
+      }
+
+      updateKidPinDots() {
+        const len = this.enteredKidPin.length;
+        for (let i = 1; i <= 4; i++) {
+          const dot = document.getElementById(`kpin-dot-${i}`);
+          if (!dot) continue;
+          const filled = i <= len;
+          dot.classList.toggle('bg-darkHeader', filled);
+          dot.classList.toggle('bg-white', !filled);
+          dot.classList.toggle('scale-110', filled);
+          dot.innerHTML = filled ? '<span class="w-1.5 h-1.5 rounded-full bg-candyYellow block mx-auto"></span>' : '';
+        }
+        const prog = document.getElementById('kpin-progress');
+        if (prog) {
+          prog.innerText = this.state.lang === 'zh-HK'
+            ? `已輸入 ${len} / 4 位數`
+            : `Entered ${len} / 4 digits`;
+        }
+      }
+
+      verifyKidPin() {
+        const correct = this.state.kidPin || '1234';
+        if (this.enteredKidPin === correct) {
+          const err = document.getElementById('kpin-error');
+          if (err) err.classList.add('hidden');
+          this.closeModal('modal-kid-lock');
+          if (this._kidPinMode === 'confirm' && this._kidPinResolver) {
+            const r = this._kidPinResolver;
+            this._kidPinResolver = null;
+            this._kidPinMode = 'unlock';
+            this.enteredKidPin = '';
+            r(true);
+            this.resetIdleTimer();
+            return;
+          }
+          this.isAppUnlocked = true;
+          this.enteredKidPin = '';
+          this.resetIdleTimer();
+          this.toast(this.state.lang === 'zh-HK' ? '🔓 解鎖成功！' : '🔓 Unlocked!');
+        } else {
+          const err = document.getElementById('kpin-error');
+          if (err) err.classList.remove('hidden');
+          this.clearKidPin();
+          if (this._kidPinMode === 'confirm' && this._kidPinResolver) {
+            // keep modal open for retry
+          }
+        }
+      }
+
+      cancelKidPinConfirm() {
+        if (this._kidPinMode !== 'confirm') return;
+        this.closeModal('modal-kid-lock');
+      }
+
+
+      loadState() {
         const fallback = createFreshUserState();
         try {
           const raw = localStorage.getItem(this.STORAGE_KEY);
@@ -2031,6 +2214,17 @@
       }
 
       closeModal(id) {
+        // Kid unlock gate cannot be dismissed without correct PIN
+        if (id === 'modal-kid-lock' && this._kidPinMode === 'unlock' && !this.isAppUnlocked) {
+          return;
+        }
+        if (id === 'modal-kid-lock' && this._kidPinMode === 'confirm' && this._kidPinResolver) {
+          const r = this._kidPinResolver;
+          this._kidPinResolver = null;
+          this._kidPinMode = 'unlock';
+          this.enteredKidPin = '';
+          r(false);
+        }
         const el = document.getElementById(id);
         if (!el) return;
         el.classList.add('hidden');
@@ -2106,12 +2300,7 @@
 
       walletLabel(wallet) {
         const isZH = this.state.lang === 'zh-HK';
-        const map = {
-          cash: isZH ? '現金' : 'Cash',
-          transit: isZH ? '八達通' : 'Octopus',
-          bank: isZH ? '銀行' : 'Bank'
-        };
-        return map[wallet] || wallet;
+        return ({ cash: isZH ? '現金' : 'Cash', transit: isZH ? '八達通' : 'Octopus', bank: isZH ? '銀行' : 'Bank' })[wallet] || wallet;
       }
 
       getLevelInfo() {
@@ -2466,9 +2655,7 @@
           : (INCOME_CATEGORIES.find(c => c.id === tx.categoryId) || { icon: '💰', name_zh: '收入', name_en: 'Income' });
 
         const catName = isZH ? cat.name_zh : cat.name_en;
-        const walletLabel = isZH
-          ? ({ cash: '💵 現金', transit: '🚌 八達通', bank: '🏦 銀行' }[tx.wallet] || tx.wallet)
-          : ({ cash: '💵 Cash', transit: '🚌 Octopus', bank: '🏦 Bank' }[tx.wallet] || tx.wallet);
+        const walletLabel = { cash: '💵 現金', transit: '🚌 八達通', bank: '🏦 銀行' }[tx.wallet] || tx.wallet;
         const dateStr = new Date(tx.timestamp).toLocaleDateString(isZH ? 'zh-HK' : 'en-GB', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
 
         let intentionBadge = '';
@@ -2754,12 +2941,7 @@
 
       returnGoalPrincipalToOriginWallets(goal) {
         const amountToReturn = parseFloat(goal.current) || 0;
-        if (amountToReturn <= 0) {
-          goal.current = 0;
-          goal.contributions = [];
-          goal.settled = true;
-          return;
-        }
+        if (amountToReturn <= 0) return;
 
         const contribs = Array.isArray(goal.contributions) && goal.contributions.length > 0
           ? goal.contributions
@@ -2807,11 +2989,8 @@
       }
 
       redeemGoalWithCoins(goalId) {
-        if (this._actionLock) return;
-        this._actionLock = true;
-        setTimeout(() => { this._actionLock = false; }, 500);
         const goal = this.state.goals.find(g => g.id === goalId);
-        if (!goal || goal.settled || goal.archived) return;
+        if (!goal || goal.settled) return;
 
         const now = Date.now();
         const maturity = goal.maturityDate || (goal.createdAt + (goal.durationDays || 30) * 86400000);
@@ -2841,18 +3020,21 @@
           : `🎉 Claimed ${formatted} coins and returned principal to original wallet!`);
       }
 
-      redeemPrincipalWithoutCoins(goalId) {
-        if (this._actionLock) return;
-        this._actionLock = true;
-        setTimeout(() => { this._actionLock = false; }, 450);
+      async redeemPrincipalWithoutCoins(goalId) {
         const goal = this.state.goals.find(g => g.id === goalId);
         if (!goal || goal.settled || (goal.current || 0) <= 0) return;
+
+        const isZH = this.state.lang === 'zh-HK';
+        const ok = await this.requestKidPinConfirm(
+          isZH ? `確認提前退回「${goal.name}」本金？（不會獲得金幣）` : `Confirm early return of "${goal.name}" principal (no coins)?`
+        );
+        if (!ok) return;
 
         this.returnGoalPrincipalToOriginWallets(goal);
         this.saveState();
         this.renderAll();
 
-        this.toast(this.state.lang === 'zh-HK'
+        this.toast(isZH
           ? `💵 已將「${goal.name}」本金退回原錢包（未領取金幣獎勵）。`
           : `💵 Returned "${goal.name}" principal to original wallet without coins.`);
       }
@@ -2941,22 +3123,22 @@
         this.renderForest();
       }
 
-      archiveGoal(goalId) {
+      async archiveGoal(goalId) {
         const goal = this.state.goals.find(g => g.id === goalId);
         if (!goal) return;
+        const isZH = this.state.lang === 'zh-HK';
+        const ok = await this.requestKidPinConfirm(
+          isZH ? `確認封存「${goal.name}」？有餘額將退回原錢包` : `Archive "${goal.name}"? Remaining balance returns to wallets`
+        );
+        if (!ok) return;
 
         if (!goal.settled && (parseFloat(goal.current) || 0) > 0) {
           this.returnGoalPrincipalToOriginWallets(goal);
-          this.toast(this.state.lang === 'zh-HK'
-            ? `📦 已封存「${goal.name}」並將本金退回原錢包（未領取金幣）`
-            : `📦 Archived "${goal.name}" and returned principal (no coins)`);
-        } else {
-          this.toast(this.state.lang === 'zh-HK' ? `📦 已封存「${goal.name}」` : `📦 Archived "${goal.name}"`);
         }
-
         goal.archived = true;
         this.saveState();
         this.renderAll();
+        this.toast(isZH ? `📦 已封存「${goal.name}」` : `📦 Archived "${goal.name}"`);
       }
 
       unarchiveGoal(goalId) {
@@ -2993,9 +3175,6 @@
       }
 
       saveGoal() {
-        if (this._actionLock) return;
-        this._actionLock = true;
-        setTimeout(() => { this._actionLock = false; }, 450);
         const nameEl = document.getElementById('goal-input-name');
         const targetEl = document.getElementById('goal-input-target');
         const sel = document.getElementById('goal-input-term-select');
@@ -3049,9 +3228,6 @@
       }
 
       executeFeedGoal() {
-        if (this._actionLock) return;
-        this._actionLock = true;
-        setTimeout(() => { this._actionLock = false; }, 450);
         const idInput = document.getElementById('feed-goal-id');
         const amtInput = document.getElementById('feed-amount');
         const walletSelect = document.getElementById('feed-wallet-select');
@@ -3150,9 +3326,6 @@
       }
 
       saveTransaction() {
-        if (this._actionLock) return;
-        this._actionLock = true;
-        setTimeout(() => { this._actionLock = false; }, 450);
         const amtInput = document.getElementById('tx-input-amount');
         const noteInput = document.getElementById('tx-input-note');
         const amount = amtInput ? parseFloat(amtInput.value) : 0;
@@ -3208,9 +3381,6 @@
       }
 
       executeTransfer() {
-        if (this._actionLock) return;
-        this._actionLock = true;
-        setTimeout(() => { this._actionLock = false; }, 450);
         const fSelect = document.getElementById('transfer-from');
         const tSelect = document.getElementById('transfer-to');
         const aInput = document.getElementById('transfer-amount');
@@ -3654,7 +3824,7 @@
 
           const ciphertext = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, enc.encode(JSON.stringify(snapshot)));
           const backupPayload = {
-            version: '2.6.0',
+            version: '2.6.1',
             salt: Array.from(salt),
             iv: Array.from(iv),
             data: Array.from(new Uint8Array(ciphertext))
@@ -3844,6 +4014,8 @@
         } else if (this.onboardStep === 4) {
           this.closeModal('modal-onboarding');
           this.renderAll();
+          this.isAppUnlocked = true;
+          this.resetIdleTimer();
         }
       }
 
@@ -3902,10 +4074,11 @@
           this.saveState();
         }
         this.closeModal('modal-welcome-existing');
+        this.requireKidUnlock('open');
       }
 
       checkSystemUpdate() {
-        this.toast(this.state.lang === 'zh-HK' ? '✨ 目前已是最新 Konpeito PWA 版本 (v2.6.0)！' : '✨ You are on the latest Konpeito PWA (v2.6.0)!');
+        this.toast(this.state.lang === 'zh-HK' ? '✨ 目前已是最新 Konpeito PWA 版本 (v2.6.1)！' : '✨ Latest Konpeito PWA (v2.6.1)!');
       }
     }
 
