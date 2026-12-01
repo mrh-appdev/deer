@@ -1,6 +1,6 @@
 {
-  "version": "DeerButler-Junior-4.0.0",
-  "build": "20261201_v4_0",
-  "notes": "v4.0 refined release: fixed transfer reverse bug in parent manager, added full transaction editing, improved UI/UX for small screens & tablets, stronger celebrations, unified balance helpers, cleaner PWA structure.",
+  "version": "DeerButler-Junior-4.1.0",
+  "build": "20261201_v4_1",
+  "notes": "v4.1 Earthen Folk update: standardized Back/Edit/Delete labels, floating Japanese-style pill navigation island, generous bottom padding (pb-safe), Playful Earthen Folk palette (terracotta clay #C8795B + honey mustard #D8A648), Zen Maru Gothic + Inter typography, readable 13/14/16px font scale.",
   "releaseDate": "2026-12-01"
 }

@@ -1,39 +1,43 @@
-# 鹿管家 Junior · DeerButler Junior v4.0.0
+# 鹿管家 Junior · DeerButler Junior v4.1.0 (Earthen Folk)
 
 專為 8–12 歲香港孩子設計的趣味儲蓄與理財學習 PWA。
 
-## 核心功能
+## v4.1 Earthen Folk 更新重點
 
-- **三大日常錢包**：現金零用、銀行兒童戶口、卡通八達通
-- **四大儲蓄果樹池**：短期 / 中期 / 長期 / 自訂目標，帶成長階段視覺回饋
-- **需要 vs 想要**：每次支出都提醒孩子停一停、諗一諗
-- **果樹提款溫馨勸退**：鼓勵孩子珍惜累積的成果
-- **雙層 PIN 保護**：孩子 4 位 PIN + 家長 6 位 PIN
-- **家長助手控制台**：餘額校準、交易審核、重設密碼、資料管理
-- **完整備份 / 還原** + 離線可用
+1. **Standardized Labels**
+   - 所有返回 / 取消操作統一標示為 **Back**
+   - 所有編輯操作統一標示為 **Edit**
+   - 所有刪除操作統一標示為 **Delete**
 
-## v4.0 主要改進
+2. **Floating Japanese-style Pill Navigation**
+   - 底部導航改為浮動圓角島嶼（pill island）
+   - 觸覺回饋（active / press states）
+   - 半透明毛玻璃 + 溫暖陰影
 
-1. **修復重大 bug**：家長交易管理現在正確處理 TRANSFER 的餘額回補
-2. **完整交易編輯**：可直接修改既有收支 / 互轉紀錄（而非只能刪除重記）
-3. **統一餘額處理邏輯**：`revertTransactionBalance` / `applyTransactionBalance` 共用
-4. **更好的小螢幕與平板體驗**：觸控目標加大、安全區域、響應式佈局優化
-5. **更強的成就回饋**：果樹達標時有明確慶祝訊息
-6. **版本與儲存鍵統一**為 v4.0
-7. **更完整的 PWA 結構**（manifest、service worker、icons）
+3. **Menu Bar Spacing**
+   - 所有頁面主內容區使用充足底部留白（`safe-bottom` ≈ pb-30 + safe-area）
+   - 確保浮動導航不會遮擋卡片、按鈕或帳目列表（手機 / 平板 / iPad）
+
+4. **Playful Earthen Folk 調色**
+   - 主色：Warm terracotta clay `#C8795B`
+   - 輔色：Honey mustard `#D8A648`
+   - 背景：Warm cream `#FBF7F0`
+   - 邊框 / 木材感：Medium teak
+   - 字體：Zen Maru Gothic + Inter（溫和可讀）
+   - 字級系統：小 13px / 標準 14px / 大 16px
+
+## 核心功能（維持）
+
+- 三大日常錢包 + 四大儲蓄果樹
+- 需要 vs 想要思考提示
+- 果樹提款溫馨勸退
+- 雙層 PIN 保護 + 家長助手控制台
+- 完整備份 / 還原 + 離線可用
 
 ## 使用方式
 
 1. 解壓 ZIP
-2. 用任何現代瀏覽器開啟 `index.html`（建議 Chrome / Safari）
-3. 或放到靜態伺服器 / GitHub Pages 即可當成 PWA 安裝
-
-> 注意：目前仍依賴 Tailwind CDN。完全離線時介面樣式可能受影響，但核心功能與資料仍可運作。
-
-## 技術備註
-
-- 純前端單頁應用（SPA），資料存於 `localStorage`
-- 無後端、無帳號系統
-- 適合家長與孩子一起使用的家庭教育工具
+2. 用 Chrome / Safari 開啟 `index.html`
+3. 或放到靜態伺服器即可當成 PWA 安裝
 
 🦌 用趣味互動培養儲蓄好習慣、理性消費與自主理財！
