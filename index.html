@@ -203,7 +203,7 @@
       </div>
       <div>
         <h2 class="text-base font-black text-deer-text" id="lock-kid-greeting">小鹿金庫上鎖咗！</h2>
-        <p class="text-xs text-deer-muted mt-1">請輸入你的 4 位小主人 PIN 碼</p>
+        <p class="text-xs text-deer-muted mt-1">Enter your 4-digit kid PIN</p>
       </div>
       <input type="password" maxlength="4" pattern="[0-9]*" inputmode="numeric" id="inp-kid-unlock-pin"
              class="w-36 text-center text-2xl tracking-[0.4em] font-black px-3 py-2 bg-deer-soft/50 border border-deer-border rounded-xl mx-auto focus:outline-none focus:ring-2 focus:ring-deer-orange"
@@ -213,7 +213,7 @@
       </button>
       <div class="pt-2 border-t border-deer-border/70">
         <button id="btn-parent-reset-kid-pin" class="text-[11px] font-bold text-deer-muted hover:text-deer-orange underline">
-          忘記 4 位 PIN？請家長 (6 位 PIN) 協助重設
+          Forgot PIN? Ask a parent to reset it
         </button>
       </div>
     </div>
@@ -247,7 +247,7 @@
       <div class="min-w-0">
         <div class="flex items-center gap-1.5 flex-wrap">
           <h1 class="text-base font-black text-deer-text leading-tight truncate">DeerButler Jr.</h1>
-          <span class="text-[10px] font-extrabold px-1.5 py-0.5 bg-deer-soft text-deer-muted rounded-full border border-deer-border flex-shrink-0">v4.8 i18n</span>
+          <span class="text-[10px] font-extrabold px-1.5 py-0.5 bg-deer-soft text-deer-muted rounded-full border border-deer-border flex-shrink-0">v4.9 FullEN</span>
         </div>
         <p class="text-[11px] font-bold text-deer-muted truncate">Kind helper for little gentlefolk · <span id="header-user-badge">小主人</span></p>
       </div>
@@ -333,11 +333,11 @@
         </div>
         <div class="grid grid-cols-2 gap-2 mt-4 pt-3.5 border-t border-deer-border/50 text-xs">
           <div class="bg-white/70 rounded-2xl p-2.5 border border-deer-border/40">
-            <span class="text-deer-muted text-[11px] flex items-center gap-1"><span>🌾</span> 本月進帳</span>
+            <span class="text-deer-muted text-[11px] flex items-center gap-1"><span>🌾</span> This month in</span>
             <div class="font-black text-deer-green text-sm mt-0.5" id="month-income">+HK$ 0.00</div>
           </div>
           <div class="bg-white/70 rounded-2xl p-2.5 border border-deer-border/40">
-            <span class="text-deer-muted text-[11px] flex items-center gap-1"><span>🍂</span> 本月日常花費</span>
+            <span class="text-deer-muted text-[11px] flex items-center gap-1"><span>🍂</span> This month out</span>
             <div class="font-black text-deer-rose text-sm mt-0.5" id="month-expense">-HK$ 0.00</div>
           </div>
         </div>
@@ -505,10 +505,10 @@
       <div class="bg-white p-4 sm:p-5 rounded-3xl border border-deer-border shadow-card space-y-3">
         <div class="flex items-center justify-between">
           <h2 class="text-sm font-black text-deer-text flex items-center gap-1.5">
-            <span>👤</span> <span>1. 小主人檔案與 4 位 PIN</span>
+            <span>👤</span> <span data-i18n="settings_profile">1. Profile & 4-digit Kid PIN</span>
           </h2>
           <button id="btn-edit-user" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-deer-soft text-deer-orange border border-deer-border hover:bg-deer-soft2 transition">
-            ✏️ Edit
+            ✏️ <span data-i18n="edit">Edit</span>
           </button>
         </div>
         <div class="flex items-center gap-3.5 p-3 rounded-2xl bg-deer-soft/40 border border-deer-border/60">
@@ -520,15 +520,15 @@
         </div>
         <div class="pt-2 border-t border-deer-border/70 space-y-2">
           <div class="flex items-center justify-between text-xs">
-            <span class="font-bold text-deer-muted">小主人 4 位 PIN 狀態：</span>
-            <span class="font-black" id="kid-pin-status">未設定</span>
+            <span class="font-bold text-deer-muted" data-i18n="pin_status">Kid 4-digit PIN status:</span>
+            <span class="font-black text-deer-orange" id="kid-pin-status">Not set</span>
           </div>
           <div class="grid grid-cols-2 gap-2">
             <button id="btn-kid-set-or-change-pin" class="py-2.5 rounded-xl border border-deer-border bg-deer-soft hover:bg-deer-soft2 text-xs font-black text-deer-orange transition">
-              🔑 設定 / 更改 4 位 PIN
+              🔑 <span data-i18n="pin_set">Set / change 4-digit PIN</span>
             </button>
-            <button id="btn-kid-lock-now" class="py-2.5 rounded-xl border border-deer-border bg-stone-50 hover:bg-stone-100 text-xs font-bold text-deer-text transition">
-              🔐 立即上鎖金庫
+            <button id="btn-kid-lock-now" class="py-2.5 rounded-xl border border-deer-border bg-white hover:bg-deer-soft text-xs font-bold text-deer-text transition">
+              🔐 <span data-i18n="pin_lock">Lock vault now</span>
             </button>
           </div>
         </div>
@@ -537,14 +537,14 @@
       <!-- 2. Font & Language -->
       <div class="bg-white p-4 sm:p-5 rounded-3xl border border-deer-border shadow-card space-y-3.5">
         <h2 class="text-sm font-black text-deer-text flex items-center gap-1.5">
-          <span>🌐</span> <span>2. 語言設定與字體大小</span>
+          <span>🌐</span> <span data-i18n="settings_lang_font">2. Language & font size</span>
         </h2>
         <div class="space-y-2">
-          <label class="block text-xs font-bold text-deer-muted">介面字體大小</label>
+          <label class="block text-xs font-bold text-deer-muted" data-i18n="font_label">Font size</label>
           <div class="grid grid-cols-3 gap-2" id="font-size-settings-group">
-            <button data-size="small" class="btn-setting-font py-2 rounded-xl text-xs font-bold border border-deer-border bg-white text-deer-text">小 (14px)</button>
-            <button data-size="standard" class="btn-setting-font py-2 rounded-xl text-xs font-black border-2 border-deer-orange bg-deer-soft text-deer-orange shadow-xs">標準 (16px)</button>
-            <button data-size="large" class="btn-setting-font py-2 rounded-xl text-sm font-bold border border-deer-border bg-white text-deer-text">大 (18px)</button>
+            <button data-size="small" class="btn-setting-font py-2 rounded-xl text-xs font-bold border border-deer-border bg-white text-deer-text" data-i18n-font="s">S (14px)</button>
+            <button data-size="standard" class="btn-setting-font py-2 rounded-xl text-xs font-black border-2 border-deer-orange bg-deer-soft text-deer-orange shadow-xs" data-i18n-font="m">M (16px)</button>
+            <button data-size="large" class="btn-setting-font py-2 rounded-xl text-sm font-bold border border-deer-border bg-white text-deer-text" data-i18n-font="l">L (18px)</button>
           </div>
           <div class="pt-2">
             <p class="text-[11px] font-bold text-deer-muted mb-1.5" data-i18n="settings_lang">🌐 Language</p>
@@ -590,7 +590,7 @@
       </div>
 
       <div class="text-center text-xs text-deer-muted py-2 font-bold">
-        🦌 鹿管家 Junior · 小鹿果園與趣味理財 (v4.8.0 · i18n)
+        🦌 鹿管家 Junior · 小鹿果園與趣味理財 (v4.9.0 · FullEN)
       </div>
     </section>
   </main>
@@ -627,17 +627,17 @@
           <span class="text-2xl">📜</span>
           <div>
             <h3 class="text-sm font-black text-deer-text">完整歷史交易明細</h3>
-            <p class="text-[10px] text-deer-muted">檢視、篩選、修改或刪除所有紀錄</p>
+            <p class="text-[10px] text-deer-muted" data-i18n="records_sub">View, filter, edit or delete records</p>
           </div>
         </div>
         <button id="btn-close-records-popup" class="w-8 h-8 rounded-full bg-white text-deer-muted flex items-center justify-center text-lg font-bold shadow-xs hover:bg-stone-100">&times;</button>
       </div>
       <div class="p-4 border-b border-deer-border bg-deer-bg flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
         <div class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0" id="records-type-tabs">
-          <button data-type="ALL" class="btn-rec-filter active px-3 py-1.5 rounded-xl text-xs font-black bg-deer-orange text-white shadow-xs">全部</button>
-          <button data-type="INCOME" class="btn-rec-filter px-3 py-1.5 rounded-xl text-xs font-black bg-deer-soft text-deer-green">🌾 收入</button>
-          <button data-type="EXPENSE" class="btn-rec-filter px-3 py-1.5 rounded-xl text-xs font-black bg-deer-soft text-deer-rose">🍂 支出</button>
-          <button data-type="TRANSFER" class="btn-rec-filter px-3 py-1.5 rounded-xl text-xs font-black bg-deer-soft text-deer-yellow">↔️ 互轉</button>
+          <button data-type="ALL" class="btn-rec-filter active px-3 py-1.5 rounded-xl text-xs font-black bg-deer-orange text-white shadow-xs" data-i18n="filter_all">All</button>
+          <button data-type="INCOME" class="btn-rec-filter px-3 py-1.5 rounded-xl text-xs font-black bg-deer-soft text-deer-green" data-i18n="filter_income">🌾 Income</button>
+          <button data-type="EXPENSE" class="btn-rec-filter px-3 py-1.5 rounded-xl text-xs font-black bg-deer-soft text-deer-rose" data-i18n="filter_expense">🍂 Expense</button>
+          <button data-type="TRANSFER" class="btn-rec-filter px-3 py-1.5 rounded-xl text-xs font-black bg-deer-soft text-deer-yellow" data-i18n="filter_transfer">↔️ Transfer</button>
         </div>
         <div class="flex items-center gap-2">
           <input type="month" id="records-month-filter" class="text-xs font-bold px-3 py-1.5 bg-white border border-deer-border rounded-xl">
@@ -664,26 +664,26 @@
       </div>
       <form id="form-tx" class="p-5 overflow-y-auto space-y-4 flex-1">
         <div class="grid grid-cols-3 gap-1.5 bg-deer-soft p-1.5 rounded-2xl border border-deer-border/60">
-          <button type="button" data-txtype="EXPENSE" class="btn-tx-type py-2 rounded-xl text-xs font-black bg-white text-deer-rose shadow-xs">🍂 花費</button>
-          <button type="button" data-txtype="INCOME" class="btn-tx-type py-2 rounded-xl text-xs font-black text-deer-muted">🌾 收到</button>
-          <button type="button" data-txtype="TRANSFER" class="btn-tx-type py-2 rounded-xl text-xs font-black text-deer-muted">↔️ 互轉</button>
+          <button type="button" data-txtype="EXPENSE" class="btn-tx-type py-2 rounded-xl text-xs font-black bg-white text-deer-rose shadow-xs">🍂 <span data-i18n="tx_expense">Spend</span></button>
+          <button type="button" data-txtype="INCOME" class="btn-tx-type py-2 rounded-xl text-xs font-black text-deer-muted">🌾 <span data-i18n="tx_income">Receive</span></button>
+          <button type="button" data-txtype="TRANSFER" class="btn-tx-type py-2 rounded-xl text-xs font-black text-deer-muted">↔️ <span data-i18n="tx_transfer">Transfer</span></button>
         </div>
 
         <div>
-          <label class="block text-xs font-bold text-deer-muted mb-1">金額 (HK$)</label>
+          <label class="block text-xs font-bold text-deer-muted mb-1">Amount (HK$)</label>
           <div class="relative">
             <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-lg font-black text-deer-orange">$</span>
             <input type="number" step="0.5" min="0.5" id="tx-amount" required placeholder="0.0"
                    class="w-full pl-8 pr-4 py-2.5 bg-deer-soft/40 border border-deer-border rounded-xl text-xl font-black focus:outline-none focus:ring-2 focus:ring-deer-orange">
           </div>
           <div class="flex items-center gap-1.5 mt-2 overflow-x-auto pb-0.5">
-            <span class="text-[10px] text-deer-muted font-bold flex-shrink-0">快選：</span>
+            <span class="text-[10px] text-deer-muted font-bold flex-shrink-0">Quick:</span>
             <button type="button" class="btn-quick-amt px-2 py-1 rounded-lg bg-deer-soft border border-deer-border text-[11px] font-black hover:bg-deer-soft2 transition" data-amt="2">+$2</button>
             <button type="button" class="btn-quick-amt px-2 py-1 rounded-lg bg-deer-soft border border-deer-border text-[11px] font-black hover:bg-deer-soft2 transition" data-amt="5">+$5</button>
             <button type="button" class="btn-quick-amt px-2 py-1 rounded-lg bg-deer-soft border border-deer-border text-[11px] font-black hover:bg-deer-soft2 transition" data-amt="10">+$10</button>
             <button type="button" class="btn-quick-amt px-2 py-1 rounded-lg bg-deer-soft border border-deer-border text-[11px] font-black hover:bg-deer-soft2 transition" data-amt="20">+$20</button>
             <button type="button" class="btn-quick-amt px-2 py-1 rounded-lg bg-deer-soft border border-deer-border text-[11px] font-black hover:bg-deer-soft2 transition" data-amt="50">+$50</button>
-            <button type="button" id="btn-quick-amt-clear" class="px-2 py-1 rounded-lg bg-stone-100 text-stone-500 text-[11px] font-bold hover:bg-stone-200 transition">歸零</button>
+            <button type="button" id="btn-quick-amt-clear" class="px-2 py-1 rounded-lg bg-stone-100 text-stone-500 text-[11px] font-bold hover:bg-stone-200 transition">Clear</button>
           </div>
         </div>
 
@@ -718,24 +718,24 @@
 
         <div id="wrap-transfer-wallets" class="hidden space-y-3 p-3.5 bg-amber-50/70 rounded-2xl border border-amber-200">
           <div>
-            <label class="block text-xs font-bold text-amber-800 mb-1">從哪個錢包或果樹轉出？</label>
+            <label class="block text-xs font-bold text-amber-800 mb-1">Transfer from which wallet or tree?</label>
             <select id="tx-transfer-from" class="w-full px-3.5 py-2 bg-white border border-amber-300 rounded-xl text-xs font-bold"></select>
           </div>
           <div>
-            <label class="block text-xs font-bold text-amber-800 mb-1">轉入哪一個錢包或果樹？</label>
+            <label class="block text-xs font-bold text-amber-800 mb-1">Transfer to which wallet or tree?</label>
             <select id="tx-transfer-to" class="w-full px-3.5 py-2 bg-white border border-amber-300 rounded-xl text-xs font-bold"></select>
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-bold text-deer-muted mb-1">備註說明 (做咩事)</label>
-          <input type="text" id="tx-note" placeholder="例如：買文具、灌溉短期果樹、八達通加錢"
+          <label class="block text-xs font-bold text-deer-muted mb-1">Note (what is this for?)</label>
+          <input type="text" id="tx-note" placeholder="e.g. stationery, water a tree, top up Octopus"
                  class="w-full px-3.5 py-2.5 bg-deer-soft/40 border border-deer-border rounded-xl text-xs font-bold focus:outline-none focus:ring-1 focus:ring-deer-orange">
         </div>
       </form>
       <div class="p-4 border-t border-deer-border bg-deer-bg flex gap-2">
         <button type="button" id="btn-cancel-tx" class="flex-1 py-2.5 rounded-xl border border-deer-border text-xs font-bold text-deer-muted bg-white">Back</button>
-        <button type="button" id="btn-save-tx" class="flex-1 py-2.5 rounded-xl bg-deer-orange hover:bg-deer-orangeDark text-white text-xs font-black shadow">確認儲存</button>
+        <button type="button" id="btn-save-tx" class="flex-1 py-2.5 rounded-xl bg-deer-orange hover:bg-deer-orangeDark text-white text-xs font-black shadow">Save</button>
       </div>
     </div>
   </div>
@@ -811,12 +811,12 @@
           <div class="flex gap-2 flex-wrap" id="tree-emoji-picks"></div>
         </div>
         <div>
-          <label class="block text-xs font-bold text-deer-muted mb-1">目標儲蓄金額 (HK$)</label>
+          <label class="block text-xs font-bold text-deer-muted mb-1">目標儲蓄Amount (HK$)</label>
           <input type="number" min="1" id="inp-tree-goal" placeholder="300"
                  class="w-full px-3.5 py-2.5 bg-deer-soft/40 border border-deer-border rounded-xl text-sm font-bold focus:outline-none focus:ring-1 focus:ring-deer-green">
         </div>
         <button id="btn-save-tree-config" class="w-full py-2.5 bg-deer-green hover:bg-emerald-700 text-white text-xs font-black rounded-xl shadow">
-          確認儲存果樹目標
+          Save果樹目標
         </button>
       </div>
     </div>
@@ -847,8 +847,8 @@
       </div>
       <div class="p-4 overflow-y-auto space-y-3 flex-1 text-xs">
         <div class="flex items-center justify-between">
-          <span class="font-black text-deer-muted">最近 15 筆明細</span>
-          <button id="btn-wallet-view-all-records" class="font-bold text-deer-orange hover:underline">歷史紀錄頁面 →</button>
+          <span class="font-black text-deer-muted">Last 15 entries</span>
+          <button id="btn-wallet-view-all-records" class="font-bold text-deer-orange hover:underline">Full history →</button>
         </div>
         <div id="wallet-modal-history-list" class="space-y-2"></div>
       </div>
@@ -974,7 +974,7 @@
           <option value="ALL">全部收支互轉</option>
           <option value="INCOME">🌾 收入</option>
           <option value="EXPENSE">🍂 支出</option>
-          <option value="TRANSFER">↔️ 互轉</option>
+          <option value="TRANSFER">↔️ <span data-i18n="tx_transfer">Transfer</span></option>
         </select>
         <span class="text-xs font-black text-deer-orange" id="parent-mgr-counter">共 0 筆</span>
       </div>
@@ -1093,7 +1093,7 @@
                  class="w-full px-3 py-2 bg-deer-soft/40 border border-deer-border rounded-xl text-xs font-bold focus:outline-none">
         </div>
         <button id="btn-save-user" class="w-full py-2.5 bg-deer-orange hover:bg-deer-orangeDark text-white text-xs font-black rounded-xl shadow">
-          確認儲存小主人檔案
+          Save小主人檔案
         </button>
       </div>
     </div>
@@ -1109,7 +1109,7 @@
       <div class="p-5 space-y-3.5 text-xs">
         <p class="text-deer-muted leading-relaxed">家長若發現實際現金或八達通金額與 App 紀錄不符，可直接在此更正真實餘額：</p>
         <div>
-          <label class="block font-bold text-deer-muted mb-1">真實金額 (HK$)</label>
+          <label class="block font-bold text-deer-muted mb-1">真實Amount (HK$)</label>
           <input type="number" step="0.5" id="inp-adjust-balance" class="w-full px-3.5 py-2.5 bg-deer-soft/40 border border-deer-border rounded-xl text-lg font-black focus:outline-none">
         </div>
         <button id="btn-save-adjust" class="w-full py-2.5 bg-deer-orange text-white text-xs font-black rounded-xl shadow">確認更新餘額</button>
@@ -1162,19 +1162,19 @@
       <div class="text-center">
         <div class="text-3xl mb-1">🔑</div>
         <h3 class="text-base font-black text-deer-text">Change Parent PIN</h3>
-        <p class="text-[11px] text-deer-muted mt-1">設定或更改 6 位家長 PIN（無法移除）</p>
+        <p class="text-[11px] text-deer-muted mt-1">Set or change the 6-digit parent PIN (cannot be removed)</p>
       </div>
       <div class="space-y-2 text-xs">
-        <label class="block font-bold text-deer-muted">新 6 位 PIN</label>
+        <label class="block font-bold text-deer-muted">New 6-digit PIN</label>
         <input type="password" maxlength="6" pattern="[0-9]*" inputmode="numeric" id="inp-new-parent-pin"
           class="w-full px-4 py-3 rounded-xl border-2 border-deer-border text-center text-lg tracking-[0.4em] font-black focus:border-deer-orange outline-none" placeholder="••••••">
-        <label class="block font-bold text-deer-muted">再次確認</label>
+        <label class="block font-bold text-deer-muted">Confirm again</label>
         <input type="password" maxlength="6" pattern="[0-9]*" inputmode="numeric" id="inp-new-parent-pin2"
           class="w-full px-4 py-3 rounded-xl border-2 border-deer-border text-center text-lg tracking-[0.4em] font-black focus:border-deer-orange outline-none" placeholder="••••••">
       </div>
       <div class="flex gap-2">
         <button id="btn-cancel-change-parent-pin" class="flex-1 py-2.5 rounded-xl border border-deer-border text-xs font-bold text-deer-muted">Back</button>
-        <button id="btn-save-change-parent-pin" class="flex-1 py-2.5 rounded-xl bg-deer-orange text-white text-xs font-black shadow">確認儲存</button>
+        <button id="btn-save-change-parent-pin" class="flex-1 py-2.5 rounded-xl bg-deer-orange text-white text-xs font-black shadow">Save</button>
       </div>
     </div>
   </div>
@@ -1296,7 +1296,7 @@
                    class="w-full text-center text-xl tracking-[0.3em] font-black py-2.5 bg-deer-soft/40 border border-deer-border rounded-xl focus:outline-none focus:ring-2 focus:ring-deer-orange" placeholder="••••••">
           </div>
           <div>
-            <label class="block font-bold text-deer-muted mb-1">再次確認 6 位數字</label>
+            <label class="block font-bold text-deer-muted mb-1">Confirm again 6 位數字</label>
             <input type="password" maxlength="6" pattern="[0-9]*" inputmode="numeric" id="wiz-p1-pin2"
                    class="w-full text-center text-xl tracking-[0.3em] font-black py-2.5 bg-deer-soft/40 border border-deer-border rounded-xl focus:outline-none focus:ring-2 focus:ring-deer-orange" placeholder="••••••">
           </div>
@@ -1431,39 +1431,39 @@
 
   <!-- JavaScript -->
   <script>
-    const STORAGE_KEY = 'deerbutler_junior_v4_8';
-    const BUILD_VERSION = '20261201_v4_8';
-    const APP_VERSION = 'v4.8.0';
+    const STORAGE_KEY = 'deerbutler_junior_v4_9';
+    const BUILD_VERSION = '20261201_v4_9';
+    const APP_VERSION = 'v4.9.0';
 
     const DEFAULT_WALLETS = [
-      { id: 'w_cash', name: '現金零用', icon: '💵', type: 'CASH', balance: 120.0 },
-      { id: 'w_bank', name: '銀行戶口', icon: '🏦', type: 'BANK', balance: 500.0 },
-      { id: 'w_octopus', name: '卡通八達通', icon: '🪪', type: 'OCTOPUS', balance: 65.5 }
+      { id: 'w_cash', name: 'Cash Pocket', nameZh: '現金零用', icon: '💵', type: 'CASH', balance: 120.0 },
+      { id: 'w_bank', name: 'Bank Account', nameZh: '銀行戶口', icon: '🏦', type: 'BANK', balance: 500.0 },
+      { id: 'w_octopus', name: 'Octopus Card', nameZh: '卡通八達通', icon: '🪪', type: 'OCTOPUS', balance: 65.5 }
     ];
 
     const DEFAULT_TREES = [
-      { id: 'tree_short', name: '短期果樹', icon: '🍓', goalTitle: '買新故事書與畫筆', goal: 100, saved: 85, stage: 'FLOWER' },
-      { id: 'tree_mid', name: '中期果樹', icon: '🍎', goalTitle: '暑假樂高機械組', goal: 400, saved: 160, stage: 'SPROUT' },
-      { id: 'tree_long', name: '長期果樹', icon: '🍊', goalTitle: '中學筆記型電腦儲備', goal: 2000, saved: 450, stage: 'SEED' },
-      { id: 'tree_custom', name: '自訂果樹', icon: '🍑', goalTitle: '送媽媽生日驚喜禮物', goal: 200, saved: 200, stage: 'FRUIT' }
+      { id: 'tree_short', name: 'Short-term tree', nameZh: '短期果樹', icon: '🍓', goalTitle: 'New storybooks & art pens', goalTitleZh: '買新故事書與畫筆', goal: 100, saved: 85, stage: 'FLOWER' },
+      { id: 'tree_mid', name: 'Medium-term tree', nameZh: '中期果樹', icon: '🍎', goalTitle: 'Summer LEGO robotics set', goalTitleZh: '暑假樂高機械組', goal: 400, saved: 160, stage: 'SPROUT' },
+      { id: 'tree_long', name: 'Long-term tree', nameZh: '長期果樹', icon: '🍊', goalTitle: 'Secondary school laptop fund', goalTitleZh: '中學筆記型電腦儲備', goal: 2000, saved: 450, stage: 'SEED' },
+      { id: 'tree_custom', name: 'Custom tree', nameZh: '自訂果樹', icon: '🍑', goalTitle: "Mum's birthday surprise", goalTitleZh: '送媽媽生日驚喜禮物', goal: 200, saved: 200, stage: 'FRUIT' }
     ];
 
     const CATS_EXPENSE = [
-      { id: 'c_snack', name: '零食雪糕', icon: '🍦' },
-      { id: 'c_food', name: '午餐外賣', icon: '🍔' },
-      { id: 'c_stationery', name: '文具圖書', icon: '✏️' },
-      { id: 'c_toy', name: '玩具遊戲', icon: '🎮' },
-      { id: 'c_transport', name: '車費搭車', icon: '🚌' },
-      { id: 'c_gift', name: '心意禮物', icon: '🎁' },
-      { id: 'c_drink', name: '汽水飲品', icon: '🧃' },
-      { id: 'c_other_exp', name: '其他花費', icon: '📦' }
+      { id: 'c_snack', name: 'Snacks & ice cream', nameZh: '零食雪糕', icon: '🍦' },
+      { id: 'c_food', name: 'Lunch takeaway', nameZh: '午餐外賣', icon: '🍔' },
+      { id: 'c_stationery', name: 'Stationery & books', nameZh: '文具圖書', icon: '✏️' },
+      { id: 'c_toy', name: 'Toys & games', nameZh: '玩具遊戲', icon: '🎮' },
+      { id: 'c_transport', name: 'Transport fare', nameZh: '車費搭車', icon: '🚌' },
+      { id: 'c_gift', name: 'Gifts', nameZh: '心意禮物', icon: '🎁' },
+      { id: 'c_drink', name: 'Drinks', nameZh: '汽水飲品', icon: '🧃' },
+      { id: 'c_other_exp', name: 'Other spending', nameZh: '其他花費', icon: '📦' }
     ];
 
     const CATS_INCOME = [
-      { id: 'c_allowance', name: '定期零用', icon: '👛' },
-      { id: 'c_redpocket', name: '節日利是', icon: '🧧' },
-      { id: 'c_reward', name: '勤力獎勵', icon: '⭐' },
-      { id: 'c_other_inc', name: '其他收入', icon: '💰' }
+      { id: 'c_allowance', name: 'Weekly allowance', nameZh: '定期零用', icon: '👛' },
+      { id: 'c_redpocket', name: 'Festival red packet', nameZh: '節日利是', icon: '🧧' },
+      { id: 'c_reward', name: 'Reward for effort', nameZh: '勤力獎勵', icon: '⭐' },
+      { id: 'c_other_inc', name: 'Other income', nameZh: '其他收入', icon: '💰' }
     ];
 
     const TARGET_EMOJIS = ['🍓', '🍎', '🍊', '🍑', '🍇', '🍒', '🍋', '🥝'];
@@ -1480,7 +1480,7 @@
     ];
 
     let app = {
-      user: { name: 'Alex', avatar: '👦🏻', avatarBg: '#fde2e4', grade: '小學三年級 · 快樂學理財' },
+      user: { name: 'Alex', avatar: '👦🏻', avatarBg: '#fde2e4', grade: 'Primary 3 · Learning money habits' },
       fontSize: 'standard',
       lang: 'zh',
       parentPinHash: '',
@@ -1489,9 +1489,9 @@
       wallets: JSON.parse(JSON.stringify(DEFAULT_WALLETS)),
       trees: JSON.parse(JSON.stringify(DEFAULT_TREES)),
       transactions: [
-        { id: 't1', type: 'INCOME', amount: 100, categoryId: 'c_allowance', walletId: 'w_cash', needWant: null, note: '本週零用錢', date: '2026-12-01 10:00' },
-        { id: 't2', type: 'EXPENSE', amount: 25, categoryId: 'c_stationery', walletId: 'w_cash', needWant: 'NEED', note: '美術課畫紙畫簿', date: '2026-12-01 14:30' },
-        { id: 't3', type: 'TRANSFER', amount: 30, fromWalletId: 'w_cash', toWalletId: 'tree_short', note: '灌溉短期果樹 (買新書)', date: '2026-12-01 16:00' }
+        { id: 't1', type: 'INCOME', amount: 100, categoryId: 'c_allowance', walletId: 'w_cash', needWant: null, note: 'This week\'s allowance', noteZh: '本週零用錢', date: '2026-12-01 10:00' },
+        { id: 't2', type: 'EXPENSE', amount: 25, categoryId: 'c_stationery', walletId: 'w_cash', needWant: 'NEED', note: 'Art class paper & sketchbook', noteZh: '美術課畫紙畫簿', date: '2026-12-01 14:30' },
+        { id: 't3', type: 'TRANSFER', amount: 30, fromWalletId: 'w_cash', toWalletId: 'tree_short', note: 'Water short-term tree (new books)', noteZh: '灌溉短期果樹 (買新書)', date: '2026-12-01 16:00' }
       ],
       balanceHidden: false,
       lastBuild: ''
@@ -1730,7 +1730,7 @@
         water: '存錢灌溉', transfer: '錢包 / 果樹互轉',
         pin_confirm: '確認', pin_back: '返回', toast_lang: '語言：繁體中文',
         wealth_label: '的小鹿總身家', wallets_label: '錢包', trees_label: '果樹',
-        month_in: '本月進帳', month_out: '本月日常花費',
+        month_in: 'This month in', month_out: 'This month out',
         grove_title: 'Forest Habit Grove · 小鹿果園', grove_sub: '每天灌溉儲蓄，讓果樹茁壯成長！',
         total_reserves: '儲備總額：',
         need_title: '買嘢小智慧：需要 vs 想要', need_sub: '🟢 必須用（文具/搭車）定係 🔴 心頭好（零食/玩具）？',
@@ -1745,7 +1745,7 @@
         pin_status: '小主人 4 位 PIN 狀態：', pin_set: '設定 / 更改 4 位 PIN', pin_lock: '立即上鎖金庫',
         pin_unset: '未設定', pin_set_ok: '已設定',
         tx_detail: '交易明細詳情', records_title: '完整歷史交易明細', records_sub: '檢視、篩選、修改或刪除所有紀錄',
-        spend: '記一筆花費', add_money: '存入零用錢', history: '最近 15 筆明細', history_page: '歷史紀錄頁面 →',
+        spend: '記一筆花費', add_money: '存入零用錢', history: 'Last 15 entries', history_page: 'Full history →',
         edit: '修改', delete: '刪除', back: '返回', confirm: '確認',
         parent_room: 'Parent Control Room', parent_room_sub: '校準錢包、管理紀錄、備份與安全設定',
         lock_parent: 'Lock Parent Mode',
@@ -1755,13 +1755,17 @@
         download_backup: '下載備份', restore_backup: '還原備份',
         sys_tools: '系統工具', reset_kid_pin: '協助孩子重設 4 位數 PIN', check_update: '檢查系統更新',
         factory_reset: '清除所有資料重設金庫',
-        kid_lock_title: '小鹿金庫已上鎖', kid_lock_sub: '請輸入你的 4 位小主人 PIN 碼',
+        kid_lock_title: '小鹿金庫已上鎖', kid_lock_sub: 'Enter your 4-digit kid PIN',
         kid_unlock: '解鎖', forgot_kid: '忘記 4 位 PIN？請家長協助重設',
         parent_pin_title: 'Parent Gate 驗證', parent_pin_desc: '請輸入 6 位數家長 PIN 碼',
         incorrect_pin: 'PIN 不正確', enter_6: '請輸入 6 位 PIN', enter_4: '請輸入 4 位 PIN',
         saved: '已儲存', deleted: '已刪除', welcome: '歡迎回來',
         speech: '「4大果樹池幫你分清目標！慢慢存錢，果樹就會開花結果㗎！✨」',
-        footer: '鹿管家 Junior · 小鹿果園與趣味理財'
+        footer: '鹿管家 Junior · 小鹿果園與趣味理財',
+        filter_all: '全部', filter_income: '🌾 收入', filter_expense: '🍂 支出', filter_transfer: '↔️ 互轉',
+        tx_expense: '花費', tx_income: '收到', tx_transfer: '互轉',
+        font_s: '小 (14px)', font_m: '標準 (16px)', font_l: '大 (18px)',
+        grade_default: '小學三年級 · 快樂學理財'
       },
       en: {
         add: 'Add', home: 'Grove', wallets: 'Wallets', settings: 'Settings',
@@ -1803,9 +1807,63 @@
         incorrect_pin: 'Incorrect PIN', enter_6: 'Please enter a 6-digit PIN', enter_4: 'Please enter a 4-digit PIN',
         saved: 'Saved', deleted: 'Deleted', welcome: 'Welcome back',
         speech: '"Four savings trees help you set goals! Keep saving and watch them bloom!"',
-        footer: 'DeerButler Junior · Forest savings for young learners'
+        footer: 'DeerButler Junior · Forest savings for young learners',
+        filter_all: 'All', filter_income: '🌾 Income', filter_expense: '🍂 Expense', filter_transfer: '↔️ Transfer',
+        tx_expense: 'Spend', tx_income: 'Receive', tx_transfer: 'Transfer',
+        font_s: 'S (14px)', font_m: 'M (16px)', font_l: 'L (18px)',
+        grade_default: 'Primary 3 · Learning money habits'
       }
     };
+
+
+    function localizeDemoData() {
+      const zh = app.lang === 'zh';
+      (app.wallets || []).forEach(w => {
+        if (w.nameZh) w.name = zh ? w.nameZh : (w.nameEn || w.name);
+        if (!w.nameEn && w.nameZh && w.name !== w.nameZh) w.nameEn = w.name;
+      });
+      // Re-map from defaults if ids match
+      DEFAULT_WALLETS.forEach(d => {
+        const w = (app.wallets || []).find(x => x.id === d.id);
+        if (w) { w.name = zh ? (d.nameZh || d.name) : d.name; }
+      });
+      DEFAULT_TREES.forEach(d => {
+        const tr = (app.trees || []).find(x => x.id === d.id);
+        if (tr) {
+          tr.name = zh ? (d.nameZh || d.name) : d.name;
+          tr.goalTitle = zh ? (d.goalTitleZh || d.goalTitle) : d.goalTitle;
+        }
+      });
+      (app.transactions || []).forEach(tx => {
+        if (tx.noteZh) {
+          if (!tx.noteEn) tx.noteEn = tx.note;
+          tx.note = zh ? tx.noteZh : (tx.noteEn || tx.note);
+        }
+        // map known demo notes
+        const noteMap = {
+          '本週零用錢': "This week's allowance",
+          '美術課畫紙畫簿': 'Art class paper & sketchbook',
+          '灌溉短期果樹 (買新書)': 'Water short-term tree (new books)',
+          "This week's allowance": '本週零用錢',
+          'Art class paper & sketchbook': '美術課畫紙畫簿',
+          'Water short-term tree (new books)': '灌溉短期果樹 (買新書)'
+        };
+        if (!tx.noteZh && noteMap[tx.note]) {
+          if (zh && noteMap[tx.note] && /[\u4e00-\u9fff]/.test(noteMap[tx.note])) {
+            /* keep */
+          }
+        }
+      });
+      // Sample tx bilingual by id
+      const demoNotes = {
+        t1: { en: "This week's allowance", zh: '本週零用錢' },
+        t2: { en: 'Art class paper & sketchbook', zh: '美術課畫紙畫簿' },
+        t3: { en: 'Water short-term tree (new books)', zh: '灌溉短期果樹 (買新書)' }
+      };
+      (app.transactions || []).forEach(tx => {
+        if (demoNotes[tx.id]) tx.note = zh ? demoNotes[tx.id].zh : demoNotes[tx.id].en;
+      });
+    }
 
     function t(key) {
       const L = I18N[app.lang] || I18N.zh;
@@ -1833,6 +1891,11 @@
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
         if (L[key]) el.textContent = L[key];
+      });
+      document.querySelectorAll('[data-i18n-font]').forEach(el => {
+        const k = el.getAttribute('data-i18n-font');
+        const map = { s: L.font_s, m: L.font_m, l: L.font_l };
+        if (map[k]) el.textContent = map[k];
       });
 
       const set = (id, val) => { const el = document.getElementById(id); if (el && val != null) el.textContent = val; };
@@ -1914,6 +1977,7 @@
       // Month labels
       document.querySelectorAll('#pane-home .text-orange-100, #pane-home .text-deer-muted').forEach(() => {});
 
+      try { localizeDemoData(); } catch (e) {}
       try { if (typeof renderDashboard === 'function') renderDashboard(); } catch (e) {}
       try { if (typeof renderWalletsPage === 'function') renderWalletsPage(); } catch (e) {}
       try { if (typeof renderSettings === 'function') renderSettings(); } catch (e) {}
@@ -2128,8 +2192,8 @@
       let tagNW = '';
       if (tx.type === 'EXPENSE') {
         tagNW = tx.needWant === 'NEED'
-          ? '<span class="px-1.5 py-0.5 rounded text-[10px] bg-emerald-100 text-deer-green font-bold">需要</span>'
-          : '<span class="px-1.5 py-0.5 rounded text-[10px] bg-rose-100 text-deer-rose font-bold">想要</span>';
+          ? '<span class="px-1.5 py-0.5 rounded text-[10px] bg-emerald-100 text-deer-green font-bold">' + t('need') + '</span>'
+          : '<span class="px-1.5 py-0.5 rounded text-[10px] bg-rose-100 text-deer-rose font-bold">' + t('want') + '</span>';
       }
 
       let walletName = '';
@@ -2176,7 +2240,7 @@
       document.getElementById('txd-amount').textContent = `${isInc ? '+' : isTrn ? '' : '-'}HK$ ${Number(tx.amount).toFixed(1)}`;
       document.getElementById('txd-amount').className = `text-2xl font-black ${isInc ? 'text-deer-green' : isTrn ? 'text-deer-yellow' : 'text-deer-rose'}`;
       document.getElementById('txd-title').textContent = tx.note || cat.name;
-      document.getElementById('txd-type').textContent = isInc ? '🌾 收到零用 (收入)' : isTrn ? '↔️ 錢包/果樹互轉' : '🍂 日常花費 (支出)';
+      document.getElementById('txd-type').textContent = isInc ? '🌾 <span data-i18n="tx_income">Receive</span>零用 (收入)' : isTrn ? '↔️ 錢包/果樹互轉' : '🍂 日常花費 (支出)';
 
       let wName = '';
       if (isTrn) {
@@ -2187,7 +2251,7 @@
         wName = app.wallets.find(w => w.id === tx.walletId)?.name || '錢包';
       }
       document.getElementById('txd-wallet').textContent = wName;
-      document.getElementById('txd-needwant').textContent = tx.needWant === 'NEED' ? '🟢 需要 (必須品)' : tx.needWant === 'WANT' ? '🔴 想要 (願望清單)' : '—';
+      document.getElementById('txd-needwant').textContent = tx.needWant === 'NEED' ? ('🟢 ' + t('need')) : tx.needWant === 'WANT' ? ('🔴 ' + t('want')) : '—';
       document.getElementById('txd-date').textContent = tx.date;
       document.getElementById('txd-note').textContent = tx.note || '無特別備註';
       pushModal('modal-tx-detail');
@@ -2310,9 +2374,12 @@
 
     function renderSettings() {
       const uDisp = document.getElementById('user-name-display');
-      if (uDisp) uDisp.textContent = `小主人 ${app.user.name || 'Alex'}`;
+      if (uDisp) {
+        const nm = app.user.name || 'Alex';
+        uDisp.textContent = app.lang === 'en' ? nm : ('小主人 ' + nm);
+      }
       const sDisp = document.getElementById('user-sub-display');
-      if (sDisp) sDisp.textContent = app.user.grade || '快樂理財中';
+      if (sDisp) sDisp.textContent = app.user.grade || t('grade_default');
       const avDisp = document.getElementById('user-avatar-display');
       if (avDisp) {
         avDisp.textContent = app.user.avatar || '👦🏻';
@@ -2320,8 +2387,8 @@
       }
       const kidPinStatus = document.getElementById('kid-pin-status');
       if (kidPinStatus) {
-        kidPinStatus.textContent = app.kidPinHash ? '已設定 4 位 PIN 🔒' : '未設定';
-        kidPinStatus.className = app.kidPinHash ? 'font-black text-deer-green' : 'font-black text-deer-muted';
+        kidPinStatus.textContent = app.kidPinHash ? t('pin_set_ok') + ' 🔒' : t('pin_unset');
+        kidPinStatus.className = app.kidPinHash ? 'font-black text-deer-green' : 'font-black text-deer-orange';
       }
       const pStatus = document.getElementById('console-parent-pin-status');
       if (pStatus) {
@@ -2389,7 +2456,7 @@
       document.getElementById('wrap-transfer-wallets').classList.toggle('hidden', !isTrn);
 
       if (isTrn) {
-        document.getElementById('tx-modal-title').textContent = existingTx ? '修改互轉紀錄' : '錢包 / 4大果樹互轉調撥';
+        document.getElementById('tx-modal-title').textContent = existingTx ? '修改互轉紀錄' : 'Wallets / trees transfer';
         const fromSel = document.getElementById('tx-transfer-from');
         const toSel = document.getElementById('tx-transfer-to');
         fromSel.innerHTML = '';
@@ -3280,12 +3347,13 @@
         if (modalPrev) modalPrev.style.backgroundColor = curUserAvatarBg;
       };
       document.getElementById('btn-save-user').onclick = () => {
-        const name = document.getElementById('inp-user-name').value.trim() || '小主人';
-        const grade = document.getElementById('inp-user-grade').value.trim() || '快樂理財中';
+        const name = document.getElementById('inp-user-name').value.trim() || 'Alex';
+        const grade = document.getElementById('inp-user-grade').value.trim() || t('grade_default');
         app.user = { name, avatar: curUserAvatar, avatarBg: curUserAvatarBg, grade };
         saveToStorage();
         popModal();
-        showToast('小主人個人化造型已更新！🎨');
+        showToast(app.lang === 'en' ? 'Profile updated' : '小主人個人化造型已更新！🎨');
+        renderSettings();
       };
     }
 
