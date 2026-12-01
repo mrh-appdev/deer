@@ -1,6 +1,6 @@
 {
-  "version": "DeerButler-Junior-4.5.0",
-  "build": "20261201_v4_5",
-  "notes": "v4.5: Parent Gate always requires 6-digit PIN (force setup if missing); flat SVG menu icons; HK$ 000,000.00 formatting; font 14/16/18; tips only on dashboard; kid PIN required for edit/delete; Parent Gate edit+delete tx, change PIN modal (no remove), reset kid PIN modal, reset data modal, backup/restore moved to Parent Gate; EN/ZH language toggle.",
+  "version": "DeerButler-Junior-4.6.0",
+  "build": "20261201_v4_6",
+  "notes": "v4.6: Fixed Parent Gate PIN (null-safe handlers + Enter key + delayed callback), modal stack restores previous popup, increased bottom safe padding, wallet cards redesigned (Konpeito soft pastel), UK English i18n expansion, Konpeito Sugar Candy palette (Soft Lilac / Matcha Milk Mint / Warm Vanilla Cream / Honey Oak).",
   "releaseDate": "2026-12-01"
 }

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-HK" class="h-full bg-[#FAF6F0]" data-font-size="standard">
+<html lang="zh-HK" class="h-full bg-[#FAF5EB]" data-font-size="standard">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <meta name="theme-color" content="#E8B59B">
+  <meta name="theme-color" content="#D7B690">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="鹿管家 Junior">
@@ -27,30 +27,30 @@
         extend: {
           colors: {
             deer: {
-              // Momo (White Peach) & Hinoki Wood – Tender, Sweet & Endearing
-              orange: '#E8B59B',          // Muted Apricot (primary action)
-              orangeDark: '#D9A085',      // Deeper apricot
-              orangeLight: '#F3D5C8',     // White Peach Blush
-              soft: '#F3D5C8',            // White Peach Blush
-              soft2: '#E8D5C4',
-              cream: '#FAF6F0',           // Warm Rice Cream
-              bg: '#FAF6F0',
+              // Konpeito Sugar Candy – Soft Lilac, Matcha Milk Mint, Vanilla Cream, Honey Oak
+              orange: '#D7B690',          // Honey Oak (primary action)
+              orangeDark: '#C4A07A',      // Deeper honey oak
+              orangeLight: '#E8D5C0',     // Light oak
+              soft: '#D5C6E0',            // Soft Lilac
+              soft2: '#C3DDD1',           // Matcha Milk Mint
+              cream: '#FAF5EB',           // Warm Vanilla Cream
+              bg: '#FAF5EB',
               card: '#FFFFFF',
-              border: '#D9BA98',          // Pale Hinoki Wood
-              text: '#4A3728',            // Warm brown text
-              muted: '#9A7B5F',           // Soft hinoki muted
-              green: '#8AB661',           // Matcha Green (Forest Habit Grove)
-              greenSoft: '#E8F2E0',
-              rose: '#D48A8A',
-              roseSoft: '#F8EAEA',
+              border: '#E0D4C4',          // Soft cream border
+              text: '#4A3F35',            // Warm charcoal brown
+              muted: '#8A7B6C',           // Soft muted oak
+              green: '#8AB661',           // Matcha (Forest Habit Grove retained)
+              greenSoft: '#C3DDD1',       // Matcha Milk Mint
+              rose: '#D4A0B0',
+              roseSoft: '#F5E8EE',
               yellow: '#E8C46A',
               yellowSoft: '#FBF6E6',
-              blue: '#8BA3B5',
-              blueSoft: '#E8F0F4',
-              purple: '#A890B0',
-              purpleSoft: '#F0ECF4',
-              brown: '#C4A07A',           // Hinoki wood
-              wood: '#D9BA98'
+              blue: '#A8B8C8',
+              blueSoft: '#E8EEF4',
+              purple: '#D5C6E0',          // Soft Lilac
+              purpleSoft: '#F0EAF5',
+              brown: '#D7B690',           // Honey Oak
+              wood: '#D7B690'
             }
           },
           fontFamily: {
@@ -84,7 +84,7 @@
 
     /* Mobile: generous bottom padding so floating pill never overlaps content */
     .safe-bottom {
-      padding-bottom: calc(7.5rem + env(safe-area-inset-bottom, 24px));
+      padding-bottom: calc(9rem + env(safe-area-inset-bottom, 28px));
     }
 
     /* Floating nav island – shared */
@@ -99,13 +99,13 @@
       transition: all 0.2s cubic-bezier(0.34, 1.4, 0.64, 1);
     }
     .nav-btn.active {
-      background-color: #E8B59B;
+      background-color: #D7B690;
       color: #ffffff;
     }
     .nav-btn:active { transform: scale(0.93); }
     .nav-center-btn {
       transition: all 0.2s cubic-bezier(0.34, 1.4, 0.64, 1);
-      background: #E8B59B;
+      background: #D7B690;
     }
     .nav-center-btn:active { transform: scale(0.92); }
 
@@ -170,11 +170,11 @@
 <body class="h-full bg-deer-bg text-deer-text selection:bg-deer-orange selection:text-white flex flex-col antialiased">
 
   <!-- Kid 4-digit PIN Lock Screen -->
-  <div id="kid-lock-screen" class="hidden fixed inset-0 bg-gradient-to-b from-[#FBF7F0] to-[#F0D9C8] z-40 flex items-center justify-center p-5">
+  <div id="kid-lock-screen" class="hidden fixed inset-0 bg-gradient-to-b from-[#FAF5EB] to-[#D5C6E0] z-40 flex items-center justify-center p-5">
     <div class="bg-white rounded-3xl w-full max-w-xs p-6 shadow-2xl border border-deer-border text-center space-y-4">
       <div class="w-16 h-16 rounded-2xl bg-deer-soft border border-deer-border flex items-center justify-center mx-auto shadow-xs overflow-hidden p-1">
         <svg viewBox="0 0 512 512" class="w-full h-full deer-bounce">
-          <rect width="512" height="512" rx="115" fill="#E8B59B"/>
+          <rect width="512" height="512" rx="115" fill="#D7B690"/>
           <circle cx="256" cy="265" r="185" fill="#ffffff"/>
           <path d="M125 125 L175 145 L155 170 M175 145 L185 85" stroke="#7e5233" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
           <path d="M387 125 L337 145 L357 170 M337 145 L327 85" stroke="#7e5233" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
@@ -217,7 +217,7 @@
     <div class="flex items-center gap-2.5 min-w-0">
       <div class="w-10 h-10 rounded-2xl bg-deer-orange border border-deer-border flex items-center justify-center shadow-xs overflow-hidden cursor-pointer p-0.5 flex-shrink-0" id="header-deer-btn">
         <svg viewBox="0 0 512 512" class="w-full h-full deer-bounce">
-          <rect width="512" height="512" rx="115" fill="#E8B59B"/>
+          <rect width="512" height="512" rx="115" fill="#D7B690"/>
           <circle cx="256" cy="265" r="185" fill="#ffffff"/>
           <path d="M125 125 L175 145 L155 170 M175 145 L185 85" stroke="#7e5233" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
           <path d="M387 125 L337 145 L357 170 M337 145 L327 85" stroke="#7e5233" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
@@ -235,7 +235,7 @@
       <div class="min-w-0">
         <div class="flex items-center gap-1.5 flex-wrap">
           <h1 class="text-base font-black text-deer-orange leading-tight truncate">DeerButler Jr.</h1>
-          <span class="text-[10px] font-extrabold px-1.5 py-0.5 bg-deer-soft text-deer-muted rounded-full border border-deer-border flex-shrink-0">v4.5 Gate</span>
+          <span class="text-[10px] font-extrabold px-1.5 py-0.5 bg-deer-soft text-deer-muted rounded-full border border-deer-border flex-shrink-0">v4.6 Konpeito</span>
         </div>
         <p class="text-[11px] font-bold text-deer-muted truncate">Kind helper for little gentlefolk · <span id="header-user-badge">小主人</span></p>
       </div>
@@ -253,7 +253,7 @@
     <div id="deer-speech-card" class="bg-white/95 border border-deer-border rounded-3xl p-3.5 shadow-card flex items-center gap-3 relative cursor-pointer interactive-card hover:border-deer-orange/50 transition">
       <div class="w-14 h-14 rounded-2xl bg-deer-soft border border-deer-border flex-shrink-0 flex flex-col items-center justify-center p-0.5 shadow-xs overflow-hidden">
         <svg viewBox="0 0 512 512" class="w-full h-full deer-bounce">
-          <rect width="512" height="512" rx="115" fill="#E8B59B"/>
+          <rect width="512" height="512" rx="115" fill="#D7B690"/>
           <circle cx="256" cy="265" r="185" fill="#ffffff"/>
           <path d="M125 125 L175 145 L155 170 M175 145 L185 85" stroke="#7e5233" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
           <path d="M387 125 L337 145 L357 170 M337 145 L327 85" stroke="#7e5233" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
@@ -287,7 +287,7 @@
     <!-- TAB 1: Home -->
     <section id="pane-home" class="space-y-4">
       <!-- Wealth Summary – Momo / Hinoki, avatar left of title, bigger pills -->
-      <div class="bg-gradient-to-br from-[#F3D5C8] via-[#FAF6F0] to-[#E8D5C4] text-deer-text p-5 sm:p-6 rounded-3xl shadow-card border border-deer-border relative overflow-hidden">
+      <div class="bg-gradient-to-br from-[#D5C6E0] via-[#FAF5EB] to-[#C3DDD1] text-deer-text p-5 sm:p-6 rounded-3xl shadow-card border border-deer-border relative overflow-hidden">
         <div class="absolute -right-3 -bottom-4 text-8xl opacity-10 select-none pointer-events-none">👛</div>
         <div class="flex items-start justify-between gap-3">
           <div class="flex items-start gap-3 min-w-0">
@@ -415,63 +415,72 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5" id="wallets-cards-container">
-        <!-- Cash -->
-        <div class="rounded-3xl p-5 text-white relative overflow-hidden interactive-card cursor-pointer holo-pattern shadow-wallet-cash border border-emerald-400/40 flex flex-col justify-between" style="background: linear-gradient(135deg, #2d774d 0%, #1d5b36 100%); min-height: 180px;" data-wallet="w_cash">
-          <div class="absolute -right-4 -bottom-6 text-7xl opacity-15 select-none pointer-events-none">💵</div>
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2">
-              <span class="text-2xl">💵</span>
-              <span class="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/20 backdrop-blur-xs">現金零用</span>
+        <!-- Cash – Matcha Milk Mint -->
+        <div class="rounded-3xl p-5 relative overflow-hidden interactive-card cursor-pointer bg-white border border-deer-border shadow-card flex flex-col justify-between min-h-[168px]" data-wallet="w_cash">
+          <div class="absolute top-0 left-0 w-1.5 h-full rounded-l-3xl" style="background:#C3DDD1;"></div>
+          <div class="flex items-center justify-between pl-2">
+            <div class="flex items-center gap-2.5">
+              <div class="w-11 h-11 rounded-2xl flex items-center justify-center text-xl shadow-xs" style="background:#C3DDD1;">💵</div>
+              <div>
+                <div class="text-xs font-black text-deer-text" data-i18n="wallet_cash">Cash Pocket</div>
+                <div class="text-[10px] text-deer-muted font-bold">CASH</div>
+              </div>
             </div>
-            <span class="text-[10px] font-mono text-emerald-200 font-extrabold tracking-widest">CASH</span>
+            <span class="text-[10px] font-black px-2 py-0.5 rounded-full" style="background:#C3DDD1;color:#3d5c4a;">Everyday</span>
           </div>
-          <div>
-            <div class="text-xs text-emerald-100 font-semibold">隨身現金零錢</div>
-            <div class="text-3xl font-black tracking-tight mt-1 text-white" id="bal-w_cash">HK$ 0.0</div>
+          <div class="pl-2 mt-3">
+            <div class="text-[11px] text-deer-muted font-semibold" data-i18n="wallet_cash_desc">Coins & notes in hand</div>
+            <div class="text-2xl sm:text-3xl font-black tracking-tight mt-1 text-deer-text" id="bal-w_cash">HK$ 0.00</div>
           </div>
-          <div class="pt-2 border-t border-white/15 flex items-center justify-between text-xs text-emerald-100 font-bold">
-            <span>實體硬幣紙幣</span>
-            <span class="text-emerald-300">點擊查看 ➔</span>
+          <div class="pl-2 pt-3 mt-2 border-t border-deer-border/60 flex items-center justify-between text-[11px] font-bold text-deer-muted">
+            <span data-i18n="tap_view">Tap to view</span>
+            <span style="color:#6a9a7a;">➔</span>
           </div>
         </div>
 
-        <!-- Bank -->
-        <div class="rounded-3xl p-5 text-white relative overflow-hidden interactive-card cursor-pointer holo-pattern shadow-wallet-bank border border-blue-400/40 flex flex-col justify-between" style="background: linear-gradient(135deg, #2b619e 0%, #1b4575 100%); min-height: 180px;" data-wallet="w_bank">
-          <div class="absolute -right-4 -bottom-6 text-7xl opacity-15 select-none pointer-events-none">🏦</div>
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2">
-              <span class="text-2xl">🏦</span>
-              <span class="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/20 backdrop-blur-xs">兒童戶口</span>
+        <!-- Bank – Soft Lilac -->
+        <div class="rounded-3xl p-5 relative overflow-hidden interactive-card cursor-pointer bg-white border border-deer-border shadow-card flex flex-col justify-between min-h-[168px]" data-wallet="w_bank">
+          <div class="absolute top-0 left-0 w-1.5 h-full rounded-l-3xl" style="background:#D5C6E0;"></div>
+          <div class="flex items-center justify-between pl-2">
+            <div class="flex items-center gap-2.5">
+              <div class="w-11 h-11 rounded-2xl flex items-center justify-center text-xl shadow-xs" style="background:#D5C6E0;">🏦</div>
+              <div>
+                <div class="text-xs font-black text-deer-text" data-i18n="wallet_bank">Bank Account</div>
+                <div class="text-[10px] text-deer-muted font-bold">BANK</div>
+              </div>
             </div>
-            <div class="w-6 h-5 rounded-md bg-amber-300/80 border border-amber-200/90 shadow-2xs"></div>
+            <span class="text-[10px] font-black px-2 py-0.5 rounded-full" style="background:#D5C6E0;color:#5a4a6a;">Savings</span>
           </div>
-          <div>
-            <div class="text-xs text-blue-100 font-semibold">儲蓄銀行帳戶</div>
-            <div class="text-3xl font-black tracking-tight mt-1 text-white" id="bal-w_bank">HK$ 0.0</div>
+          <div class="pl-2 mt-3">
+            <div class="text-[11px] text-deer-muted font-semibold" data-i18n="wallet_bank_desc">Children's savings account</div>
+            <div class="text-2xl sm:text-3xl font-black tracking-tight mt-1 text-deer-text" id="bal-w_bank">HK$ 0.00</div>
           </div>
-          <div class="pt-2 border-t border-white/15 flex items-center justify-between text-xs text-blue-100 font-bold">
+          <div class="pl-2 pt-3 mt-2 border-t border-deer-border/60 flex items-center justify-between text-[11px] font-bold text-deer-muted">
             <span class="font-mono tracking-wider">•••• 8820</span>
-            <span class="text-blue-200">點擊查看 ➔</span>
+            <span style="color:#8a6a9a;">➔</span>
           </div>
         </div>
 
-        <!-- Octopus -->
-        <div class="rounded-3xl p-5 text-white relative overflow-hidden interactive-card cursor-pointer holo-pattern shadow-wallet-oct border border-orange-400/40 flex flex-col justify-between" style="background: linear-gradient(135deg, #f07b1d 0%, #d85700 100%); min-height: 180px;" data-wallet="w_octopus">
-          <div class="absolute -right-3 -bottom-5 text-7xl opacity-20 select-none pointer-events-none">🪪</div>
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2">
-              <div class="w-7 h-7 rounded-xl bg-white/25 flex items-center justify-center font-black text-sm">♾️</div>
-              <span class="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/20 backdrop-blur-xs">卡通八達通</span>
+        <!-- Octopus – Honey Oak -->
+        <div class="rounded-3xl p-5 relative overflow-hidden interactive-card cursor-pointer bg-white border border-deer-border shadow-card flex flex-col justify-between min-h-[168px]" data-wallet="w_octopus">
+          <div class="absolute top-0 left-0 w-1.5 h-full rounded-l-3xl" style="background:#D7B690;"></div>
+          <div class="flex items-center justify-between pl-2">
+            <div class="flex items-center gap-2.5">
+              <div class="w-11 h-11 rounded-2xl flex items-center justify-center text-xl shadow-xs" style="background:#F0E4D4;">♾️</div>
+              <div>
+                <div class="text-xs font-black text-deer-text" data-i18n="wallet_oct">Octopus Card</div>
+                <div class="text-[10px] text-deer-muted font-bold">OCTOPUS</div>
+              </div>
             </div>
-            <span class="text-xs bg-white text-deer-orange font-black px-1.5 py-0.5 rounded-lg shadow-xs">小鹿版</span>
+            <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-deer-soft text-deer-text">Student</span>
           </div>
-          <div>
-            <div class="text-xs text-orange-100 font-semibold">學生乘車小食拍卡</div>
-            <div class="text-3xl font-black tracking-tight mt-1 text-white" id="bal-w_octopus">HK$ 0.0</div>
+          <div class="pl-2 mt-3">
+            <div class="text-[11px] text-deer-muted font-semibold" data-i18n="wallet_oct_desc">Travel & small treats</div>
+            <div class="text-2xl sm:text-3xl font-black tracking-tight mt-1 text-deer-text" id="bal-w_octopus">HK$ 0.00</div>
           </div>
-          <div class="pt-2 border-t border-white/15 flex items-center justify-between text-xs text-orange-100 font-bold">
-            <span>學生拍卡乘車</span>
-            <span class="text-amber-200">點擊查看 ➔</span>
+          <div class="pl-2 pt-3 mt-2 border-t border-deer-border/60 flex items-center justify-between text-[11px] font-bold text-deer-muted">
+            <span data-i18n="tap_view">Tap to view</span>
+            <span style="color:#b89060;">➔</span>
           </div>
         </div>
       </div>
@@ -575,7 +584,7 @@
       </div>
 
       <div class="text-center text-xs text-deer-muted py-2 font-bold">
-        🦌 鹿管家 Junior · 小鹿果園與趣味理財 (v4.5.0 · Parent Gate Fix)
+        🦌 鹿管家 Junior · 小鹿果園與趣味理財 (v4.6.0 · Konpeito)
       </div>
     </section>
   </main>
@@ -907,7 +916,7 @@
             </div>
             <div class="flex gap-1.5">
               <button id="btn-console-change-pin" class="px-2.5 py-1 rounded-lg bg-white border border-deer-border text-xs font-bold text-deer-text hover:bg-deer-soft">更改</button>
-              <button id="btn-console-remove-pin" class="px-2.5 py-1 rounded-lg bg-rose-50 border border-rose-200 text-xs font-bold text-rose-600 hover:bg-rose-100">移除</button>
+              <button id="btn-console-remove-pin" class="hidden px-2.5 py-1 rounded-lg bg-rose-50 border border-rose-200 text-xs font-bold text-rose-600 hover:bg-rose-100">移除</button>
             </div>
           </div>
         </div>
@@ -1393,9 +1402,9 @@
 
   <!-- JavaScript -->
   <script>
-    const STORAGE_KEY = 'deerbutler_junior_v4_5';
-    const BUILD_VERSION = '20261201_v4_5';
-    const APP_VERSION = 'v4.5.0';
+    const STORAGE_KEY = 'deerbutler_junior_v4_6';
+    const BUILD_VERSION = '20261201_v4_6';
+    const APP_VERSION = 'v4.6.0';
 
     const DEFAULT_WALLETS = [
       { id: 'w_cash', name: '現金零用', icon: '💵', type: 'CASH', balance: 120.0 },
@@ -1540,6 +1549,14 @@
     function pushModal(modalId) {
       const m = document.getElementById(modalId);
       if (!m) return;
+      // Hide current top modal so stack returns correctly on pop
+      if (modalStack.length) {
+        const top = document.getElementById(modalStack[modalStack.length - 1]);
+        if (top && top !== m) {
+          top.classList.add('opacity-0');
+          top.classList.add('hidden');
+        }
+      }
       modalStack.push(modalId);
       m.classList.remove('hidden');
       requestAnimationFrame(() => m.classList.remove('opacity-0'));
@@ -1549,9 +1566,19 @@
       if (!modalStack.length) return;
       const modalId = modalStack.pop();
       const m = document.getElementById(modalId);
-      if (!m) return;
-      m.classList.add('opacity-0');
-      setTimeout(() => m.classList.add('hidden'), 200);
+      if (m) {
+        m.classList.add('opacity-0');
+        setTimeout(() => m.classList.add('hidden'), 180);
+      }
+      // Restore previous modal in stack
+      if (modalStack.length) {
+        const prevId = modalStack[modalStack.length - 1];
+        const prev = document.getElementById(prevId);
+        if (prev) {
+          prev.classList.remove('hidden');
+          requestAnimationFrame(() => prev.classList.remove('opacity-0'));
+        }
+      }
     }
 
 
@@ -1621,37 +1648,62 @@
     }
 
     
+    const I18N = {
+      zh: {
+        add: '記一筆', home: '果園', wallets: '錢包', settings: '設定',
+        wallet_cash: '現金零用', wallet_bank: '銀行戶口', wallet_oct: '卡通八達通',
+        wallet_cash_desc: '隨身現金零錢', wallet_bank_desc: '兒童儲蓄帳戶', wallet_oct_desc: '乘車與小食拍卡',
+        tap_view: '點擊查看', hide_bal: '👁️ 隱藏 / 顯示', go_wallets: '前往錢包 →',
+        water: '存錢灌溉', transfer: '錢包 / 果樹互轉',
+        pin_confirm: '確認', pin_back: 'Back', toast_lang: '語言：繁體中文'
+      },
+      en: {
+        add: 'Add', home: 'Grove', wallets: 'Wallets', settings: 'Settings',
+        wallet_cash: 'Cash Pocket', wallet_bank: 'Bank Account', wallet_oct: 'Octopus Card',
+        wallet_cash_desc: 'Coins & notes in hand', wallet_bank_desc: "Children's savings account", wallet_oct_desc: 'Travel & small treats',
+        tap_view: 'Tap to view', hide_bal: '👁️ Hide / Show', go_wallets: 'Go to Wallets →',
+        water: 'Water Savings', transfer: 'Transfer Wallets / Trees',
+        pin_confirm: 'Confirm', pin_back: 'Back', toast_lang: 'Language: English (UK)'
+      }
+    };
+
     function applyLang(lang) {
       app.lang = lang === 'en' ? 'en' : 'zh';
-      document.documentElement.lang = app.lang === 'en' ? 'en' : 'zh-HK';
+      document.documentElement.lang = app.lang === 'en' ? 'en-GB' : 'zh-HK';
+      const L = I18N[app.lang] || I18N.zh;
       document.querySelectorAll('#lang-settings-group .btn-setting-lang').forEach(btn => {
         const active = btn.dataset.lang === app.lang;
         btn.className = active
           ? 'btn-setting-lang py-2 rounded-xl text-xs font-black border-2 border-deer-orange bg-deer-soft text-deer-orange'
           : 'btn-setting-lang py-2 rounded-xl text-xs font-bold border border-deer-border bg-white text-deer-text';
       });
-      // Nav labels
-      const labels = {
-        zh: { add: '記一筆', home: '果園', wallets: '錢包', settings: '設定' },
-        en: { add: 'Add', home: 'Grove', wallets: 'Wallets', settings: 'Settings' }
-      };
-      const L = labels[app.lang] || labels.zh;
-      const map = [
+      [
         ['#btn-add-quick .nav-label', L.add],
         ['.nav-btn[data-tab="home"] .nav-label', L.home],
         ['.nav-btn[data-tab="wallets"] .nav-label', L.wallets],
         ['.nav-btn[data-tab="settings"] .nav-label', L.settings],
-      ];
-      map.forEach(([sel, txt]) => {
-        const el = document.querySelector(sel);
-        if (el) el.textContent = txt;
+      ].forEach(([sel, txt]) => { const el = document.querySelector(sel); if (el) el.textContent = txt; });
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (L[key]) el.textContent = L[key];
       });
-      const pg = document.querySelector('#btn-header-settings span:last-child');
-      if (pg) pg.textContent = app.lang === 'en' ? 'Parent Gate' : 'Parent Gate';
+      const btnToggle = document.getElementById('btn-toggle-balance');
+      if (btnToggle) btnToggle.textContent = L.hide_bal;
+      const btnDash = document.getElementById('btn-dashboard-to-wallets');
+      if (btnDash) btnDash.textContent = L.go_wallets;
+      const btnSaveTree = document.getElementById('btn-save-into-tree');
+      if (btnSaveTree) btnSaveTree.innerHTML = '<span>＋</span> <span>' + L.water + '</span>';
+      const btnTx = document.getElementById('btn-wallets-transfer');
+      if (btnTx) btnTx.innerHTML = '<span>↔️</span> <span>' + L.transfer + '</span>';
+      const btnConfirmPin = document.getElementById('btn-confirm-parent-pin');
+      if (btnConfirmPin) btnConfirmPin.textContent = L.pin_confirm;
+      const btnCancelPin = document.getElementById('btn-cancel-parent-pin');
+      if (btnCancelPin) btnCancelPin.textContent = L.pin_back;
       saveToStorage();
     }
 
-function applyFontSize(size) {
+    function applyFontSize(size) {
+
       app.fontSize = size;
       document.documentElement.setAttribute('data-font-size', size);
       document.querySelectorAll('#font-size-settings-group .btn-setting-font').forEach(btn => {
@@ -2604,7 +2656,7 @@ function applyFontSize(size) {
       document.querySelectorAll('#lang-settings-group .btn-setting-lang').forEach(btn => {
         btn.onclick = () => {
           applyLang(btn.dataset.lang);
-          showToast(app.lang === 'en' ? 'Language: English' : '語言：繁體中文');
+          showToast((I18N[app.lang] || I18N.zh).toast_lang);
         };
       });
       document.getElementById('btn-lang-en-placeholder').onclick = () => {
@@ -2649,14 +2701,14 @@ function applyFontSize(size) {
       if (impParent) impParent.onchange = (e) => doImportBackup(e.target.files[0]);
 
       // Project ZIP (client-side)
-      document.getElementById('btn-download-project-zip').onclick = async () => {
-        showToast('正在打包 DeerButler_Junior_v4.0.zip... 📦');
-        // The real ZIP is provided externally; this is a fallback notice
-        showToast('請直接下載本頁提供的完整 ZIP 離線包！');
+      const zipBtn = document.getElementById('btn-download-project-zip');
+      if (zipBtn) zipBtn.onclick = async () => {
+        showToast('Please use the offline ZIP package provided with this app.');
       };
 
-      // Restore
-      document.getElementById('file-restore-settings').onchange = (e) => {
+      // Restore (legacy element may be absent after moving backup to Parent Gate)
+      const fileRestore = document.getElementById('file-restore-settings');
+      if (fileRestore) fileRestore.onchange = (e) => {
         const file = e.target.files[0];
         if (!file) return;
         verifyParent6Pin(() => {
@@ -2689,7 +2741,7 @@ function applyFontSize(size) {
           showToast('❌ 4 位 PIN 不正確，請再試試！');
         }
       };
-      document.getElementById('btn-parent-reset-kid-pin').onclick = handleParentResetKidPin;
+      const _brkp = document.getElementById('btn-parent-reset-kid-pin'); if (_brkp) _brkp.onclick = handleParentResetKidPin;
       document.getElementById('btn-kid-lock-now').onclick = () => {
         if (!app.kidPinHash) {
           showToast('請先設定 4 位數小主人 PIN 碼才能上鎖！');
@@ -2753,14 +2805,24 @@ function applyFontSize(size) {
       };
       document.getElementById('btn-confirm-parent-pin').onclick = () => {
         const code = document.getElementById('inp-parent-pin').value.trim();
+        if (!code || code.length !== 6) {
+          showToast(app.lang === 'en' ? 'Please enter a 6-digit PIN' : '請輸入 6 位 PIN');
+          return;
+        }
         if (hashPin(code) === app.parentPinHash) {
           const cb = pendingParentCallback;
           popModal();
           pendingParentCallback = null;
-          if (typeof cb === 'function') cb();
+          if (typeof cb === 'function') setTimeout(cb, 200);
         } else {
-          showToast('❌ 6 位數家長 PIN 碼不正確！');
+          showToast(app.lang === 'en' ? 'Incorrect parent PIN' : '❌ 6 位數家長 PIN 碼不正確！');
         }
+      };
+      const inpParentPin = document.getElementById('inp-parent-pin');
+      if (inpParentPin) {
+        inpParentPin.onkeydown = (e) => {
+          if (e.key === 'Enter') document.getElementById('btn-confirm-parent-pin').click();
+        };
       };
       document.getElementById('btn-forgot-parent-pin').onclick = () => {
         if (!confirm('⚠️ 確定忘記了家長 PIN 嗎？此操作將會重設金庫所有資料並重新開始。')) return;
