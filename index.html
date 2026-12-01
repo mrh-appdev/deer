@@ -212,7 +212,7 @@
   </div>
 
   <!-- Toast -->
-  <div id="toast" class="fixed top-4 inset-x-4 z-50 flex justify-center pointer-events-none transition-all duration-300 opacity-0 -translate-y-4">
+  <div id="toast" class="fixed top-4 inset-x-4 z-[70] flex justify-center pointer-events-none transition-all duration-300 opacity-0 -translate-y-4">
     <div id="toast-msg" class="bg-stone-900/95 backdrop-blur-md text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-2xl shadow-xl flex items-center gap-2 border border-white/10 max-w-sm text-center"></div>
   </div>
 
@@ -239,7 +239,7 @@
       <div class="min-w-0">
         <div class="flex items-center gap-1.5 flex-wrap">
           <h1 class="text-base font-black text-deer-orange leading-tight truncate">DeerButler Jr.</h1>
-          <span class="text-[10px] font-extrabold px-1.5 py-0.5 bg-deer-soft text-deer-muted rounded-full border border-deer-border flex-shrink-0">v4.2 ParentGate</span>
+          <span class="text-[10px] font-extrabold px-1.5 py-0.5 bg-deer-soft text-deer-muted rounded-full border border-deer-border flex-shrink-0">v4.3 Grove</span>
         </div>
         <p class="text-[11px] font-bold text-deer-muted truncate">Kind helper for little gentlefolk · <span id="header-user-badge">小主人</span></p>
       </div>
@@ -252,24 +252,31 @@
     </div>
   </header>
 
-  <!-- Global Tips – soft summary card style -->
+  <!-- Global Tips – soft summary card with full app icon character -->
   <div class="max-w-6xl w-full mx-auto px-4 pt-3">
-    <div id="deer-speech-card" class="bg-white/90 border border-deer-border rounded-3xl p-3.5 shadow-card flex items-center gap-3 relative cursor-pointer interactive-card hover:border-deer-orange/50 transition">
-      <div class="w-14 h-14 rounded-2xl bg-deer-soft border border-deer-border flex-shrink-0 flex flex-col items-center justify-center p-1 shadow-xs overflow-hidden">
-        <svg viewBox="0 0 512 512" class="w-9 h-9 deer-bounce">
+    <div id="deer-speech-card" class="bg-white/95 border border-deer-border rounded-3xl p-3.5 shadow-card flex items-center gap-3 relative cursor-pointer interactive-card hover:border-deer-orange/50 transition">
+      <div class="w-14 h-14 rounded-2xl bg-deer-soft border border-deer-border flex-shrink-0 flex flex-col items-center justify-center p-0.5 shadow-xs overflow-hidden">
+        <svg viewBox="0 0 512 512" class="w-full h-full deer-bounce">
+          <rect width="512" height="512" rx="115" fill="#C8795B"/>
           <circle cx="256" cy="265" r="185" fill="#ffffff"/>
+          <path d="M125 125 L175 145 L155 170 M175 145 L185 85" stroke="#7e5233" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M387 125 L337 145 L357 170 M337 145 L327 85" stroke="#7e5233" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
           <circle cx="256" cy="275" r="145" fill="#e99557"/>
           <circle cx="195" cy="272" r="22" fill="#291a10"/>
+          <circle cx="188" cy="264" r="8" fill="#ffffff"/>
           <circle cx="317" cy="272" r="22" fill="#291a10"/>
+          <circle cx="310" cy="264" r="8" fill="#ffffff"/>
           <polygon points="256,302 242,322 270,322" fill="#291a10"/>
           <path d="M238 328 Q256 348 274 328" stroke="#291a10" stroke-width="9" stroke-linecap="round" fill="none"/>
+          <circle cx="420" cy="105" r="42" fill="#f9bc2e"/>
+          <text x="420" y="118" font-size="36" font-family="sans-serif" font-weight="900" fill="#664614" text-anchor="middle">Jr</text>
         </svg>
-        <span class="text-[8px] font-black text-deer-muted mt-0.5">TAP ME</span>
       </div>
       <div class="flex-1 min-w-0 pr-1">
         <div class="flex items-center gap-1.5 mb-0.5">
           <span class="text-xs font-black text-deer-text">Barnaby the Butler Deer</span>
           <span class="text-[9px] px-1.5 py-0.5 rounded-full bg-deer-yellowSoft text-deer-yellow font-bold">✨ Cheerful</span>
+          <span class="text-[8px] px-1.5 py-0.5 rounded-full bg-deer-soft text-deer-muted font-bold border border-deer-border">TAP ME</span>
         </div>
         <div id="deer-dialogue" class="text-xs font-medium text-deer-muted leading-relaxed">
           「4大果樹池幫你分清目標！慢慢存錢，果樹就會開花結果㗎！✨」
@@ -283,10 +290,14 @@
 
     <!-- TAB 1: Home -->
     <section id="pane-home" class="space-y-4">
-      <!-- Wallet Summary -->
+      <!-- Wallet Summary – soft rounded with user avatar corner -->
       <div class="bg-gradient-to-br from-[#C8795B] via-[#D08A6A] to-[#A85F45] text-white p-5 sm:p-6 rounded-3xl shadow-lg shadow-orange-900/15 relative overflow-hidden">
         <div class="absolute -right-3 -bottom-4 text-8xl opacity-15 select-none pointer-events-none">👛</div>
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <!-- User avatar in rounded-corner square (top-right) -->
+        <div id="wealth-avatar-wrap" class="absolute top-3 right-3 w-11 h-11 rounded-2xl border-2 border-white/50 flex items-center justify-center text-xl shadow-md overflow-hidden bg-white/20 backdrop-blur-sm" style="background-color: rgba(253,226,228,0.9);">
+          <span id="wealth-avatar-emoji">👦🏻</span>
+        </div>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pr-12">
           <div>
             <div class="text-xs font-bold text-orange-100 flex items-center gap-1.5">
               <span>✨</span> <span id="lbl-master-wallet">小鹿總身家 (錢包 + 儲蓄果樹)</span>
@@ -302,10 +313,10 @@
             </div>
           </div>
           <div class="flex items-center gap-2 mt-2 sm:mt-0">
-            <button id="btn-toggle-balance" class="text-[11px] font-bold px-3 py-1.5 rounded-xl bg-white/20 backdrop-blur-xs text-white hover:bg-white/30 transition">
+            <button id="btn-toggle-balance" class="text-[11px] font-bold px-3 py-1.5 rounded-full bg-white/20 backdrop-blur-xs text-white hover:bg-white/30 transition">
               👁️ 隱藏/顯示
             </button>
-            <button id="btn-dashboard-to-wallets" class="text-[11px] font-black px-3.5 py-1.5 rounded-xl bg-white text-deer-orange hover:bg-orange-50 transition shadow-xs">
+            <button id="btn-dashboard-to-wallets" class="text-[11px] font-black px-3.5 py-1.5 rounded-full bg-white text-deer-orange hover:bg-orange-50 transition shadow-xs">
               👛 前往錢包 →
             </button>
           </div>
@@ -322,21 +333,21 @@
         </div>
       </div>
 
-      <!-- Fruit Trees Summary -->
-      <div class="bg-white p-5 rounded-3xl border border-emerald-200 shadow-card space-y-3.5">
+      <!-- Fruit Trees Summary – Forest Habit Grove style -->
+      <div class="bg-[#F3F7F1] p-4 sm:p-5 rounded-3xl border border-emerald-100 shadow-card space-y-3.5">
         <div class="flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2 min-w-0">
-            <span class="text-2xl flex-shrink-0">🌳</span>
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-10 h-10 rounded-2xl bg-[#2F5D3A] flex items-center justify-center text-lg flex-shrink-0 shadow-xs">🌱</div>
             <div class="min-w-0">
-              <h3 class="text-sm font-black text-deer-green uppercase tracking-wide">小鹿果園：4大儲蓄果樹池</h3>
-              <p class="text-[11px] text-deer-muted truncate">點擊果樹查看進度、灌溉或調整目標</p>
+              <h3 class="text-sm font-black text-[#2F5D3A]">Forest Habit Grove · 小鹿果園</h3>
+              <p class="text-[11px] text-deer-muted truncate">Water your savings every day to grow mighty trees!</p>
             </div>
           </div>
-          <button id="btn-save-into-tree" class="px-3.5 py-1.5 bg-deer-green hover:bg-emerald-700 text-white text-xs font-black rounded-xl shadow-xs flex items-center gap-1 transition flex-shrink-0">
-            <span>💧</span> <span>存錢灌溉</span>
+          <button id="btn-save-into-tree" class="px-3.5 py-1.5 bg-[#2F5D3A] hover:bg-[#244A2E] text-white text-xs font-black rounded-full shadow-xs flex items-center gap-1 transition flex-shrink-0">
+            <span>＋</span> <span>存錢灌溉</span>
           </button>
         </div>
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="tree-pools-grid"></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="tree-pools-grid"></div>
       </div>
 
       <!-- Need vs Want -->
@@ -573,7 +584,7 @@
       </div>
 
       <div class="text-center text-xs text-deer-muted py-2 font-bold">
-        🦌 鹿管家 Junior · 小鹿果園與趣味理財 (v4.2.0 · Parent Gate)
+        🦌 鹿管家 Junior · 小鹿果園與趣味理財 (v4.3.0 · Grove)
       </div>
     </section>
   </main>
@@ -865,19 +876,17 @@
     </div>
   </div>
 
-  <!-- Parent Gate Modal (requires 6-digit PIN) -->
-  <div id="modal-parent-console" class="hidden fixed inset-0 bg-stone-900/60 backdrop-blur-md z-50 flex items-center justify-center p-3 sm:p-4 opacity-0 transition-opacity">
-    <div class="bg-white rounded-3xl w-full max-w-md max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-deer-border">
-      <div class="px-5 py-4 border-b border-deer-border bg-gradient-to-r from-[#C8795B] to-[#A85F45] text-white flex items-center justify-between">
-        <div class="flex items-center gap-2">
-          <span class="text-2xl">🔒</span>
-          <div>
-            <h3 class="text-sm font-black">Parent Gate</h3>
-            <p class="text-[10px] text-orange-100">家長專區 · 管理金庫與安全設定</p>
-          </div>
+  <!-- Parent Gate Modal – Parent Control Room style -->
+  <div id="modal-parent-console" class="hidden fixed inset-0 bg-stone-900/50 backdrop-blur-md z-50 flex items-center justify-center p-3 sm:p-4 opacity-0 transition-opacity">
+    <div class="bg-[#F7F5F0] rounded-3xl w-full max-w-lg max-h-[92vh] flex flex-col overflow-hidden shadow-2xl border border-deer-border">
+      <div class="px-5 py-4 bg-[#E8F0E6] border-b border-emerald-100 flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <span class="inline-block text-[10px] font-black px-2 py-0.5 rounded-full bg-[#2F5D3A] text-white mb-1">PARENT CONTROL ROOM</span>
+          <h3 class="text-sm font-black text-deer-text">EarthenFolk Configuration & Approvals</h3>
+          <p class="text-[11px] text-deer-muted mt-0.5 leading-relaxed">Grant stars, calibrate wallets, manage records and lock back to kid mode.</p>
         </div>
-        <button id="btn-close-parent-console" class="px-3 py-1.5 rounded-full bg-white/20 text-white text-xs font-black hover:bg-white/30 flex items-center gap-1">
-          🔒 Lock
+        <button id="btn-close-parent-console" class="px-3 py-1.5 rounded-full bg-white border border-deer-border text-deer-text text-xs font-black hover:bg-deer-soft flex items-center gap-1 flex-shrink-0 shadow-xs">
+          🔒 Lock Parent Mode
         </button>
       </div>
       <div class="p-5 overflow-y-auto space-y-4 flex-1 text-xs">
@@ -1314,9 +1323,9 @@
 
   <!-- JavaScript -->
   <script>
-    const STORAGE_KEY = 'deerbutler_junior_v4_2';
-    const BUILD_VERSION = '20261201_v4_2';
-    const APP_VERSION = 'v4.2.0';
+    const STORAGE_KEY = 'deerbutler_junior_v4_3';
+    const BUILD_VERSION = '20261201_v4_3';
+    const APP_VERSION = 'v4.3.0';
 
     const DEFAULT_WALLETS = [
       { id: 'w_cash', name: '現金零用', icon: '💵', type: 'CASH', balance: 120.0 },
@@ -1588,6 +1597,11 @@
       if (uBadge) uBadge.textContent = app.user.name || '小主人';
       const mWall = document.getElementById('lbl-master-wallet');
       if (mWall) mWall.textContent = `${app.user.name || '小主人'}的小鹿總身家`;
+      // Wealth summary avatar
+      const wAv = document.getElementById('wealth-avatar-emoji');
+      const wWrap = document.getElementById('wealth-avatar-wrap');
+      if (wAv) wAv.textContent = app.user.avatar || '👦🏻';
+      if (wWrap) wWrap.style.backgroundColor = app.user.avatarBg || '#fde2e4';
 
       let walletsTotal = 0;
       app.wallets.forEach(w => {
@@ -1634,26 +1648,25 @@
         app.trees.forEach(tr => {
           const stage = getTreeStageInfo(tr.saved, tr.goal, tr.icon || '🍎');
           const card = document.createElement('div');
-          card.className = 'bg-gradient-to-b from-[#fffaf4] to-white p-3 sm:p-3.5 rounded-2xl border border-deer-border shadow-xs interactive-card flex flex-col justify-between space-y-2 cursor-pointer';
+          card.className = 'bg-white p-4 rounded-2xl border border-emerald-100 shadow-xs interactive-card flex flex-col gap-2.5 cursor-pointer';
           card.innerHTML = `
-            <div class="flex items-start justify-between">
-              <span class="text-2xl tree-pulse">${stage.visual}</span>
-              <span class="text-[9px] font-black px-1.5 py-0.5 rounded-full border ${stage.badgeCls}">${stage.badge}</span>
-            </div>
-            <div>
-              <div class="flex items-baseline justify-between gap-1">
-                <h4 class="text-xs font-black text-deer-text truncate">${tr.name}</h4>
-                <span class="text-[10px] font-black text-deer-orange flex-shrink-0">${stage.pct}%</span>
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-10 h-10 rounded-2xl bg-[#E8F2EB] flex items-center justify-center text-xl flex-shrink-0">${tr.icon || '🍎'}</div>
+                <div class="min-w-0">
+                  <h4 class="text-xs font-black text-deer-text truncate">${tr.name}</h4>
+                  <p class="text-[10px] text-deer-muted truncate">Goal: $${tr.goal} · ${tr.goalTitle || '儲蓄目標'}</p>
+                </div>
               </div>
-              <p class="text-[10px] text-deer-muted truncate font-semibold">${tr.goalTitle || '儲蓄目標'}</p>
+              <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-[#FFF6E0] text-[#D8A648] border border-[#F5E6C0] flex-shrink-0">${stage.pct}%</span>
             </div>
             <div class="space-y-1">
-              <div class="w-full h-2 bg-deer-soft rounded-full overflow-hidden border border-deer-border/60">
-                <div class="h-full bg-gradient-to-r from-emerald-400 to-deer-orange rounded-full transition-all" style="width: ${stage.pct}%"></div>
+              <div class="w-full h-2 bg-[#F0F4EE] rounded-full overflow-hidden">
+                <div class="h-full bg-[#2F5D3A] rounded-full transition-all" style="width: ${stage.pct}%"></div>
               </div>
-              <div class="flex justify-between text-[9px] font-bold text-deer-muted">
-                <span>已存 $${Number(tr.saved).toFixed(0)}</span>
-                <span>目標 $${tr.goal}</span>
+              <div class="flex justify-between text-[10px] font-bold text-deer-muted">
+                <span>已存 $${Number(tr.saved).toFixed(0)} / $${tr.goal}</span>
+                <span class="text-[#2F5D3A]">${stage.badge}</span>
               </div>
             </div>
           `;

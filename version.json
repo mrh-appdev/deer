@@ -1,6 +1,6 @@
 {
-  "version": "DeerButler-Junior-4.2.0",
-  "build": "20261201_v4_2",
-  "notes": "v4.2: Flat 2D floating nav (bottom pill on phone, vertical left island on tablet/iPad), Parent Gate with PIN + Lock return, soft rounded summary cards matching reference, content never covered by nav.",
+  "version": "DeerButler-Junior-4.3.0",
+  "build": "20261201_v4_3",
+  "notes": "v4.3: Toast always top layer (z-70), wealth card user avatar, Forest Habit Grove tree cards, full deer app icon on TAP ME, Parent Control Room style Parent Gate, standardized soft rounded UI.",
   "releaseDate": "2026-12-01"
 }
