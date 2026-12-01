@@ -202,7 +202,7 @@
         </svg>
       </div>
       <div>
-        <h2 class="text-base font-black text-deer-text" id="lock-kid-greeting">小鹿金庫上鎖咗！</h2>
+        <h2 class="text-base font-black text-deer-text" id="lock-kid-greeting">Vault locked</h2>
         <p class="text-xs text-deer-muted mt-1">Enter your 4-digit kid PIN</p>
       </div>
       <input type="password" maxlength="4" pattern="[0-9]*" inputmode="numeric" id="inp-kid-unlock-pin"
@@ -501,27 +501,27 @@
 
     <!-- TAB 3: Settings -->
     <section id="pane-settings" class="hidden space-y-4">
-      <!-- 1. Kid Profile -->
+      <!-- 1. Profile & Kid PIN -->
       <div class="bg-white p-4 sm:p-5 rounded-3xl border border-deer-border shadow-card space-y-3">
-        <div class="flex items-center justify-between">
+        <div class="flex items-center justify-between gap-2">
           <h2 class="text-sm font-black text-deer-text flex items-center gap-1.5">
             <span>👤</span> <span data-i18n="settings_profile">1. Profile & 4-digit Kid PIN</span>
           </h2>
-          <button id="btn-edit-user" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-deer-soft text-deer-orange border border-deer-border hover:bg-deer-soft2 transition">
+          <button id="btn-edit-user" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-deer-soft text-deer-orange border border-deer-border hover:bg-deer-soft2 transition shrink-0">
             ✏️ <span data-i18n="edit">Edit</span>
           </button>
         </div>
         <div class="flex items-center gap-3.5 p-3 rounded-2xl bg-deer-soft/40 border border-deer-border/60">
-          <div class="w-14 h-14 rounded-2xl border-2 border-deer-border flex items-center justify-center text-3xl shadow-xs" id="user-avatar-display" style="background-color: #fde2e4;">👦🏻</div>
-          <div>
-            <div class="text-base font-black text-deer-text" id="user-name-display">小主人 Alex</div>
-            <div class="text-xs font-bold text-deer-muted mt-0.5" id="user-sub-display">小學三年級 · 快樂學理財</div>
+          <div class="w-14 h-14 rounded-2xl border-2 border-deer-border flex items-center justify-center text-3xl shadow-xs shrink-0" id="user-avatar-display" style="background-color: #fde2e4;">👦🏻</div>
+          <div class="min-w-0">
+            <div class="text-base font-black text-deer-text truncate" id="user-name-display">Alex</div>
+            <div class="text-xs font-bold text-deer-muted mt-0.5 truncate" id="user-sub-display">Primary 3 · Learning money habits</div>
           </div>
         </div>
         <div class="pt-2 border-t border-deer-border/70 space-y-2">
-          <div class="flex items-center justify-between text-xs">
+          <div class="flex items-center justify-between text-xs gap-2">
             <span class="font-bold text-deer-muted" data-i18n="pin_status">Kid 4-digit PIN status:</span>
-            <span class="font-black text-deer-orange" id="kid-pin-status">Not set</span>
+            <span class="font-black text-deer-orange shrink-0" id="kid-pin-status">Not set</span>
           </div>
           <div class="grid grid-cols-2 gap-2">
             <button id="btn-kid-set-or-change-pin" class="py-2.5 rounded-xl border border-deer-border bg-deer-soft hover:bg-deer-soft2 text-xs font-black text-deer-orange transition">
@@ -531,26 +531,30 @@
               🔐 <span data-i18n="pin_lock">Lock vault now</span>
             </button>
           </div>
+          <p class="text-[10px] text-deer-muted leading-relaxed">When set, opening the app requires the kid PIN. Parents can reset it from Parent Gate.</p>
         </div>
       </div>
 
-      <!-- 2. Font & Language -->
+      <!-- 2. Language & Text size -->
       <div class="bg-white p-4 sm:p-5 rounded-3xl border border-deer-border shadow-card space-y-3.5">
         <h2 class="text-sm font-black text-deer-text flex items-center gap-1.5">
           <span>🌐</span> <span data-i18n="settings_lang_font">2. Language & font size</span>
         </h2>
-        <div class="space-y-2">
-          <label class="block text-xs font-bold text-deer-muted" data-i18n="font_label">Font size</label>
-          <div class="grid grid-cols-3 gap-2" id="font-size-settings-group">
-            <button data-size="small" class="btn-setting-font py-2 rounded-xl text-xs font-bold border border-deer-border bg-white text-deer-text" data-i18n-font="s">S (14px)</button>
-            <button data-size="standard" class="btn-setting-font py-2 rounded-xl text-xs font-black border-2 border-deer-orange bg-deer-soft text-deer-orange shadow-xs" data-i18n-font="m">M (16px)</button>
-            <button data-size="large" class="btn-setting-font py-2 rounded-xl text-sm font-bold border border-deer-border bg-white text-deer-text" data-i18n-font="l">L (18px)</button>
+        <div class="space-y-3">
+          <div>
+            <div class="text-xs font-bold text-deer-muted mb-1.5" data-i18n="font_label">Interface font size</div>
+            <div class="grid grid-cols-3 gap-2" id="font-size-btns">
+              <button data-size="small" class="btn-font-size py-2.5 rounded-xl text-xs font-bold border border-deer-border bg-white text-deer-text">Aa Small</button>
+              <button data-size="standard" class="btn-font-size py-2.5 rounded-xl text-xs font-black border-2 border-deer-orange bg-deer-soft text-deer-orange">Aa Standard</button>
+              <button data-size="large" class="btn-font-size py-2.5 rounded-xl text-xs font-bold border border-deer-border bg-white text-deer-text">Aa Large</button>
+            </div>
+            <p class="text-[10px] text-deer-muted mt-1.5 leading-relaxed">Preview: this help text scales with your choice. Cards and buttons keep a balanced layout.</p>
           </div>
-          <div class="pt-2">
-            <p class="text-[11px] font-bold text-deer-muted mb-1.5" data-i18n="settings_lang">🌐 Language</p>
-            <div class="grid grid-cols-2 gap-2" id="lang-settings-group">
-              <button data-lang="zh" class="btn-setting-lang py-2 rounded-xl text-xs font-black border-2 border-deer-orange bg-deer-soft text-deer-orange">繁體中文</button>
-              <button data-lang="en" class="btn-setting-lang py-2 rounded-xl text-xs font-bold border border-deer-border bg-white text-deer-text">English (UK)</button>
+          <div>
+            <div class="text-xs font-bold text-deer-muted mb-1.5" data-i18n="lang_label">Language</div>
+            <div class="grid grid-cols-2 gap-2">
+              <button data-lang="zh" class="btn-setting-lang py-2.5 rounded-xl text-xs font-black border-2 border-deer-orange bg-deer-soft text-deer-orange">繁體中文</button>
+              <button data-lang="en" class="btn-setting-lang py-2.5 rounded-xl text-xs font-bold border border-deer-border bg-white text-deer-text">English (UK)</button>
             </div>
           </div>
         </div>
@@ -558,39 +562,58 @@
 
       <!-- 3. Parent Gate -->
       <div class="bg-white p-4 sm:p-5 rounded-3xl border border-deer-border shadow-card space-y-3">
-        <div class="flex items-center gap-2">
-          <div class="w-10 h-10 rounded-2xl bg-deer-soft border border-deer-border flex items-center justify-center text-xl">🔒</div>
-          <div>
-            <h2 class="text-sm font-black text-deer-text">3. Parent Gate</h2>
-            <p class="text-xs text-deer-muted mt-0.5" data-i18n="settings_parent_sub">家長專區 · 需 6 位 PIN 進入 · 完成後請 Lock 返回</p>
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-deer-soft border border-deer-border flex items-center justify-center text-xl shrink-0">🔒</div>
+          <div class="min-w-0">
+            <h2 class="text-sm font-black text-deer-text" data-i18n="settings_parent">3. Parent Gate</h2>
+            <p class="text-xs text-deer-muted mt-0.5 leading-relaxed" data-i18n="settings_parent_sub">Parent area · 6-digit PIN required · Lock when finished</p>
           </div>
         </div>
         <button id="btn-open-parent-console" class="w-full py-3 rounded-2xl bg-deer-orange hover:bg-deer-orangeDark text-white text-xs font-black shadow flex items-center justify-center gap-1.5 transition">
-          <span>🔒</span> <span>Enter Parent Gate (需 6 位 PIN)</span>
+          <span>🔒</span> <span id="btn-open-parent-label">Enter Parent Gate</span>
         </button>
+        <p class="text-[10px] text-deer-muted leading-relaxed" data-i18n="settings_backup_note">Backup, restore and reset have moved to Parent Gate (parent PIN required).</p>
       </div>
 
-      <!-- 4. Backup moved to Parent Gate -->
-      <div class="bg-white p-4 sm:p-5 rounded-3xl border border-deer-border shadow-card space-y-2">
-        <h2 class="text-sm font-black text-deer-text flex items-center gap-1.5">
-          <span>💾</span> <span>4. 資料備份與還原</span>
-        </h2>
-        <p class="text-xs text-deer-muted leading-relaxed" data-i18n="settings_backup_note">備份、還原與重設資料已移至 Parent Gate（需家長 6 位 PIN）。</p>
+      <!-- 4. Version & Updates -->
+      <div class="bg-white p-4 sm:p-5 rounded-3xl border border-deer-border shadow-card space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-sm font-black text-deer-text flex items-center gap-1.5">
+            <span>✨</span> <span>Version &amp; Updates</span>
+          </h2>
+          <button id="btn-settings-check-update" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-deer-soft text-deer-orange border border-deer-border hover:bg-deer-soft2 transition shrink-0">
+            ↻ Check for Updates
+          </button>
+        </div>
+        <div class="flex items-center justify-between text-[11px] text-deer-muted">
+          <div>
+            <div class="font-bold text-deer-text">Installed</div>
+            <div class="font-mono" id="settings-version-label">Version: v4.9.0</div>
+          </div>
+          <div class="text-right">
+            <div class="uppercase tracking-wide text-[9px] font-bold">Release date</div>
+            <div class="font-mono">2026-12-01</div>
+          </div>
+        </div>
+        <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-100 text-[11px] text-emerald-800 font-bold flex items-center gap-1.5">
+          <span>✓</span> <span>You are running the latest version. No update needed.</span>
+        </div>
       </div>
 
-<!-- 5. Manual -->
+      <!-- 5. Manual -->
       <div class="bg-white p-4 sm:p-5 rounded-3xl border border-deer-border shadow-card space-y-2.5">
         <h2 class="text-sm font-black text-deer-text flex items-center gap-1.5">
-          <span>📖</span> <span>5. 使用手冊與教學</span>
+          <span>📖</span> <span>User Manual &amp; Guide</span>
         </h2>
+        <p class="text-xs text-deer-muted leading-relaxed">Offline tips for wallets, trees, Need vs Want, and how the two PINs work.</p>
         <button id="btn-open-manual" class="w-full py-2.5 px-3 rounded-xl border border-deer-border text-xs font-bold text-deer-text bg-white hover:bg-deer-soft transition flex items-center justify-between">
-          <span class="flex items-center gap-2"><span>📘</span> <span>小鹿果樹與理財觀念手冊</span></span>
-          <span class="text-deer-muted">閱讀 →</span>
+          <span class="flex items-center gap-2"><span>📘</span> <span data-i18n="settings_manual">Guide to trees and money habits</span></span>
+          <span class="text-deer-muted">Read →</span>
         </button>
       </div>
 
-      <div class="text-center text-xs text-deer-muted py-2 font-bold">
-        🦌 鹿管家 Junior · 小鹿果園與趣味理財 (v4.9.0 · FullEN)
+      <div class="text-center text-xs text-deer-muted py-2 font-bold" id="settings-footer-ver">
+        🦌 DeerButler Junior · Forest Habit Grove (v4.9.0)
       </div>
     </section>
   </main>
@@ -895,66 +918,72 @@
       <div class="px-5 py-4 bg-[#E8F0E6] border-b border-emerald-100 flex items-start justify-between gap-3">
         <div class="min-w-0">
           <span class="inline-block text-[10px] font-black px-2 py-0.5 rounded-full bg-[#8AB661] text-white mb-1">PARENT CONTROL ROOM</span>
-          <h3 class="text-sm font-black text-deer-text">EarthenFolk Configuration & Approvals</h3>
-          <p class="text-[11px] text-deer-muted mt-0.5 leading-relaxed">Grant stars, calibrate wallets, manage records and lock back to kid mode.</p>
+          <h3 class="text-sm font-black text-deer-text" data-i18n-parent="parent_room">Parent Control Room</h3>
+          <p class="text-[11px] text-deer-muted mt-0.5 leading-relaxed" data-i18n-parent="parent_room_sub">Calibrate wallets, manage records, backup and security</p>
         </div>
         <button id="btn-close-parent-console" class="px-3 py-1.5 rounded-full bg-white border border-deer-border text-deer-text text-xs font-black hover:bg-deer-soft flex items-center gap-1 flex-shrink-0 shadow-xs">
-          🔒 Lock Parent Mode
+          🔒 <span data-i18n-parent="lock_parent">Lock Parent Mode</span>
         </button>
       </div>
       <div class="p-5 overflow-y-auto space-y-4 flex-1 text-xs">
-        <div class="p-4 rounded-2xl bg-deer-soft/40 border border-deer-border space-y-2.5">
-          <span class="text-xs font-black text-deer-orange block">👛 三大日常錢包餘額修正</span>
+        <!-- Wallet calibrate -->
+        <div class="p-4 rounded-2xl bg-white border border-deer-border shadow-xs space-y-2.5">
+          <span class="text-xs font-black text-deer-text block" data-i18n-parent="calibrate">Calibrate three wallet balances</span>
           <div class="space-y-2" id="console-wallet-calibrate-list"></div>
         </div>
-        <div class="p-4 rounded-2xl bg-deer-soft/40 border border-deer-border space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-black text-deer-orange">📝 交易紀錄管理 (修改 / 刪除)</span>
-            <button id="btn-console-manage-tx" class="px-2.5 py-1 bg-white border border-deer-border text-deer-orange rounded-lg font-bold hover:bg-deer-soft">
-              開啟審核視窗 →
+        <!-- Records manage -->
+        <div class="p-4 rounded-2xl bg-white border border-deer-border shadow-xs space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-black text-deer-text" data-i18n-parent="tx_manage">Manage transaction records</span>
+            <button id="btn-console-manage-tx" class="px-2.5 py-1 bg-deer-soft border border-deer-border text-deer-orange rounded-lg font-bold hover:bg-deer-soft2 whitespace-nowrap">
+              Open →
             </button>
           </div>
-          <p class="text-[11px] text-deer-muted leading-relaxed">家長可查看所有收支紀錄，直接覆核、修改或刪除。</p>
+          <p class="text-[11px] text-deer-muted leading-relaxed" data-i18n-parent="tx_manage_sub">Parents can review, edit or delete any income, expense or transfer.</p>
         </div>
-        <div class="p-4 rounded-2xl bg-deer-soft/40 border border-deer-border space-y-2">
-          <div class="flex items-center justify-between">
+        <!-- Parent PIN -->
+        <div class="p-4 rounded-2xl bg-white border border-deer-border shadow-xs space-y-2">
+          <div class="flex items-center justify-between gap-2">
             <div>
-              <span class="text-xs font-black text-deer-text block">🔑 家長 6 位 PIN 碼</span>
-              <span class="text-[10px] text-deer-green font-bold" id="console-parent-pin-status">已啟用保護</span>
+              <span class="text-xs font-black text-deer-text block" data-i18n-parent="parent_pin">Parent 6-digit PIN</span>
+              <span class="text-[10px] text-deer-green font-bold" id="console-parent-pin-status">Enabled</span>
             </div>
             <div class="flex gap-1.5">
-              <button id="btn-console-change-pin" class="px-2.5 py-1 rounded-lg bg-white border border-deer-border text-xs font-bold text-deer-text hover:bg-deer-soft">更改</button>
-              <button id="btn-console-remove-pin" class="hidden px-2.5 py-1 rounded-lg bg-rose-50 border border-rose-200 text-xs font-bold text-rose-600 hover:bg-rose-100">移除</button>
+              <button id="btn-console-change-pin" class="px-2.5 py-1 rounded-lg bg-white border border-deer-border text-xs font-bold text-deer-text hover:bg-deer-soft" data-i18n-parent="change_pin">Change</button>
+              <button id="btn-console-remove-pin" class="hidden px-2.5 py-1 rounded-lg bg-rose-50 border border-rose-200 text-xs font-bold text-rose-600 hover:bg-rose-100">Remove</button>
             </div>
           </div>
+          <p class="text-[10px] text-deer-muted leading-relaxed">Protects Parent Gate entry, backup/restore and data reset. Local friction only — not full encryption.</p>
         </div>
+        <!-- Backup -->
         <div class="p-4 rounded-2xl bg-white border border-deer-border shadow-xs space-y-2.5">
-          <span class="text-xs font-black text-deer-text block">💾 Data Backup & Restore</span>
-          <p class="text-[11px] text-deer-muted">下載備份或還原金庫資料（僅家長可用）。</p>
+          <span class="text-xs font-black text-deer-text block" data-i18n-parent="backup">Data Backup &amp; Restore</span>
+          <p class="text-[11px] text-deer-muted" data-i18n-parent="backup_sub">Download a backup or restore vault data (parent only).</p>
           <div class="grid grid-cols-2 gap-2">
-            <button type="button" id="btn-export-json-parent" class="py-2.5 rounded-xl border border-deer-border text-xs font-black text-deer-orange bg-deer-soft hover:bg-deer-soft2 transition">📥 下載備份</button>
-            <label class="py-2.5 rounded-xl border border-deer-border text-xs font-black text-deer-text bg-white hover:bg-deer-soft transition flex items-center justify-center cursor-pointer">
-              📤 還原備份
+            <button type="button" id="btn-export-json-parent" class="py-2.5 rounded-xl border border-deer-border text-xs font-black text-deer-orange bg-deer-soft hover:bg-deer-soft2 transition">📥 <span data-i18n-parent="download_backup">Export Backup</span></button>
+            <label class="py-2.5 rounded-xl border border-deer-border text-xs font-black text-deer-text bg-white hover:bg-deer-soft transition flex items-center justify-center cursor-pointer gap-1">
+              📤 <span data-i18n-parent="restore_backup">Import Backup</span>
               <input type="file" id="btn-import-json-parent" accept="application/json,.json" class="hidden">
             </label>
           </div>
+        </div>
+        <!-- System tools -->
         <div class="p-4 rounded-2xl bg-white border border-deer-border shadow-xs space-y-2.5">
-          <span class="text-xs font-black text-deer-text block">🛠️ 系統工具</span>
+          <span class="text-xs font-black text-deer-text block" data-i18n-parent="sys_tools">System tools</span>
           <button id="btn-console-reset-kid-pin" class="w-full py-2.5 px-3 rounded-xl border border-amber-200 bg-amber-50/70 hover:bg-amber-100 text-xs font-bold text-amber-900 transition flex items-center justify-between">
-            <span>🩺 協助孩子重設 4 位數 PIN</span>
-            <span>執行 →</span>
+            <span data-i18n-parent="reset_kid_pin">Reset kid 4-digit PIN</span>
+            <span>→</span>
           </button>
           <button id="btn-check-update" class="w-full py-2.5 px-3 rounded-xl border border-deer-border bg-white hover:bg-deer-soft text-xs font-bold text-deer-text transition flex items-center justify-between">
             <div>
-              <div class="flex items-center gap-1.5"><span>🔄 檢查系統更新</span></div>
-              <div class="text-[10px] text-deer-muted font-mono mt-0.5">建置版本: 20261201_v4_0</div>
+              <div class="flex items-center gap-1.5"><span data-i18n-parent="check_update">Check for updates</span></div>
+              <div class="text-[10px] text-deer-muted font-mono mt-0.5">Build: 20261201_v4_9</div>
             </div>
-            <span class="text-deer-orange font-mono font-black" id="lbl-version-tag">v4.0.0</span>
+            <span class="text-deer-orange font-mono font-black" id="lbl-version-tag">v4.9.0</span>
           </button>
           <button id="btn-reset-data" class="w-full py-2.5 rounded-xl text-xs font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 transition border border-rose-200">
-            ↺ 清除所有資料重設金庫 (Factory Reset)
+            ↺ <span data-i18n-parent="factory_reset">Clear all data (Factory Reset)</span>
           </button>
-        </div>
         </div>
       </div>
     </div>
@@ -1432,8 +1461,8 @@
   <!-- JavaScript -->
   <script>
     const STORAGE_KEY = 'deerbutler_junior_v4_9';
-    const BUILD_VERSION = '20261201_v4_9';
-    const APP_VERSION = 'v4.9.0';
+    const BUILD_VERSION = '20261201_v4_9_1';
+    const APP_VERSION = 'v4.9.1';
 
     const DEFAULT_WALLETS = [
       { id: 'w_cash', name: 'Cash Pocket', nameZh: '現金零用', icon: '💵', type: 'CASH', balance: 120.0 },
@@ -1685,10 +1714,10 @@
       return `${sign}HK$ ${formatted}`;
     }
 
-    function verifyParent6Pin(callback, title = 'Parent Gate', desc = '請輸入 6 位數家長 PIN 碼') {
+    function verifyParent6Pin(callback, title, desc) {
       // Always require PIN: if none set, force setup first
       if (!app.parentPinHash) {
-        showToast('請先設定 6 位數家長 PIN 才能進入 Parent Gate');
+        showToast(app.lang === 'en' ? 'Please set a 6-digit Parent PIN first' : '請先設定 6 位數家長 PIN 才能進入 Parent Gate');
         openChangeParentPinModal(() => {
           if (app.parentPinHash) verifyParent6Pin(callback, title, desc);
         });
@@ -1749,7 +1778,7 @@
         edit: '修改', delete: '刪除', back: '返回', confirm: '確認',
         parent_room: 'Parent Control Room', parent_room_sub: '校準錢包、管理紀錄、備份與安全設定',
         lock_parent: 'Lock Parent Mode',
-        calibrate: '三大日常錢包餘額修正', tx_manage: '交易紀錄管理 (修改 / 刪除)',
+        calibrate: '三大日常錢包餘額修正', tx_manage: '交易紀錄管理 (修改 / 刪除)', tx_manage_sub: '家長可查看所有收支紀錄，直接覆核、修改或刪除。',
         parent_pin: '家長 6 位 PIN 碼', change_pin: '更改',
         backup: '資料備份與還原', backup_sub: '下載備份或還原金庫資料（僅家長可用）',
         download_backup: '下載備份', restore_backup: '還原備份',
@@ -1795,7 +1824,7 @@
         edit: 'Edit', delete: 'Delete', back: 'Back', confirm: 'Confirm',
         parent_room: 'Parent Control Room', parent_room_sub: 'Calibrate wallets, manage records, backup and security',
         lock_parent: 'Lock Parent Mode',
-        calibrate: 'Calibrate three wallet balances', tx_manage: 'Manage transactions (edit / delete)',
+        calibrate: 'Calibrate three wallet balances', tx_manage: 'Manage transaction records', tx_manage_sub: 'Parents can review, edit or delete any income, expense or transfer.',
         parent_pin: 'Parent 6-digit PIN', change_pin: 'Change',
         backup: 'Data backup & restore', backup_sub: 'Download or restore vault data (parents only)',
         download_backup: 'Download backup', restore_backup: 'Restore backup',
@@ -1875,11 +1904,23 @@
       document.documentElement.lang = app.lang === 'en' ? 'en-GB' : 'zh-HK';
       const L = I18N[app.lang] || I18N.zh;
 
-      document.querySelectorAll('#lang-settings-group .btn-setting-lang').forEach(btn => {
+      document.querySelectorAll('.btn-setting-lang').forEach(btn => {
         const active = btn.dataset.lang === app.lang;
         btn.className = active
-          ? 'btn-setting-lang py-2 rounded-xl text-xs font-black border-2 border-deer-orange bg-deer-soft text-deer-orange'
-          : 'btn-setting-lang py-2 rounded-xl text-xs font-bold border border-deer-border bg-white text-deer-text';
+          ? 'btn-setting-lang py-2.5 rounded-xl text-xs font-black border-2 border-deer-orange bg-deer-soft text-deer-orange'
+          : 'btn-setting-lang py-2.5 rounded-xl text-xs font-bold border border-deer-border bg-white text-deer-text';
+      });
+      // Font size buttons active state
+      document.querySelectorAll('.btn-font-size').forEach(btn => {
+        const active = btn.dataset.size === (app.fontSize || 'standard');
+        btn.className = active
+          ? 'btn-font-size py-2.5 rounded-xl text-xs font-black border-2 border-deer-orange bg-deer-soft text-deer-orange'
+          : 'btn-font-size py-2.5 rounded-xl text-xs font-bold border border-deer-border bg-white text-deer-text';
+      });
+      // Parent console i18n
+      document.querySelectorAll('[data-i18n-parent]').forEach(el => {
+        const key = el.getAttribute('data-i18n-parent');
+        if (L[key]) el.textContent = L[key];
       });
 
       // Nav
@@ -1986,15 +2027,13 @@
     }
 
     function applyFontSize(size) {
-
-      app.fontSize = size;
-      document.documentElement.setAttribute('data-font-size', size);
-      document.querySelectorAll('#font-size-settings-group .btn-setting-font').forEach(btn => {
-        if (btn.dataset.size === size) {
-          btn.className = 'btn-setting-font py-2 rounded-xl text-xs font-black border-2 border-deer-orange bg-deer-soft text-deer-orange shadow-xs';
-        } else {
-          btn.className = 'btn-setting-font py-2 rounded-xl text-xs font-bold border border-deer-border bg-white text-deer-text';
-        }
+      app.fontSize = size || 'standard';
+      document.documentElement.setAttribute('data-font-size', app.fontSize);
+      document.querySelectorAll('.btn-font-size').forEach(btn => {
+        const active = btn.dataset.size === app.fontSize;
+        btn.className = active
+          ? 'btn-font-size py-2.5 rounded-xl text-xs font-black border-2 border-deer-orange bg-deer-soft text-deer-orange'
+          : 'btn-font-size py-2.5 rounded-xl text-xs font-bold border border-deer-border bg-white text-deer-text';
       });
     }
 
@@ -2053,7 +2092,7 @@
       if (lockEl) {
         if (app.kidPinHash && !app.kidUnlockedThisSession) {
           const greet = document.getElementById('lock-kid-greeting');
-          if (greet) greet.textContent = `${app.user.name || '小主人'}的小鹿金庫已上鎖`;
+          if (greet) greet.textContent = app.lang === 'en' ? `${app.user.name || 'Kid'}'s vault is locked` : `${app.user.name || '小主人'}的小鹿金庫已上鎖`;
           lockEl.classList.remove('hidden');
         } else {
           lockEl.classList.add('hidden');
@@ -2392,9 +2431,24 @@
       }
       const pStatus = document.getElementById('console-parent-pin-status');
       if (pStatus) {
-        pStatus.textContent = app.parentPinHash ? '🛡️ 已設定 6 位保護 PIN' : '⚠️ 尚未設定 (強烈建議設定)';
-        pStatus.className = app.parentPinHash ? 'text-[10px] text-deer-green font-bold' : 'text-[10px] text-amber-600 font-bold';
+        if (app.parentPinHash) {
+          pStatus.textContent = app.lang === 'en' ? '🛡️ 6-digit PIN enabled' : '🛡️ 已設定 6 位保護 PIN';
+          pStatus.className = 'text-[10px] text-deer-green font-bold';
+        } else {
+          pStatus.textContent = app.lang === 'en' ? '⚠️ Not set (strongly recommended)' : '⚠️ 尚未設定 (強烈建議設定)';
+          pStatus.className = 'text-[10px] text-amber-600 font-bold';
+        }
       }
+      // Parent Gate entry button label
+      const pgBtn = document.getElementById('btn-open-parent-label');
+      if (pgBtn) pgBtn.textContent = app.lang === 'en' ? 'Enter Parent Gate' : '進入 Parent Gate (需 6 位 PIN)';
+      // Version label in settings
+      const verLbl = document.getElementById('settings-version-label');
+      if (verLbl) verLbl.textContent = 'Version: ' + APP_VERSION;
+      const footVer = document.getElementById('settings-footer-ver');
+      if (footVer) footVer.textContent = app.lang === 'en'
+        ? ('🦌 DeerButler Junior · Forest Habit Grove (' + APP_VERSION + ')')
+        : ('🦌 鹿管家 Junior · 小鹿果園與趣味理財 (' + APP_VERSION + ')');
       const cList = document.getElementById('console-wallet-calibrate-list');
       if (cList) {
         cList.innerHTML = '';
@@ -2591,7 +2645,7 @@
         verifyParent6Pin(() => {
           renderSettings();
           pushModal('modal-parent-console');
-        }, 'Parent Gate', '請輸入 6 位數家長 PIN 碼以進入 Parent Gate');
+        }, null, null);
       };
 
       document.getElementById('header-deer-btn').onclick = () => {
@@ -2956,11 +3010,11 @@
       };
 
       // Font size
-      document.querySelectorAll('#font-size-settings-group .btn-setting-font').forEach(btn => {
+      document.querySelectorAll('.btn-font-size').forEach(btn => {
         btn.onclick = () => {
           applyFontSize(btn.dataset.size);
           saveToStorage();
-          showToast('已切換字體大小！✨');
+          showToast(app.lang === 'en' ? 'Font size updated ✨' : '已切換字體大小！✨');
         };
       });
       document.querySelectorAll('#lang-settings-group .btn-setting-lang').forEach(btn => {
@@ -3042,30 +3096,42 @@
       // Kid Lock
       document.getElementById('btn-kid-unlock').onclick = () => {
         const code = document.getElementById('inp-kid-unlock-pin').value.trim();
+        if (!/^\d{4}$/.test(code)) {
+          showToast(app.lang === 'en' ? 'Please enter a 4-digit PIN' : '請輸入 4 位 PIN');
+          return;
+        }
         if (hashPin(code) === app.kidPinHash) {
           app.kidUnlockedThisSession = true;
           document.getElementById('inp-kid-unlock-pin').value = '';
           saveToStorage();
-          showToast(`歡迎回來，${app.user.name || '小主人'}！✨`);
+          const nm = app.user.name || (app.lang === 'en' ? 'friend' : '小主人');
+          showToast(app.lang === 'en' ? `Welcome back, ${nm}! ✨` : `歡迎回來，${nm}！✨`);
         } else {
-          showToast('❌ 4 位 PIN 不正確，請再試試！');
+          showToast(app.lang === 'en' ? '❌ Incorrect 4-digit PIN' : '❌ 4 位 PIN 不正確，請再試試！');
         }
       };
       const _brkp = document.getElementById('btn-parent-reset-kid-pin'); if (_brkp) _brkp.onclick = handleParentResetKidPin;
       document.getElementById('btn-kid-lock-now').onclick = () => {
         if (!app.kidPinHash) {
-          showToast('請先設定 4 位數小主人 PIN 碼才能上鎖！');
+          showToast(app.lang === 'en' ? 'Set a 4-digit Kid PIN first before locking' : '請先設定 4 位數小主人 PIN 碼才能上鎖！');
           return;
         }
         app.kidUnlockedThisSession = false;
         saveToStorage();
-        showToast('小鹿金庫已上鎖 🔐');
+        showToast(app.lang === 'en' ? 'Vault locked 🔐' : '小鹿金庫已上鎖 🔐');
       };
       document.getElementById('btn-kid-set-or-change-pin').onclick = async () => {
+        const titleEl = document.getElementById('kid-pin-modal-title');
+        const descEl = document.getElementById('kid-pin-modal-desc');
+        const setDesc = () => {
+          if (descEl) descEl.textContent = app.lang === 'en' ? 'Enter exactly 4 digits' : '請輸入 4 位純數字密碼';
+        };
         if (!app.kidPinHash) {
-          document.getElementById('kid-pin-modal-title').textContent = app.lang === 'en' ? 'Set 4-digit Kid PIN' : '設定 4 位數小主人 PIN';
+          if (titleEl) titleEl.textContent = app.lang === 'en' ? 'Set 4-digit Kid PIN' : '設定 4 位數小主人 PIN';
+          setDesc();
           document.getElementById('inp-kid-new-pin').value = '';
           pushModal('modal-kid-pin');
+          setTimeout(() => document.getElementById('inp-kid-new-pin')?.focus(), 150);
           return;
         }
         const curInput = await appConfirm({
@@ -3077,22 +3143,25 @@
           if (curInput !== false) showToast(t('incorrect_pin'));
           return;
         }
-        document.getElementById('kid-pin-modal-title').textContent = app.lang === 'en' ? 'Change 4-digit Kid PIN' : '更改 4 位數小主人 PIN';
+        if (titleEl) titleEl.textContent = app.lang === 'en' ? 'Change 4-digit Kid PIN' : '更改 4 位數小主人 PIN';
+        setDesc();
         document.getElementById('inp-kid-new-pin').value = '';
         pushModal('modal-kid-pin');
+        setTimeout(() => document.getElementById('inp-kid-new-pin')?.focus(), 150);
       };
       document.getElementById('btn-cancel-kid-pin').onclick = popModal;
       document.getElementById('btn-save-kid-pin').onclick = () => {
         const pin = document.getElementById('inp-kid-new-pin').value.trim();
         if (!/^\d{4}$/.test(pin)) {
-          showToast('⚠️ 小主人 PIN 必須為 4 位純數字！');
+          showToast(app.lang === 'en' ? '⚠️ Kid PIN must be exactly 4 digits' : '⚠️ 小主人 PIN 必須為 4 位純數字！');
           return;
         }
         app.kidPinHash = hashPin(pin);
         app.kidUnlockedThisSession = true;
         saveToStorage();
         popModal();
-        showToast('已儲存 4 位數小主人 PIN！🔑');
+        showToast(app.lang === 'en' ? '4-digit Kid PIN saved 🔑' : '已儲存 4 位數小主人 PIN！🔑');
+        renderSettings();
       };
 
       // Adjust
@@ -3168,11 +3237,11 @@
         verifyParent6Pin(() => {
           renderSettings();
           pushModal('modal-parent-console');
-        }, 'Parent Gate', '請輸入 6 位數家長 PIN 碼以進入 Parent Gate');
+        }, null, null);
       };
       document.getElementById('btn-close-parent-console').onclick = () => {
         popModal();
-        showToast('🔒 Parent Gate locked · 已返回孩子環境');
+        showToast(app.lang === 'en' ? '🔒 Parent Gate locked · back to kid mode' : '🔒 Parent Gate locked · 已返回孩子環境');
       };
 
       document.getElementById('btn-console-change-pin').onclick = () => openChangeParentPinModal();
@@ -3190,7 +3259,8 @@
         app.parentPinHash = hashPin(p1);
         saveToStorage();
         popModal();
-        showToast('已更新 6 位數家長 PIN！🛡️');
+        showToast(app.lang === 'en' ? 'Parent 6-digit PIN updated 🛡️' : '已更新 6 位數家長 PIN！🛡️');
+        renderSettings();
         const cb = pendingAfterParentPinSetup; pendingAfterParentPinSetup = null;
         if (typeof cb === 'function') cb();
       };
@@ -3226,9 +3296,14 @@
         location.reload();
       };
 
-      document.getElementById('btn-check-update').onclick = async () => {
-        showToast(`目前為 DeerButler-Junior-${APP_VERSION} (${BUILD_VERSION}) 穩定版！✨`);
+      const doCheckUpdate = () => {
+        showToast(app.lang === 'en'
+          ? `You are on DeerButler Junior ${APP_VERSION} (${BUILD_VERSION}) — latest! ✨`
+          : `目前為 DeerButler-Junior-${APP_VERSION} (${BUILD_VERSION}) 穩定版！✨`);
       };
+      document.getElementById('btn-check-update').onclick = doCheckUpdate;
+      const btnSettingsUpdate = document.getElementById('btn-settings-check-update');
+      if (btnSettingsUpdate) btnSettingsUpdate.onclick = doCheckUpdate;
 
       document.getElementById('btn-reset-data').onclick = () => openResetDataModal();
 

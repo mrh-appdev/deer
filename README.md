@@ -1,30 +1,27 @@
-# 鹿管家 Junior · DeerButler Junior v4.1.0 (Earthen Folk)
+# 鹿管家 Junior · DeerButler Junior v4.9.1 (Earthen Folk)
 
 專為 8–12 歲香港孩子設計的趣味儲蓄與理財學習 PWA。
 
-## v4.1 Earthen Folk 更新重點
+## v4.9.1 更新重點
 
-1. **Standardized Labels**
-   - 所有返回 / 取消操作統一標示為 **Back**
-   - 所有編輯操作統一標示為 **Edit**
-   - 所有刪除操作統一標示為 **Delete**
+1. **Settings & Parent Gate layout**
+   - Settings 頁改為清晰卡片式結構（Profile / Language & font / Parent Gate / Version / Manual）
+   - Parent Control Room 修正 HTML 巢狀錯誤，改為整齊白色卡片區塊
+   - 參考清潔卡片佈局（不套用參考 app 的顏色）
 
-2. **Floating Japanese-style Pill Navigation**
-   - 底部導航改為浮動圓角島嶼（pill island）
-   - 觸覺回饋（active / press states）
-   - 半透明毛玻璃 + 溫暖陰影
+2. **PIN 功能修復與強化**
+   - 孩子 4 位 PIN 設定 / 更改 / 上鎖 / 解鎖 完整雙語提示
+   - 家長 6 位 PIN 設定與驗證流程穩定
+   - Parent Gate 進入時正確要求 / 引導設定 PIN
+   - PIN 狀態顯示依語言切換
 
-3. **Menu Bar Spacing**
-   - 所有頁面主內容區使用充足底部留白（`safe-bottom` ≈ pb-30 + safe-area）
-   - 確保浮動導航不會遮擋卡片、按鈕或帳目列表（手機 / 平板 / iPad）
+3. **English coverage**
+   - Settings 與 Parent Gate 主要硬編碼中文改為 i18n 或雙語
+   - 字體大小按鈕、版本檢查、鎖定畫面問候語等已本地化
 
-4. **Playful Earthen Folk 調色**
-   - 主色：Warm terracotta clay `#C8795B`
-   - 輔色：Honey mustard `#D8A648`
-   - 背景：Warm cream `#FBF7F0`
-   - 邊框 / 木材感：Medium teak
-   - 字體：Zen Maru Gothic + Inter（溫和可讀）
-   - 字級系統：小 13px / 標準 14px / 大 16px
+4. **其他**
+   - 字體大小按鈕事件與 active 狀態重新接線
+   - 版本號統一為 v4.9.1
 
 ## 核心功能（維持）
 
