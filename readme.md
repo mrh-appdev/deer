@@ -83,42 +83,6 @@ Secured behind an instant-response **6-digit Parent PIN** (default: `888888`):
 
 ---
 
-## 🛠️ Technology Stack & Dependencies
-
-* **Format**: Pure Single-File HTML5 Web Application (`index.html`).
-* **CSS Framework**: Tailwind CSS (loaded via official CDN script).
-* **Icon Library**: Phosphor Icons Web (`@phosphor-icons/web`).
-* **Animations**: Canvas Confetti (`canvas-confetti@1.9.2`).
-* **Graphics**: 100% Inline vector SVG (zero external raster image assets).
-* **Storage**: Browser `localStorage` with resilient schema fallback initialization.
-* **Cryptography**: Native Web Cryptography API (`window.crypto.subtle`).
-
----
-
-## 📦 Installation & Deployment
-
-Because Little Deer Pocket is engineered as a self-contained single file, running or hosting it is completely frictionless:
-
-### Local Preview
-1. Clone or download `index.html`.
-2. Open `index.html` directly in any modern browser (Safari, Chrome, Firefox, Edge).
-3. Alternatively, serve it with any local static web server:
-   ```bash
-   # Using Python 3
-   python3 -m http.server 8080
-
-   # Or using Node.js / npx
-   npx serve .
-   ```
-4. Access `http://localhost:8080`.
-
-### Online Hosting (Production)
-Upload `index.html` to any static web hosting platform:
-* **GitHub Pages**
-* **Cloudflare Pages**
-* **Vercel / Netlify**
-* **AWS S3 + CloudFront / Firebase Hosting**
-
 ### Adding to Home Screen (PWA Installation)
 * **iOS / iPadOS (Safari)**: Tap the Share button $\rightarrow$ Select **"Add to Home Screen"** (加入主畫面).
 * **Android (Chrome)**: Tap the three dots menu $\rightarrow$ Select **"Install App"** (安裝應用程式).
