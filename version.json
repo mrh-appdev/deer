@@ -1,6 +1,6 @@
 {
-  "version": "DeerButler-Junior-4.1.0",
-  "build": "20261201_v4_1",
-  "notes": "v4.1 Earthen Folk update: standardized Back/Edit/Delete labels, floating Japanese-style pill navigation island, generous bottom padding (pb-safe), Playful Earthen Folk palette (terracotta clay #C8795B + honey mustard #D8A648), Zen Maru Gothic + Inter typography, readable 13/14/16px font scale.",
+  "version": "DeerButler-Junior-4.2.0",
+  "build": "20261201_v4_2",
+  "notes": "v4.2: Flat 2D floating nav (bottom pill on phone, vertical left island on tablet/iPad), Parent Gate with PIN + Lock return, soft rounded summary cards matching reference, content never covered by nav.",
   "releaseDate": "2026-12-01"
 }

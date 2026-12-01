@@ -81,45 +81,75 @@
     html[data-font-size="standard"] { font-size: 14px; }
     html[data-font-size="large"] { font-size: 16px; }
 
-    /* Generous bottom padding so floating pill never overlaps content */
+    /* Mobile: generous bottom padding so floating pill never overlaps content */
     .safe-bottom {
       padding-bottom: calc(7.5rem + env(safe-area-inset-bottom, 24px));
     }
 
-    /* Floating Japanese-style pill island navigation */
+    /* Floating nav island – shared */
     .nav-island {
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border: 1.5px solid #E8D5C4;
-      box-shadow: 0 8px 28px rgba(139, 94, 60, 0.16), 0 2px 8px rgba(61, 43, 31, 0.06);
+      box-shadow: 0 8px 28px rgba(139, 94, 60, 0.14), 0 2px 8px rgba(61, 43, 31, 0.05);
     }
     .nav-btn {
-      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: all 0.2s cubic-bezier(0.34, 1.4, 0.64, 1);
     }
     .nav-btn.active {
       background-color: #C8795B;
       color: #ffffff;
-      box-shadow: 0 4px 12px rgba(200, 121, 91, 0.35);
-      transform: translateY(-1px);
     }
-    .nav-btn:active {
-      transform: scale(0.94);
-    }
+    .nav-btn:active { transform: scale(0.93); }
     .nav-center-btn {
-      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
-      box-shadow: 0 6px 20px rgba(200, 121, 91, 0.35);
+      transition: all 0.2s cubic-bezier(0.34, 1.4, 0.64, 1);
+      background: #C8795B;
     }
-    .nav-center-btn:active {
-      transform: scale(0.92);
+    .nav-center-btn:active { transform: scale(0.92); }
+
+    /* Tablet / iPad (≥768px): vertical left-side floating island */
+    @media (min-width: 768px) {
+      .safe-bottom {
+        padding-bottom: 1.5rem;
+        padding-left: calc(5.5rem + env(safe-area-inset-left, 0px));
+      }
+      .nav-wrap {
+        top: 50% !important;
+        bottom: auto !important;
+        left: 0 !important;
+        right: auto !important;
+        transform: translateY(-50%);
+        padding: 0 0 0 max(0.75rem, env(safe-area-inset-left, 12px)) !important;
+        width: auto !important;
+        justify-content: flex-start !important;
+      }
+      .nav-island {
+        flex-direction: column !important;
+        width: 4.25rem;
+        max-width: 4.25rem;
+        padding: 0.55rem 0.35rem !important;
+        border-radius: 1.75rem !important;
+        gap: 0.3rem;
+      }
+      .nav-island .nav-btn {
+        flex: none !important;
+        width: 100%;
+        padding: 0.5rem 0.2rem !important;
+        border-radius: 1.1rem !important;
+      }
+      .nav-island .nav-center-btn {
+        width: 2.7rem !important;
+        height: 2.7rem !important;
+        margin: 0.1rem 0 !important;
+      }
+      .nav-label { font-size: 0.6rem !important; }
     }
 
     .interactive-card {
-      transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: all 0.18s cubic-bezier(0.34, 1.4, 0.64, 1);
     }
-    .interactive-card:active {
-      transform: scale(0.975);
-    }
+    .interactive-card:active { transform: scale(0.975); }
     input::-webkit-outer-spin-button,
     input::-webkit-inner-spin-button {
       -webkit-appearance: none;
@@ -129,22 +159,15 @@
       0%, 100% { transform: translateY(0); }
       50% { transform: translateY(-4px); }
     }
-    .deer-bounce {
-      animation: gentle-bounce 2.6s ease-in-out infinite;
-    }
+    .deer-bounce { animation: gentle-bounce 2.6s ease-in-out infinite; }
     @keyframes tree-grow {
       0%, 100% { transform: scale(1); }
       50% { transform: scale(1.05); }
     }
-    .tree-pulse {
-      animation: tree-grow 2.2s ease-in-out infinite;
-    }
+    .tree-pulse { animation: tree-grow 2.2s ease-in-out infinite; }
     .holo-pattern {
       background-image: radial-gradient(circle at 100% 0%, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 60%),
                         linear-gradient(135deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0) 100%);
-    }
-    @media (max-width: 400px) {
-      .nav-btn span:last-child { font-size: 0.68rem; }
     }
   </style>
 </head>
@@ -193,7 +216,7 @@
     <div id="toast-msg" class="bg-stone-900/95 backdrop-blur-md text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-2xl shadow-xl flex items-center gap-2 border border-white/10 max-w-sm text-center"></div>
   </div>
 
-  <!-- Header -->
+  <!-- Header – soft rounded style inspired by reference -->
   <header class="bg-white/95 backdrop-blur-md border-b border-deer-border sticky top-0 z-20 px-4 py-3 flex items-center justify-between shadow-xs">
     <div class="flex items-center gap-2.5 min-w-0">
       <div class="w-10 h-10 rounded-2xl bg-deer-orange border border-deer-border flex items-center justify-center shadow-xs overflow-hidden cursor-pointer p-0.5 flex-shrink-0" id="header-deer-btn">
@@ -214,24 +237,26 @@
         </svg>
       </div>
       <div class="min-w-0">
-        <div class="flex items-center gap-1.5">
-          <h1 class="text-base font-black text-deer-orange leading-tight truncate">鹿管家 Junior</h1>
-          <span class="text-[10px] font-extrabold px-1.5 py-0.5 bg-deer-soft text-deer-orange rounded-full border border-deer-border flex-shrink-0" id="header-user-badge">小主人</span>
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <h1 class="text-base font-black text-deer-orange leading-tight truncate">DeerButler Jr.</h1>
+          <span class="text-[10px] font-extrabold px-1.5 py-0.5 bg-deer-soft text-deer-muted rounded-full border border-deer-border flex-shrink-0">v4.2 ParentGate</span>
         </div>
-        <p class="text-[11px] font-bold text-deer-muted truncate">4大儲蓄果樹 · 趣味理財起步走</p>
+        <p class="text-[11px] font-bold text-deer-muted truncate">Kind helper for little gentlefolk · <span id="header-user-badge">小主人</span></p>
       </div>
     </div>
-    <button id="btn-header-settings" class="text-xs font-black px-3 py-1.5 rounded-xl bg-deer-soft text-deer-orange border border-deer-border hover:bg-deer-soft2 transition flex items-center gap-1.5 shadow-2xs flex-shrink-0">
-      <span>⚙️</span>
-      <span class="hidden sm:inline">家長與設定</span>
-    </button>
+    <div class="flex items-center gap-2 flex-shrink-0">
+      <button id="btn-header-settings" class="text-xs font-black px-3 py-1.5 rounded-full bg-white text-deer-text border border-deer-border hover:bg-deer-soft transition flex items-center gap-1.5 shadow-xs">
+        <span>🔒</span>
+        <span class="hidden sm:inline">Parent Gate</span>
+      </button>
+    </div>
   </header>
 
-  <!-- Global Tips -->
+  <!-- Global Tips – soft summary card style -->
   <div class="max-w-6xl w-full mx-auto px-4 pt-3">
-    <div id="deer-speech-card" class="bg-gradient-to-r from-deer-soft to-orange-50 border-2 border-deer-border rounded-2xl p-3 shadow-card flex items-center gap-3 relative cursor-pointer interactive-card hover:border-deer-orange/60 transition">
-      <div class="w-11 h-11 rounded-2xl bg-deer-orange border border-deer-border flex-shrink-0 flex items-center justify-center p-0.5 shadow-xs overflow-hidden">
-        <svg viewBox="0 0 512 512" class="w-full h-full deer-bounce">
+    <div id="deer-speech-card" class="bg-white/90 border border-deer-border rounded-3xl p-3.5 shadow-card flex items-center gap-3 relative cursor-pointer interactive-card hover:border-deer-orange/50 transition">
+      <div class="w-14 h-14 rounded-2xl bg-deer-soft border border-deer-border flex-shrink-0 flex flex-col items-center justify-center p-1 shadow-xs overflow-hidden">
+        <svg viewBox="0 0 512 512" class="w-9 h-9 deer-bounce">
           <circle cx="256" cy="265" r="185" fill="#ffffff"/>
           <circle cx="256" cy="275" r="145" fill="#e99557"/>
           <circle cx="195" cy="272" r="22" fill="#291a10"/>
@@ -239,17 +264,17 @@
           <polygon points="256,302 242,322 270,322" fill="#291a10"/>
           <path d="M238 328 Q256 348 274 328" stroke="#291a10" stroke-width="9" stroke-linecap="round" fill="none"/>
         </svg>
+        <span class="text-[8px] font-black text-deer-muted mt-0.5">TAP ME</span>
       </div>
-      <div class="flex-1 min-w-0 pr-2">
-        <div class="flex items-center gap-1">
-          <span class="text-[10px] font-black text-deer-orange uppercase tracking-wide">小鹿管家悄悄話：</span>
-          <span class="text-[9px] bg-white px-1.5 py-0.5 rounded-full font-bold text-deer-muted border border-deer-border">點我換一句 🐾</span>
+      <div class="flex-1 min-w-0 pr-1">
+        <div class="flex items-center gap-1.5 mb-0.5">
+          <span class="text-xs font-black text-deer-text">Barnaby the Butler Deer</span>
+          <span class="text-[9px] px-1.5 py-0.5 rounded-full bg-deer-yellowSoft text-deer-yellow font-bold">✨ Cheerful</span>
         </div>
-        <div id="deer-dialogue" class="text-xs font-black text-deer-text mt-0.5 truncate">
+        <div id="deer-dialogue" class="text-xs font-medium text-deer-muted leading-relaxed">
           「4大果樹池幫你分清目標！慢慢存錢，果樹就會開花結果㗎！✨」
         </div>
       </div>
-      <span class="text-xs text-deer-muted opacity-60">💬</span>
     </div>
   </div>
 
@@ -494,17 +519,17 @@
         </div>
       </div>
 
-      <!-- 3. Parent Console -->
-      <div class="bg-white p-4 sm:p-5 rounded-3xl border border-amber-200 shadow-card space-y-3">
+      <!-- 3. Parent Gate -->
+      <div class="bg-white p-4 sm:p-5 rounded-3xl border border-deer-border shadow-card space-y-3">
         <div class="flex items-center gap-2">
-          <div class="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-xl text-amber-700">🛡️</div>
+          <div class="w-10 h-10 rounded-2xl bg-deer-soft border border-deer-border flex items-center justify-center text-xl">🔒</div>
           <div>
-            <h2 class="text-sm font-black text-amber-900">3. 家長助手控制台</h2>
-            <p class="text-xs text-amber-700/80 mt-0.5">餘額校準、重設密碼、資料管理</p>
+            <h2 class="text-sm font-black text-deer-text">3. Parent Gate</h2>
+            <p class="text-xs text-deer-muted mt-0.5">家長專區 · 需 6 位 PIN 進入 · 完成後請 Lock 返回</p>
           </div>
         </div>
-        <button id="btn-open-parent-console" class="w-full py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-black shadow flex items-center justify-center gap-1.5 transition">
-          <span>🔒</span> <span>進入家長助手控制台 (需 6 位 PIN)</span>
+        <button id="btn-open-parent-console" class="w-full py-3 rounded-2xl bg-deer-orange hover:bg-deer-orangeDark text-white text-xs font-black shadow flex items-center justify-center gap-1.5 transition">
+          <span>🔒</span> <span>Enter Parent Gate (需 6 位 PIN)</span>
         </button>
       </div>
 
@@ -548,24 +573,24 @@
       </div>
 
       <div class="text-center text-xs text-deer-muted py-2 font-bold">
-        🦌 鹿管家 Junior · 小鹿果園與趣味理財 (v4.1.0 · Earthen Folk)
+        🦌 鹿管家 Junior · 小鹿果園與趣味理財 (v4.2.0 · Parent Gate)
       </div>
     </section>
   </main>
 
-  <!-- Floating Japanese-style Pill Island Navigation -->
-  <nav class="fixed bottom-0 inset-x-0 z-30 flex justify-center pointer-events-none" style="padding-bottom: max(1rem, env(safe-area-inset-bottom, 16px));">
+  <!-- Floating Nav Island – bottom pill on phone, left vertical on tablet/iPad -->
+  <nav class="nav-wrap fixed bottom-0 inset-x-0 z-30 flex justify-center pointer-events-none" style="padding-bottom: max(1rem, env(safe-area-inset-bottom, 16px));">
     <div class="nav-island pointer-events-auto flex items-center gap-1 px-2 py-1.5 rounded-full mx-4 max-w-sm w-full">
-      <button data-tab="home" class="nav-btn active flex-1 py-2 px-3 rounded-full flex flex-col items-center gap-0.5 text-[11px] font-bold text-deer-muted">
-        <span class="text-lg leading-none">🌳</span>
-        <span>果園</span>
+      <button data-tab="home" class="nav-btn active flex-1 py-2 px-2 rounded-full flex flex-col items-center gap-0.5 text-[11px] font-bold text-deer-muted">
+        <span class="text-lg leading-none" aria-hidden="true">🌳</span>
+        <span class="nav-label">果園</span>
       </button>
-      <button id="btn-add-quick" class="nav-center-btn w-12 h-12 rounded-full bg-deer-orange text-white flex items-center justify-center text-xl border-2 border-white/80 flex-shrink-0 mx-1" aria-label="記一筆">
-        ✏️
+      <button id="btn-add-quick" class="nav-center-btn w-11 h-11 rounded-full text-white flex items-center justify-center text-lg flex-shrink-0 mx-0.5" aria-label="記一筆">
+        <span class="leading-none">＋</span>
       </button>
-      <button data-tab="wallets" class="nav-btn flex-1 py-2 px-3 rounded-full flex flex-col items-center gap-0.5 text-[11px] font-bold text-deer-muted">
-        <span class="text-lg leading-none">👛</span>
-        <span>錢包</span>
+      <button data-tab="wallets" class="nav-btn flex-1 py-2 px-2 rounded-full flex flex-col items-center gap-0.5 text-[11px] font-bold text-deer-muted">
+        <span class="text-lg leading-none" aria-hidden="true">👛</span>
+        <span class="nav-label">錢包</span>
       </button>
     </div>
   </nav>
@@ -840,18 +865,20 @@
     </div>
   </div>
 
-  <!-- Parent Console Modal -->
+  <!-- Parent Gate Modal (requires 6-digit PIN) -->
   <div id="modal-parent-console" class="hidden fixed inset-0 bg-stone-900/60 backdrop-blur-md z-50 flex items-center justify-center p-3 sm:p-4 opacity-0 transition-opacity">
     <div class="bg-white rounded-3xl w-full max-w-md max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-deer-border">
-      <div class="px-5 py-4 border-b border-deer-border bg-amber-500 text-white flex items-center justify-between">
+      <div class="px-5 py-4 border-b border-deer-border bg-gradient-to-r from-[#C8795B] to-[#A85F45] text-white flex items-center justify-between">
         <div class="flex items-center gap-2">
-          <span class="text-2xl">🛡️</span>
+          <span class="text-2xl">🔒</span>
           <div>
-            <h3 class="text-sm font-black">家長助手控制台</h3>
-            <p class="text-[10px] text-amber-100">管理金庫餘額、系統工具與家長安全碼</p>
+            <h3 class="text-sm font-black">Parent Gate</h3>
+            <p class="text-[10px] text-orange-100">家長專區 · 管理金庫與安全設定</p>
           </div>
         </div>
-        <button id="btn-close-parent-console" class="w-8 h-8 rounded-full bg-white/20 text-white flex items-center justify-center text-lg font-bold hover:bg-white/30">&times;</button>
+        <button id="btn-close-parent-console" class="px-3 py-1.5 rounded-full bg-white/20 text-white text-xs font-black hover:bg-white/30 flex items-center gap-1">
+          🔒 Lock
+        </button>
       </div>
       <div class="p-5 overflow-y-auto space-y-4 flex-1 text-xs">
         <div class="p-4 rounded-2xl bg-deer-soft/40 border border-deer-border space-y-2.5">
@@ -1287,9 +1314,9 @@
 
   <!-- JavaScript -->
   <script>
-    const STORAGE_KEY = 'deerbutler_junior_v4_1';
-    const BUILD_VERSION = '20261201_v4_1';
-    const APP_VERSION = 'v4.1.0';
+    const STORAGE_KEY = 'deerbutler_junior_v4_2';
+    const BUILD_VERSION = '20261201_v4_2';
+    const APP_VERSION = 'v4.2.0';
 
     const DEFAULT_WALLETS = [
       { id: 'w_cash', name: '現金零用', icon: '💵', type: 'CASH', balance: 120.0 },
@@ -2054,12 +2081,11 @@
       });
 
       document.getElementById('btn-header-settings').onclick = () => {
-        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-        document.getElementById('pane-home').classList.add('hidden');
-        document.getElementById('pane-wallets').classList.add('hidden');
-        document.getElementById('pane-settings').classList.remove('hidden');
-        renderSettings();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        // Parent Gate entry – requires 6-digit PIN
+        verifyParent6Pin(() => {
+          renderSettings();
+          pushModal('modal-parent-console');
+        }, 'Parent Gate', '請輸入 6 位數家長 PIN 碼以進入 Parent Gate');
       };
 
       document.getElementById('header-deer-btn').onclick = () => {
@@ -2586,9 +2612,12 @@
         verifyParent6Pin(() => {
           renderSettings();
           pushModal('modal-parent-console');
-        }, '開啟家長助手控制台', '進入家長助手需驗證 6 位數家長 PIN 碼');
+        }, 'Parent Gate', '請輸入 6 位數家長 PIN 碼以進入 Parent Gate');
       };
-      document.getElementById('btn-close-parent-console').onclick = popModal;
+      document.getElementById('btn-close-parent-console').onclick = () => {
+        popModal();
+        showToast('🔒 Parent Gate locked · 已返回孩子環境');
+      };
 
       document.getElementById('btn-console-change-pin').onclick = () => {
         const p1 = prompt('請輸入新的 6 位數純數字家長 PIN：');
