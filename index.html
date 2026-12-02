@@ -107,6 +107,37 @@
     <!-- VIEW 1: WALLETS & TIMELINE -->
     <div id="view-wallets" class="space-y-6">
 
+      <!-- One-time Install App banner (dashboard top) -->
+      <div id="install-banner" class="hidden rounded-3xl bg-gradient-to-r from-deepLilac/15 via-cream to-honey/20 border-2 border-honey/50 p-4 shadow-card">
+        <div class="flex items-start gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-darkHeader text-white flex items-center justify-center text-xl flex-shrink-0 shadow-sm">
+            <i class="ph-bold ph-download-simple"></i>
+          </div>
+          <div class="flex-1 min-w-0 space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <p class="app-small font-black text-darkHeader" data-i18n="install-banner-title">安裝小鹿錢包到主畫面</p>
+                <p class="app-tiny text-darkHeader/70 mt-0.5" data-i18n="install-banner-desc">像真正的 App 一樣開啟，離線也能用，更快更方便！</p>
+              </div>
+              <button type="button" onclick="app.dismissInstallBanner(false)" class="w-8 h-8 rounded-full bg-white/80 border border-honey/40 flex items-center justify-center text-darkHeader/60 hover:bg-white flex-shrink-0" aria-label="Close">
+                <i class="ph-bold ph-x text-sm"></i>
+              </button>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <button type="button" id="install-banner-btn" onclick="app.promptInstallApp()" class="px-4 py-2 rounded-xl bg-darkHeader text-white font-bold app-tiny shadow active:scale-95 transition flex items-center gap-1.5">
+                <i class="ph-bold ph-device-mobile"></i>
+                <span data-i18n="btn-install-app">安裝 App</span>
+              </button>
+              <label class="flex items-center gap-1.5 cursor-pointer select-none px-2 py-1.5 rounded-xl hover:bg-white/60 transition">
+                <input type="checkbox" id="install-banner-dont-show" class="w-4 h-4 rounded text-forestGreen focus:ring-forestGreen">
+                <span class="app-tiny text-darkHeader/60 font-semibold" data-i18n="chk-install-dont-show">下次不再顯示</span>
+              </label>
+            </div>
+            <p id="install-banner-ios-hint" class="hidden app-tiny text-darkHeader/50 font-semibold" data-i18n="install-ios-hint">iPhone：用 Safari 開啟 → 點分享 →「加入主畫面」</p>
+          </div>
+        </div>
+      </div>
+
       <!-- Total Wealth Card -->
       <div class="rounded-3xl bg-gradient-to-br from-lilac via-cream to-matcha p-6 border-2 border-white shadow-candy flex flex-col justify-between gap-4">
         <div class="flex items-start justify-between gap-3">
@@ -414,6 +445,26 @@
     <!-- VIEW 3: SETTINGS -->
     <div id="view-settings" class="hidden space-y-6">
 
+      <!-- Install App (top of Settings) -->
+      <div id="settings-install-card" class="rounded-3xl bg-gradient-to-r from-forestGreen/10 via-cream to-honey/15 border-2 border-forestGreen/30 p-4 shadow-card">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-12 h-12 rounded-2xl bg-forestGreen text-white flex items-center justify-center text-xl flex-shrink-0 shadow-sm">
+              <i class="ph-bold ph-download-simple"></i>
+            </div>
+            <div class="min-w-0">
+              <p class="app-small font-black text-darkHeader" data-i18n="install-settings-title">安裝到主畫面</p>
+              <p class="app-tiny text-darkHeader/60 font-semibold" id="settings-install-status" data-i18n="install-settings-desc">一鍵安裝，像真正的 App 一樣使用</p>
+            </div>
+          </div>
+          <button type="button" id="settings-install-btn" onclick="app.promptInstallApp()" class="px-5 py-2.5 rounded-2xl bg-forestGreen text-white font-bold app-small shadow active:scale-95 transition flex items-center gap-2 whitespace-nowrap">
+            <i class="ph-bold ph-device-mobile"></i>
+            <span data-i18n="btn-install-app">安裝 App</span>
+          </button>
+        </div>
+        <p id="settings-install-ios-hint" class="hidden mt-3 app-tiny text-darkHeader/50 font-semibold" data-i18n="install-ios-hint">iPhone：用 Safari 開啟 → 點分享 →「加入主畫面」</p>
+      </div>
+
       <div class="bg-white rounded-3xl p-6 border border-honey/30 shadow-card space-y-6">
         <div class="flex items-center justify-between pb-4 border-b border-honey/20 gap-3">
           <div class="flex items-center gap-3">
@@ -479,7 +530,7 @@
       <div class="p-4 rounded-2xl bg-white border border-honey/30 flex flex-wrap items-center justify-between gap-3">
         <div>
           <p class="app-tiny font-bold text-darkHeader">Little Deer Pocket 小鹿錢包 PWA</p>
-          <p class="app-tiny text-darkHeader/50">Version 2.7.1 • Konpeito Sugar Candy Edition</p>
+          <p class="app-tiny text-darkHeader/50">Version 2.7.2 • Konpeito Sugar Candy Edition</p>
         </div>
         <div class="flex items-center gap-2">
           <button type="button" onclick="app.showModal('modal-app-tour')" class="app-tiny font-bold px-3 py-1.5 rounded-xl bg-cream border border-honey/40 text-darkHeader hover:bg-lilac/30 transition" data-i18n="btn-app-tour">
@@ -1520,8 +1571,8 @@
     </div>
   </div>
 
-  <!-- TOAST CONTAINER -->
-  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-xs"></div>
+  <!-- TOAST CONTAINER (above all modals / overlays) -->
+  <div id="toast-container" class="fixed top-4 right-4 z-[9999] flex flex-col gap-2 pointer-events-none max-w-xs"></div>
 
   <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
   <script>
@@ -1627,6 +1678,21 @@
         'btn-enter-parent': '進入家長專區',
         'btn-app-tour': '使用教學引導',
         'btn-check-update': '檢查更新',
+        'btn-install-app': '安裝 App',
+        'install-banner-title': '安裝小鹿錢包到主畫面',
+        'install-banner-desc': '像真正的 App 一樣開啟，離線也能用，更快更方便！',
+        'chk-install-dont-show': '下次不再顯示',
+        'install-settings-title': '安裝到主畫面',
+        'install-settings-desc': '一鍵安裝，像真正的 App 一樣使用',
+        'install-settings-installed': '已安裝到主畫面 ✓',
+        'install-ios-hint': 'iPhone：用 Safari 開啟 → 點分享 →「加入主畫面」',
+        'toast-install-started': '請按照系統提示完成安裝',
+        'toast-install-done': '已安裝到主畫面！',
+        'toast-install-unavailable': '目前無法自動安裝，請使用瀏覽器的「加入主畫面」功能',
+        'toast-update-checking': '正在檢查更新…',
+        'toast-update-latest': '目前已是最新版本',
+        'toast-update-available': '發現新版本，正在更新…請稍候重新整理',
+        'toast-update-sw-missing': '無法檢查更新（服務工作執行緒未就緒）',
         'pin-parent-title': '家長安全認證',
         'pin-parent-hint': '請輸入 6 位數家長管理密碼',
         'pin-err-incorrect': '密碼不正確，請重新嘗試！',
@@ -1792,6 +1858,21 @@
         'btn-enter-parent': 'Enter Parent Gate',
         'btn-app-tour': 'Tutorial Guide',
         'btn-check-update': 'Check Update',
+        'btn-install-app': 'Install App',
+        'install-banner-title': 'Install Deer Pocket to Home Screen',
+        'install-banner-desc': 'Open like a real app, works offline, faster and easier!',
+        'chk-install-dont-show': "Don't show again",
+        'install-settings-title': 'Install to Home Screen',
+        'install-settings-desc': 'One tap to install and use like a real app',
+        'install-settings-installed': 'Already installed ✓',
+        'install-ios-hint': 'iPhone: Open in Safari → Share → "Add to Home Screen"',
+        'toast-install-started': 'Follow the system prompt to finish installing',
+        'toast-install-done': 'Installed to home screen!',
+        'toast-install-unavailable': 'Auto-install unavailable — use the browser Add to Home Screen option',
+        'toast-update-checking': 'Checking for updates…',
+        'toast-update-latest': 'You are on the latest version',
+        'toast-update-available': 'New version found — updating… please refresh shortly',
+        'toast-update-sw-missing': 'Cannot check updates (service worker not ready)',
         'pin-parent-title': 'Parent Verification',
         'pin-parent-hint': 'Enter 6-digit Parent PIN',
         'pin-err-incorrect': 'Incorrect PIN, please try again!',
@@ -1912,7 +1993,8 @@
         goals: [],
         rewards: createDefaultRewards(),
         isOnboarded: false,
-        skipWelcomeModal: false
+        skipWelcomeModal: false,
+        skipInstallBanner: false
       };
     }
 
@@ -1938,6 +2020,8 @@
         this._promptResolver = null;
         this._promptExpectsInput = false;
         this._actionLock = false;
+        this.deferredInstallPrompt = null;
+        this._swRegistration = null;
 
         this.init();
       }
@@ -1950,8 +2034,10 @@
         this.renderAll();
 
         this.registerServiceWorker();
+        this.bindInstallPrompt();
         this.handleLaunchHash();
         this.bindIdleLockListeners();
+        this.refreshInstallUI();
 
         // Prevent pinch and double-tap zoom
         document.addEventListener('gesturestart', (e) => e.preventDefault(), { passive: false });
@@ -1981,7 +2067,22 @@
         const secure = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
         if (!secure) return;
         window.addEventListener('load', () => {
-          navigator.serviceWorker.register('./sw.js', { scope: './' }).catch((e) => console.warn('[PWA]', e));
+          navigator.serviceWorker.register('./sw.js', { scope: './' })
+            .then((reg) => {
+              this._swRegistration = reg;
+              // Listen for a new worker waiting (update found)
+              reg.addEventListener('updatefound', () => {
+                const worker = reg.installing;
+                if (!worker) return;
+                worker.addEventListener('statechange', () => {
+                  if (worker.state === 'installed' && navigator.serviceWorker.controller) {
+                    // New content available
+                    this._updateAvailable = true;
+                  }
+                });
+              });
+            })
+            .catch((e) => console.warn('[PWA]', e));
         });
       }
 
@@ -2142,6 +2243,7 @@
           this.closeModal('modal-kid-lock');
           this.resetIdleTimer();
           this.toast(this.state.lang === 'zh-HK' ? '🔓 解鎖成功！' : '🔓 Unlocked!');
+          this.refreshInstallUI();
         } else {
           const err = document.getElementById('kpin-error');
           if (err) err.classList.remove('hidden');
@@ -2513,6 +2615,7 @@
         });
 
         this.renderAll();
+        this.refreshInstallUI();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
@@ -3791,6 +3894,7 @@
             rewards: this.getRewards(),
             isOnboarded: this.state.isOnboarded,
             skipWelcomeModal: this.state.skipWelcomeModal,
+            skipInstallBanner: this.state.skipInstallBanner,
             exportedAt: Date.now()
           };
 
@@ -3809,7 +3913,7 @@
 
           const ciphertext = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, enc.encode(JSON.stringify(snapshot)));
           const backupPayload = {
-            version: '2.7.1',
+            version: '2.7.2',
             salt: Array.from(salt),
             iv: Array.from(iv),
             data: Array.from(new Uint8Array(ciphertext))
@@ -4062,8 +4166,170 @@
         this.requireKidUnlock('open');
       }
 
-      checkSystemUpdate() {
-        this.toast(this.state.lang === 'zh-HK' ? '✨ 目前已是最新 Konpeito PWA 版本 (v2.7.1)！' : '✨ Latest Konpeito PWA (v2.7.1)!');
+      /* ===== PWA Install ===== */
+      isAppInstalled() {
+        try {
+          if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true;
+          if (window.navigator.standalone === true) return true; // iOS Safari
+        } catch (_) {}
+        return false;
+      }
+
+      isLikelyIOS() {
+        const ua = navigator.userAgent || '';
+        return /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      }
+
+      bindInstallPrompt() {
+        window.addEventListener('beforeinstallprompt', (e) => {
+          e.preventDefault();
+          this.deferredInstallPrompt = e;
+          this.refreshInstallUI();
+        });
+        window.addEventListener('appinstalled', () => {
+          this.deferredInstallPrompt = null;
+          this.state.skipInstallBanner = true;
+          this.saveState();
+          this.refreshInstallUI();
+          const t = (I18N[this.state.lang] || I18N['zh-HK'])['toast-install-done'] || 'Installed!';
+          this.toast(t);
+        });
+      }
+
+      refreshInstallUI() {
+        const installed = this.isAppInstalled();
+        const banner = document.getElementById('install-banner');
+        const bannerIos = document.getElementById('install-banner-ios-hint');
+        const settingsStatus = document.getElementById('settings-install-status');
+        const settingsBtn = document.getElementById('settings-install-btn');
+        const settingsIos = document.getElementById('settings-install-ios-hint');
+        const isZH = this.state.lang === 'zh-HK';
+        const dict = I18N[this.state.lang] || I18N['zh-HK'];
+
+        // Dashboard banner: once, after unlock, not skipped, not already installed
+        if (banner) {
+          const showBanner = this.isAppUnlocked
+            && this.state.isOnboarded
+            && !this.state.skipInstallBanner
+            && !installed
+            && this.currentView === 'wallets';
+          banner.classList.toggle('hidden', !showBanner);
+          if (bannerIos) {
+            bannerIos.classList.toggle('hidden', !(showBanner && this.isLikelyIOS() && !this.deferredInstallPrompt));
+          }
+        }
+
+        // Settings install card
+        if (settingsStatus) {
+          if (installed) {
+            settingsStatus.innerText = dict['install-settings-installed'] || (isZH ? '已安裝到主畫面 ✓' : 'Already installed ✓');
+          } else {
+            settingsStatus.innerText = dict['install-settings-desc'] || (isZH ? '一鍵安裝，像真正的 App 一樣使用' : 'One tap to install');
+          }
+        }
+        if (settingsBtn) {
+          settingsBtn.classList.toggle('opacity-50', installed);
+          settingsBtn.disabled = !!installed;
+        }
+        if (settingsIos) {
+          settingsIos.classList.toggle('hidden', installed || !this.isLikelyIOS() || !!this.deferredInstallPrompt);
+        }
+      }
+
+      dismissInstallBanner(forcePermanent = false) {
+        const chk = document.getElementById('install-banner-dont-show');
+        if (forcePermanent || (chk && chk.checked)) {
+          this.state.skipInstallBanner = true;
+          this.saveState();
+        }
+        const banner = document.getElementById('install-banner');
+        if (banner) banner.classList.add('hidden');
+      }
+
+      async promptInstallApp() {
+        const dict = I18N[this.state.lang] || I18N['zh-HK'];
+        if (this.isAppInstalled()) {
+          this.toast(dict['install-settings-installed'] || 'Already installed');
+          this.refreshInstallUI();
+          return;
+        }
+        if (this.deferredInstallPrompt) {
+          try {
+            this.deferredInstallPrompt.prompt();
+            const choice = await this.deferredInstallPrompt.userChoice;
+            this.deferredInstallPrompt = null;
+            if (choice && choice.outcome === 'accepted') {
+              this.state.skipInstallBanner = true;
+              this.saveState();
+            }
+            this.refreshInstallUI();
+          } catch (err) {
+            console.warn('[PWA install]', err);
+            this.toast(dict['toast-install-unavailable'] || 'Install unavailable');
+          }
+          return;
+        }
+        // No native prompt (common on iOS) — show hint + toast
+        const settingsIos = document.getElementById('settings-install-ios-hint');
+        const bannerIos = document.getElementById('install-banner-ios-hint');
+        if (settingsIos) settingsIos.classList.remove('hidden');
+        if (bannerIos) bannerIos.classList.remove('hidden');
+        this.toast(dict['toast-install-unavailable'] || 'Use Add to Home Screen');
+      }
+
+      /* ===== System update checker (real SW check) ===== */
+      async checkSystemUpdate() {
+        const dict = I18N[this.state.lang] || I18N['zh-HK'];
+        const versionLabel = 'v2.7.2';
+
+        if (!('serviceWorker' in navigator)) {
+          this.toast((dict['toast-update-latest'] || 'Latest') + ` (${versionLabel})`);
+          return;
+        }
+
+        this.toast(dict['toast-update-checking'] || 'Checking…');
+
+        try {
+          let reg = this._swRegistration;
+          if (!reg) {
+            reg = await navigator.serviceWorker.getRegistration();
+            this._swRegistration = reg || null;
+          }
+          if (!reg) {
+            this.toast(dict['toast-update-sw-missing'] || 'SW not ready');
+            return;
+          }
+
+          // Ask the browser to check for an updated SW script
+          await reg.update();
+
+          // If a waiting worker is already present, activate it
+          if (reg.waiting) {
+            this.toast(dict['toast-update-available'] || 'Update available');
+            reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+            // Reload once the new worker takes control
+            const onControllerChange = () => {
+              navigator.serviceWorker.removeEventListener('controllerchange', onControllerChange);
+              window.location.reload();
+            };
+            navigator.serviceWorker.addEventListener('controllerchange', onControllerChange);
+            return;
+          }
+
+          // If updatefound just fired and installed while we waited
+          if (this._updateAvailable) {
+            this._updateAvailable = false;
+            this.toast(dict['toast-update-available'] || 'Update available');
+            // Give the new worker a moment; user can reopen / refresh
+            setTimeout(() => window.location.reload(), 1200);
+            return;
+          }
+
+          this.toast((dict['toast-update-latest'] || 'Latest') + ` (${versionLabel})`);
+        } catch (err) {
+          console.warn('[update check]', err);
+          this.toast((dict['toast-update-latest'] || 'Latest') + ` (${versionLabel})`);
+        }
       }
     }
 

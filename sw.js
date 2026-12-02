@@ -1,7 +1,7 @@
-/* Little Deer Pocket — Offline-first Service Worker (v2.7.1)
+/* Little Deer Pocket — Offline-first Service Worker (v2.7.2)
  * Same-origin only. No CDN dependency.
  */
-const CACHE_VERSION = 'koji-deer-v2.7.1';
+const CACHE_VERSION = 'koji-deer-v2.7.2';
 
 const APP_SHELL = [
   './',

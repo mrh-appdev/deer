@@ -4,6 +4,18 @@ All notable changes, architectural milestones, and user feedback refinements for
 
 ---
 
+## [2.7.2] - 2026-12-02
+
+### Added
+* **Install App button** at the top of the Settings page (native `beforeinstallprompt` when available; iOS shows Add-to-Home-Screen hint).
+* **One-time install banner** at the top of the dashboard (wallets view) with Install action, “don’t show again” checkbox, and close button. Preference stored in `skipInstallBanner`.
+
+### Fixed
+* **Toast stacking**: notification container raised to `z-[9999]` so toasts always appear above modals and overlays (including the kid lock at `z-[60]`).
+* **System update checker**: replaced the hardcoded “already latest” toast with a real service-worker update check (`registration.update()`, waiting worker activation via `SKIP_WAITING`, and reload on `controllerchange`).
+
+---
+
 ## [2.7.1] - 2026-12-02
 
 ### Fixed
