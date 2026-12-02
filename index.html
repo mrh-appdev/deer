@@ -26,38 +26,10 @@
   <link rel="apple-touch-icon" sizes="144x144" href="icons/icon-144.png">
   <link rel="apple-touch-icon" sizes="120x120" href="icons/icon-128.png">
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Phosphor Icons & Canvas Confetti -->
-  <script src="https://unpkg.com/@phosphor-icons/web"></script>
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
-
-  <!-- Konpeito Sugar Candy Palette Configuration -->
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            lilac: '#D5C6E0',
-            matcha: '#C3DDD1',
-            cream: '#FAF5EB',
-            honey: '#D7B690',
-            darkHeader: '#3D3447',
-            deepLilac: '#7B6291',
-            forestGreen: '#4D7C68',
-            candyPink: '#F9D5E5',
-            candyYellow: '#FEEAA2'
-          },
-          boxShadow: {
-            'candy': '0 8px 24px -4px rgba(213, 198, 224, 0.45), 0 4px 10px -2px rgba(195, 221, 209, 0.4)',
-            'card': '0 6px 16px -2px rgba(61, 52, 71, 0.06)'
-          }
-        }
-      }
-    };
-  </script>
+  <!-- Offline-first assets (no CDN) -->
+  <link rel="stylesheet" href="vendor/app.css">
+  <link rel="stylesheet" href="vendor/phosphor/bold/style.css">
+  <script src="vendor/confetti.min.js" defer></script>
 
   <style>
     :root {
@@ -507,7 +479,7 @@
       <div class="p-4 rounded-2xl bg-white border border-honey/30 flex flex-wrap items-center justify-between gap-3">
         <div>
           <p class="app-tiny font-bold text-darkHeader">Little Deer Pocket 小鹿錢包 PWA</p>
-          <p class="app-tiny text-darkHeader/50">Version 2.6.2 • Konpeito Sugar Candy Edition</p>
+          <p class="app-tiny text-darkHeader/50">Version 2.7.0 • Konpeito Sugar Candy Edition</p>
         </div>
         <div class="flex items-center gap-2">
           <button type="button" onclick="app.showModal('modal-app-tour')" class="app-tiny font-bold px-3 py-1.5 rounded-xl bg-cream border border-honey/40 text-darkHeader hover:bg-lilac/30 transition" data-i18n="btn-app-tour">
@@ -3834,7 +3806,7 @@
 
           const ciphertext = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, enc.encode(JSON.stringify(snapshot)));
           const backupPayload = {
-            version: '2.6.2',
+            version: '2.7.0',
             salt: Array.from(salt),
             iv: Array.from(iv),
             data: Array.from(new Uint8Array(ciphertext))
@@ -4088,7 +4060,7 @@
       }
 
       checkSystemUpdate() {
-        this.toast(this.state.lang === 'zh-HK' ? '✨ 目前已是最新 Konpeito PWA 版本 (v2.6.2)！' : '✨ Latest Konpeito PWA (v2.6.2)!');
+        this.toast(this.state.lang === 'zh-HK' ? '✨ 目前已是最新 Konpeito PWA 版本 (v2.7.0)！' : '✨ Latest Konpeito PWA (v2.7.0)!');
       }
     }
 

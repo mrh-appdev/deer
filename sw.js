@@ -1,75 +1,88 @@
-/* Little Deer Pocket SW v2.6.2 */
-const CACHE_VERSION = 'koji-deer-v2.6.2';
+/* Little Deer Pocket — Offline-first Service Worker (v2.7.0)
+ * Same-origin only. No CDN dependency.
+ */
+const CACHE_VERSION = 'koji-deer-v2.7.0';
+
 const APP_SHELL = [
-  './', './index.html', './manifest.webmanifest',
-  './icons/icon-192.png', './icons/icon-512.png',
-  './icons/apple-touch-icon.png', './icons/favicon.ico', './icons/maskable-192.png'
-];
-const CDN_URLS = [
-  'https://cdn.tailwindcss.com',
-  'https://unpkg.com/@phosphor-icons/web',
-  'https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js'
+  './',
+  './index.html',
+  './manifest.webmanifest',
+  './vendor/app.css',
+  './vendor/confetti.min.js',
+  './vendor/phosphor/bold/style.css',
+  './vendor/phosphor/bold/Phosphor-Bold.woff2',
+  './icons/favicon.ico',
+  './icons/icon-16.png',
+  './icons/icon-32.png',
+  './icons/icon-48.png',
+  './icons/icon-72.png',
+  './icons/icon-96.png',
+  './icons/icon-128.png',
+  './icons/icon-144.png',
+  './icons/icon-152.png',
+  './icons/icon-180.png',
+  './icons/icon-192.png',
+  './icons/icon-256.png',
+  './icons/icon-384.png',
+  './icons/icon-512.png',
+  './icons/apple-touch-icon.png',
+  './icons/maskable-192.png',
+  './icons/maskable-512.png'
 ];
 
-self.addEventListener('install', (e) => {
-  e.waitUntil(
-    caches.open(CACHE_VERSION).then(async (cache) => {
-      await Promise.all(APP_SHELL.map((u) => cache.add(u).catch(() => {})));
-      await Promise.all(CDN_URLS.map((u) => cache.add(u).catch(() => {})));
-    }).then(() => self.skipWaiting())
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE_VERSION).then((cache) =>
+      Promise.all(
+        APP_SHELL.map((url) =>
+          cache.add(url).catch((err) => console.warn('[SW] skip', url, err))
+        )
+      )
+    ).then(() => self.skipWaiting())
   );
 });
 
-self.addEventListener('activate', (e) => {
-  e.waitUntil(
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
     caches.keys().then((keys) =>
       Promise.all(keys.filter((k) => k !== CACHE_VERSION).map((k) => caches.delete(k)))
     ).then(() => self.clients.claim())
   );
 });
 
-function sameOrigin(url) {
-  try { return new URL(url, self.location.origin).origin === self.location.origin; } catch { return false; }
-}
-function isCdn(url) {
-  return url.startsWith('https://cdn.tailwindcss.com') || url.startsWith('https://unpkg.com/') || url.startsWith('https://cdn.jsdelivr.net/');
+function isSameOrigin(url) {
+  try {
+    return new URL(url, self.location.origin).origin === self.location.origin;
+  } catch {
+    return false;
+  }
 }
 
 self.addEventListener('fetch', (event) => {
-  const req = event.request;
-  if (req.method !== 'GET') return;
-  const url = req.url;
-  if (sameOrigin(url)) {
-    event.respondWith(
-      caches.match(req).then((cached) => {
-        const net = fetch(req).then((res) => {
-          if (res && res.ok) {
-            const c = res.clone();
-            caches.open(CACHE_VERSION).then((cache) => cache.put(req, c));
+  const { request } = event;
+  if (request.method !== 'GET') return;
+  if (!isSameOrigin(request.url)) return;
+
+  event.respondWith(
+    caches.match(request).then((cached) => {
+      const network = fetch(request)
+        .then((response) => {
+          if (response && response.ok) {
+            const clone = response.clone();
+            caches.open(CACHE_VERSION).then((cache) => cache.put(request, clone));
           }
-          return res;
-        }).catch(() => cached);
-        if (req.mode === 'navigate' || req.destination === 'document') {
-          return cached || net || caches.match('./index.html');
-        }
-        return cached || net;
-      }).catch(() => caches.match('./index.html'))
-    );
-    return;
-  }
-  if (isCdn(url)) {
-    event.respondWith(
-      fetch(req).then((res) => {
-        if (res && res.ok) {
-          const c = res.clone();
-          caches.open(CACHE_VERSION).then((cache) => cache.put(req, c));
-        }
-        return res;
-      }).catch(() => caches.match(req))
-    );
-  }
+          return response;
+        })
+        .catch(() => cached);
+
+      if (request.mode === 'navigate' || request.destination === 'document') {
+        return cached || network || caches.match('./index.html');
+      }
+      return cached || network;
+    }).catch(() => caches.match('./index.html'))
+  );
 });
 
-self.addEventListener('message', (e) => {
-  if (e.data && e.data.type === 'SKIP_WAITING') self.skipWaiting();
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting();
 });
