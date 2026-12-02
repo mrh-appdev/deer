@@ -479,7 +479,7 @@
       <div class="p-4 rounded-2xl bg-white border border-honey/30 flex flex-wrap items-center justify-between gap-3">
         <div>
           <p class="app-tiny font-bold text-darkHeader">Little Deer Pocket 小鹿錢包 PWA</p>
-          <p class="app-tiny text-darkHeader/50">Version 2.7.0 • Konpeito Sugar Candy Edition</p>
+          <p class="app-tiny text-darkHeader/50">Version 2.7.1 • Konpeito Sugar Candy Edition</p>
         </div>
         <div class="flex items-center gap-2">
           <button type="button" onclick="app.showModal('modal-app-tour')" class="app-tiny font-bold px-3 py-1.5 rounded-xl bg-cream border border-honey/40 text-darkHeader hover:bg-lilac/30 transition" data-i18n="btn-app-tour">
@@ -1405,7 +1405,7 @@
           <span>👋</span>
           <span data-i18n="welcome-back">歡迎回來！</span>
         </h3>
-        <button type="button" onclick="app.closeModal('modal-welcome-existing')" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-white">
+        <button type="button" onclick="app.enterFromWelcome()" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-white" title="Enter app">
           <i class="ph-bold ph-x"></i>
         </button>
       </div>
@@ -2123,27 +2123,30 @@
         if (this.enteredKidPin === correct) {
           const err = document.getElementById('kpin-error');
           if (err) err.classList.add('hidden');
-          this.closeModal('modal-kid-lock');
+
+          // Must set unlocked state BEFORE closeModal — closeModal blocks dismissal
+          // while still locked (security guard). Previous order caused the double-PIN bug.
           if (this._kidPinMode === 'confirm' && this._kidPinResolver) {
             const r = this._kidPinResolver;
             this._kidPinResolver = null;
             this._kidPinMode = 'unlock';
             this.enteredKidPin = '';
+            this.closeModal('modal-kid-lock');
             r(true);
             this.resetIdleTimer();
             return;
           }
+
           this.isAppUnlocked = true;
           this.enteredKidPin = '';
+          this.closeModal('modal-kid-lock');
           this.resetIdleTimer();
           this.toast(this.state.lang === 'zh-HK' ? '🔓 解鎖成功！' : '🔓 Unlocked!');
         } else {
           const err = document.getElementById('kpin-error');
           if (err) err.classList.remove('hidden');
           this.clearKidPin();
-          if (this._kidPinMode === 'confirm' && this._kidPinResolver) {
-            // keep modal open for retry
-          }
+          // keep modal open for retry (both unlock and confirm modes)
         }
       }
 
@@ -3806,7 +3809,7 @@
 
           const ciphertext = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, enc.encode(JSON.stringify(snapshot)));
           const backupPayload = {
-            version: '2.7.0',
+            version: '2.7.1',
             salt: Array.from(salt),
             iv: Array.from(iv),
             data: Array.from(new Uint8Array(ciphertext))
@@ -4060,7 +4063,7 @@
       }
 
       checkSystemUpdate() {
-        this.toast(this.state.lang === 'zh-HK' ? '✨ 目前已是最新 Konpeito PWA 版本 (v2.7.0)！' : '✨ Latest Konpeito PWA (v2.7.0)!');
+        this.toast(this.state.lang === 'zh-HK' ? '✨ 目前已是最新 Konpeito PWA 版本 (v2.7.1)！' : '✨ Latest Konpeito PWA (v2.7.1)!');
       }
     }
 
